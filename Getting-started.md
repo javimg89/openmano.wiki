@@ -1,0 +1,208 @@
+#Requirements#
+
+For a simple setup to test openmano, two physical servers, both in the same LAN, are required to create a minimal setup for NFV:
+
+- One server would be the **controller node**, where the openmano components will run. In this node, an Openflow controller will run. No special requirements are needed to run it. It can run in a VM, even though inside the compute node. 
+- The other server would be a **compute node** where the VMs will be deployed. This server must be a Linux system (e.g. RedHat 7.0, CentOS 7.0, Ubuntu Server 14.04) with KVM, qemu and libvirt. In order to get the maximum performance, compute nodes must be configured following these [[guidelines|Compute node configuration]].
+
+**Note**: You can test the entire API and CLI without a compute node and an Openflow controller, running openvim in '**test mode**'. But take into account that, in this mode, no VMs will be actually deployed.
+
+For a full NFV setup, ready for data plane VNFs, extra requirements are needed:
+
+- Compute nodes must have 10GE interfaces with SR-IOV capabilities. Suitable NICs are, for instance, Intel X520 NICs.
+- An Openflow switch with 10GE interfaces is required to interconnect the compute nodes, allowing VM interconnection at switch level while using passthrough or SR-IOV.
+
+A complete guide for setting an NFV Infrastructure can be found [[here|NFV datacenter]].
+
+#Installation#
+
+We are preparing pre-packaged images to ease the installation process. Meanwhile, you need to follow these steps.
+
+For simplicity, both openmano and openvim will be installed in the same server, although they could be installed in different ones. Both programs require an RDBMS such as MySQL or MariaDB. We assume that the database will be hosted also on the same host. Besides, openvim relies on an Openflow controller 
+
+- Install the following packages in the controller node: *mysql, python-yaml, python-libvirt, python-bottle, python-mysqldb, python-jsonchema, python-paramiko*. Other useful packets are *git, screen.*
+
+    - In RedHat/Fedora/CentOS:
+
+            sudo yum install mysql python-yaml, python-libvirt, python-bottle, python-mysqldb, python-jsonchema, python-paramiko git screen
+    - In Ubuntu/Debian:
+
+            sudo apt-get install mysql python-yaml, python-libvirt, python-bottle, python-mysqldb, python-jsonchema, python-paramiko git screen
+
+- Clone the git repository:
+
+        git clone ...
+        git checkout stable/v0.1
+
+- Download **floodlight-0.90** Openflow controller from its [oficial page](http://www.projectfloodlight.org/download/ "floodlight download") and install it following these [[instructions|Floodlight installation]].Note: not needed in the 'test mode'
+
+#Configuration#
+##Openflow controller configuration
+##DB configuration##
+- Create the two databases
+
+        mysqladmin -u root -p create vim_db
+        mysqladmin -u root -p create mano_db
+
+- Grant access privileges from localhost. Go to mysql console and use the following commands to create user vim and nfvo, and grant privileges to the databases:
+    
+        mysql> CREATE USER 'vim'@'localhost' identified by 'vimpw';
+        mysql> GRANT ALL PRIVILEGES ON vim_db.* TO 'vim'@'localhost';
+        mysql> CREATE USER 'mano'@'localhost' identified by 'manopw';
+        mysql> GRANT ALL PRIVILEGES ON mano_db.* TO 'mano'@'localhost';       
+
+- Edit SQL database VIM files [[host_ranking.sql|openvim usage#host_ranking.sql]] and [[of_ports_correspondence.sql|openvim usage#of_ports_correspondence.sql]]
+
+- Initialize both databases
+
+        openvim/database_utils/init_vim_db.sh vim vimpw vim_db
+        openmano/database_utils/init_mano_db.sh mano manopw mano_db
+
+##openvim configuration##
+
+- Go to openvim folder and edit [[openvimd.cfg|openvim usage#openvimd.cfg]].
+Note: you can activate '*test mode*' uncommenting the line ''test_mode: true''
+- Start openvim server
+
+        ./openvimd.py
+
+    Optionally, you can use screen to run openvimd, so that you can close the terminal and access the openvimd screen whenever you want.
+      
+        screen -dmS vim                                  # creates a screen with name "vim"
+        screen -S vim -p 0 -X stuff "./openvimd.py\n"    # sends a command to the screen
+        screen -x vim                                    # goes into the screen
+        [Ctrl+a , d]                                     # goes out of the screen (detaches the screen)
+
+##openmano configuration##
+
+- Go to openmano folder and edit [[openmanod.cfg|openmano usage#openmanod.cfg]]
+- Start openmano server (optionally, you can use a screen to execute it)
+
+        ./openmanod.py
+    Or optionally, you can use screen to run openmanod, so that you can close the terminal and access the openmanod screen whenever you want.
+
+        screen -dmS mano                                 # creates a screen with name "mano"
+        screen -S mano -p 0 -X stuff "./openmanod.py\n"  # sends a command to the screen
+
+
+#How to use it#
+##openvim##
+Actions related to the infrastructure must be conveyed through the openvim client. 
+
+- Let's configure the openvim CLI client. Needed if you have changed the openvimd.cfg file
+
+        ./openvim config                                 # show openvim related variables
+        #To change variables run
+        export OPENVIM_HOST=<http_host of openvimd.cfg>
+        export OPENVIM_PORT=<http_port of openvimd.cfg>
+        export OPENVIM_ADMIN_PORT=<http_admin_port of openvimd.cfg>
+        #You can insert at .bashrc for authomatic loading at login:
+        echo "export OPENVIM_HOST=<...>" >> /home/${USER}/.bashrc
+        ...
+
+- Let's attach compute nodes
+
+In 'test mode' we need to provide fake computers with all the necessary information
+
+        ./openvimd host-create ./test/hosts/host-example0.json 
+        #repeat for host-example1, 2 and 3
+        ./openvimd host-list                             #-v,-vv,-vvv for verbosity levels
+
+In real mode is a bit more complex. Follow this [guideline](http://github.com/nfvlabs/openmano/blob/master/docs/compute-node-configuration.md) to configure the host. Then:
+
+         ./openvimd host-create                          #answer the questions
+         #difficult to work the first time, be patient :-)
+
+- Let's create a control plane external network, to be connected e.g. to the mybridge bridge (Note: if this bridge does not exist at compute nodes, the VM deployment will fail):
+
+         ./openvim net-create
+         # provide a name, 
+         # 'bridge_data' or 'bridge_man' as type
+         # default 'true' to be external
+         # connected to 'bridge:mybridge'
+         #an uuid is obtained
+Every interface attached to this network will use the compute node bridges mybridge
+
+- Let's create a data plane external network for dataplane, to be connected to the openflow switch port 'Te0/1' that is cable outside the datacenter, e.g. internet:
+
+         ./openvim net-create
+         # provide a name, default for 'data' type, default for 'true' to be external, default or empty at connected to
+         #an uuid is provided
+
+         ./openvim port-create
+         #provide name, the obtained network uuid, 
+         #vlan if packet at port must be vlan tagged, empty otherwise
+         #the attach switch port
+         #the mac of the devide at the other side, or empty if not known
+
+Note: the switch port naming is read from floodlight and printed by tidvimd.py at starting. 
+
+All interfaces attached to this net will be connected  among them and with switch port Te0/1 using openflow rules
+
+##openmano##
+
+- Let's configure the mano CLI client. Needed if you have changed the openmanod.cfg file
+
+        ./openmano config                                #show openmano related variables
+        #To change variables run
+        export OPENMANO_HOST=<http_host of openmanod.cfg>
+        export OPENMANO_PORT=<http_port of openmanod.cfg>
+        #You can insert at .bashrc for authomatic loading at login:
+        echo "export OPENMANO_HOST=<...>" >> /home/${USER}/.bashrc
+        echo "export OPENMANO_PORT=<...>" >> /home/${USER}/.bashrc
+        
+- Let's create a new tenant, and configure CLI for use this tenant
+
+        ./openmano tenant-create mytenant --description=tenant-description
+        ./openmano tenant-list                           #show list of tenants uuid and name
+        export OPENMANO_TENANT=<obtained uuid> 
+        echo "export OPENMANO_TENANT=<...>" >> /home/${USER}/.bashrc
+
+- Let's create a new datacenter, associate to our tenant, and obtain the external nets
+
+        ./openmano datacenter-create myvim http://localhost:9080/openvim
+        ./openmano datatacenter-list --all               #show all datacenters
+        #associate this datacenter to the running tenant, 
+        #if not specify, this will create a tenant at openvim
+        ./openmano datacenter-attach myvim
+        ./openmano datatacenter-list                     #show datacenters associated to our tenant
+
+        #Optionally you can configure OPENMANO_DATACENTER CLI variable,
+        #but not needed if only one datacenter is present
+
+        #upload the external nets of datacenter to the mano database
+        ./openmano datacenter-net-update myvim
+        
+- Let's create a VNF based on a generic Ubuntu image using the generic [VNF descriptor]((http://github.com/nfvlabs/openmano/blob/master/descriptors/generic-vnfd.yaml "generic-vnfd.yaml")  ./VNF/template.yaml
+
+  * Note: for 'test mode' it is not needed to have a real image.
+  * Copy one testing image file to the compute nodes repository (not needed for '**test mode**')
+  * set the right path at 'VNFC image' field of descriptors (not needed for '**test mode**')
+  * create the VNFs
+
+        ./openmano vnf-create ./VNF/example/linux.yaml
+        ./openmano vnf-create ./VNF/example/nat2p4G.yaml
+        ./openmano vnf-create ./VNF/example/router4p8G.yaml
+        ./openmano vnf-list                               #-v,-vv,-vvv for verbosity levels
+
+- Let's create new scenarios
+
+        ./openmano scenario-create ./scenario/example/linux.yaml
+        ./openmano scenario-create ./scenario/example/net.yaml
+        ./openmano scenario-list                          #-v,-vv,-vvv for verbosity levels
+
+- Let's deploy the scenarios
+
+        ./openmano scenario-deploy linux-scenario linux-instance
+        ./openmano scenario-create net-scenario  net-instance
+        ./openmano instance-scenario-list                 #-v,-vv,-vvv for verbosity levels
+
+        ...
+
+You can create your own VNFs, ready for NFV, using these templates and following these guidelines.
+
+#Full documentation
+- [[openmano usage manual|openmano usage]]
+- [[openvim usage manual|openvim usage]]
+- [openmano API](http://github.com/nfvlabs/openmano/blob/master/docs/openmano-api-0.1.pdf "openmano API")
+- [openvim API](http://github.com/nfvlabs/openmano/blob/master/docs/openvim-api-0.5.pdf "openvim API")
