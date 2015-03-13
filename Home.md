@@ -6,12 +6,10 @@ Welcome to the openmano wiki!
 - **openmano**: reference implementation of an NFV NFVO (Network Functions Virtualisation Orchestrator). It interfaces with an NFV VIM through its API and offers a northbound interface, based on REST ([openmano API](http://github.com/nfvlabs/openmano/blob/master/docs/openmano-api-0.1.pdf "openmano API")), where NFV services are offered including the creation and deletion of VNF templates, VNF instances, network service templates and network service instances.
 - **openmano-gui**: web GUI to interact with openmano server, through its northbound API, in a friendly way. 
 
-Check how easy is to use openmano in the following [video](http://github.com/nfvlabs/openmano/blob/master/docs/openmano-tutorial).
-
 #Full documentation
 - [[Getting started]]
-- [[openmano usage manual]]
-- [[openvim usage manual]]
+- [[openmano usage manual|openmano usage]]
+- [[openvim usage manual|openvim usage]]
 - [openmano API](http://github.com/nfvlabs/openmano/blob/master/docs/openmano-api-0.1.pdf "openmano API")
 - [openvim API](http://github.com/nfvlabs/openmano/blob/master/docs/openvim-api-0.5.pdf "openvim API")
 
