@@ -34,7 +34,7 @@ For simplicity, both openmano and openvim will be installed in the same server, 
         git clone ...
         git checkout stable/v0.1
 
-- Download **floodlight-0.90** Openflow controller from its [oficial page](http://www.projectfloodlight.org/download/ "floodlight download") and install it following these [[instructions|Floodlight installation]].Note: not needed in the 'test mode'
+- Download **floodlight-0.90** Openflow controller from its [oficial page](http://www.projectfloodlight.org/download/ "floodlight download") and install it following these [[instructions|Floodlight installation]]. Note: not needed in 'test mode'
 
 #Configuration#
 ##Openflow controller configuration
