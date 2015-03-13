@@ -1,8 +1,8 @@
 #ToC#
-* [openmano client](#openmano client)
-* [openmano server](#openmano server)
+* [openmano client](#openmano-client)
+* [openmano server](#openmano-server)
 
-#<a name="openmano client"></a>openmano client#
+#<a name="openmano-client"></a>openmano client#
 
 ##Getting help##
 
@@ -58,7 +58,7 @@ You can get additional help for each command by running:
 ##Running instances##
 
 
-#<a name="openmano server"></a>openmano server#
+#<a name="openmano-server"></a>openmano server#
 
 ##<a name="openmanod.cfg"></a>openmanod.cfg##
     #HTTP Server parameters (MANO API)
