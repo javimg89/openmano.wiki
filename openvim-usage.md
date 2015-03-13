@@ -6,58 +6,11 @@
 
 ##Getting help##
 
-    $ ./openvim --help
+    $ ./openvim -h
     usage: openvim [-h] [--version]
-               {config,image-list,image-delete,image-edit,image-create,vm-list,vm-delete,vm-edit,vm-create,port-list,port-delete,port-edit,port-create,host-list,host-delete,host-edit,host-create,net-list,net-delete,net-edit,net-create,flavor-list,flavor-delete,flavor-edit,flavor-create,tenant-list,tenant-delete,tenant-edit,tenant-create,vm-shutdown,vm-start,vm-rebuild,vm-reboot,vm-createImage,port-attach,port-detach}
+               {config,image-list,image-delete,image-edit,image-create,vm-list,vm-delete,vm-edit,vm-create,port-list,port-delete,port-edit,port-create,host-list,host-delete,host-edit,host-create,net-list,net-delete,net-edit,net-create,flavor-list,flavor-delete,flavor-edit,flavor-create,tenant-list,tenant-delete,tenant-edit,tenant-create,vm-shutdown,vm-start,vm-rebuild,vm-reboot,vm-createImage,port-attach,port-detach,net-up,net-down,host-up,host-down}
                ...
-    
-    User program to interact with OPENVIM
-    
-    positional arguments:
-      {config,image-list,image-delete,image-edit,image-create,vm-list,vm-delete,vm-edit,vm-create,port-list,port-delete,port-edit,port-create,host-list,host-delete,host-edit,host-create,net-list,net-delete,net-edit,net-create,flavor-list,flavor-delete,flavor-edit,flavor-create,tenant-list,tenant-delete,tenant-edit,tenant-create,vm-shutdown,vm-start,vm-rebuild,vm-reboot,vm-createImage,port-attach,port-detach}
-                        commands
-    config              prints configuration values
-    image-list          lists information about images
-    image-delete        delete one or several images
-    image-edit          edit one or several images
-    image-create        create a new image
-    vm-list             lists information about servers
-    vm-delete           delete one or several servers
-    vm-edit             edit one or several servers
-    vm-create           create a new server
-    port-list           lists information about ports
-    port-delete         delete one or several ports
-    port-edit           edit one or several ports
-    port-create         create a new port
-    host-list           lists information about hosts
-    host-delete         delete one or several hosts
-    host-edit           edit one or several hosts
-    host-create         create a new host
-    net-list            lists information about networks
-    net-delete          delete one or several networks
-    net-edit            edit one or several networks
-    net-create          create a new network
-    flavor-list         lists information about flavors
-    flavor-delete       delete one or several flavors
-    flavor-edit         edit one or several flavors
-    flavor-create       create a new flavor
-    tenant-list         lists information about tenants
-    tenant-delete       delete one or several tenants
-    tenant-edit         edit one or several tenants
-    tenant-create       create a new tenant
-    vm-shutdown         perform this action over the virtual machine
-    vm-start            perform this action over the virtual machine
-    vm-rebuild          perform this action over the virtual machine
-    vm-reboot           perform this action over the virtual machine
-    vm-createImage      creates a snapshot of the virtual machine disk into a
-                        new image
-    port-attach         connect a port to a network
-    port-detach         removes a port from a network
 
-
-    optional arguments:
-      -h, --help            show this help message and exit
-      --version             show program's version number and exit
 You can get additional help for each command by running:
 
      openvim <command> --help
