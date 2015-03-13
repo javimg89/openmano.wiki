@@ -53,7 +53,7 @@ You can get additional help for each command by running:
 
 ##VNFs##
 
-##Network scenario descriptor##
+##Network Scenarios##
 
 ##Running instances##
 
