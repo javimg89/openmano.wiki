@@ -142,7 +142,7 @@ Note: the switch port naming is read from floodlight and printed by tidvimd.py a
 
 All interfaces attached to this net will be connected  among them and with switch port Te0/1 using openflow rules
 
-There are more commands [[openvim usage manual|openvim usage]], but the rest of things can be managed with openmano server
+There are more commands in [[openvim usage manual|openvim usage]], but the rest of things can be managed with openmano server
 
 ##openmano##
 
@@ -180,26 +180,26 @@ There are more commands [[openvim usage manual|openvim usage]], but the rest of 
         
 - Let's create a VNF based on a generic Ubuntu image using the generic [VNF descriptor]((http://github.com/nfvlabs/openmano/blob/master/descriptors/generic-vnfd.yaml "generic-vnfd.yaml")  ./VNF/template.yaml
 
-  * Note: for 'test mode' it is not needed to have a real image.
-  * Copy one testing image file to the compute nodes repository (not needed for '**test mode**')
-  * set the right path at 'VNFC image' field of descriptors (not needed for '**test mode**')
-  * create the VNFs
+    - Note: for 'test mode' it is not needed to have a real image.
+    - Copy one testing image file to the compute nodes repository (not needed for '**test mode**')
+    - set the right path at 'VNFC image' field of descriptors (not needed for '**test mode**')
+    - create the VNFs
 
-        ./openmano vnf-create ./VNF/example/linux.yaml
-        ./openmano vnf-create ./VNF/example/nat2p4G.yaml
-        ./openmano vnf-create ./VNF/example/router4p8G.yaml
-        ./openmano vnf-list                               #-v,-vv,-vvv for verbosity levels
+            ./openmano vnf-create ./vnfs/examples/linux.yaml
+            ./openmano vnf-create ./vnfs/examples/vnf1.yaml
+            ./openmano vnf-create ./vnfs/examples/vnf2.yaml
+            ./openmano vnf-list                               #-v,-vv,-vvv for verbosity levels
 
 - Let's create new scenarios
 
-        ./openmano scenario-create ./scenario/example/linux.yaml
-        ./openmano scenario-create ./scenario/example/net.yaml
+        ./openmano scenario-create ./scenarios/examples/simple.yaml
+        ./openmano scenario-create ./scenarios/examples/complex.yaml
         ./openmano scenario-list                          #-v,-vv,-vvv for verbosity levels
 
 - Let's deploy the scenarios
 
-        ./openmano scenario-deploy linux-scenario linux-instance
-        ./openmano scenario-create net-scenario  net-instance
+        ./openmano scenario-deploy simple simple-instance
+        ./openmano scenario-create complex complex-instance
         ./openmano instance-scenario-list                 #-v,-vv,-vvv for verbosity levels
 
         ...
