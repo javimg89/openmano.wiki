@@ -6,37 +6,10 @@
 
 ##Getting help##
 
-    $ openmano --help
-    usage: openmano [-h] [--version]
-                  {config,vnf-create,vnf-list,vnf-delete,scenario-create,scenario-list,scenario-delete,scenario-deploy,scenario-verify,instance-scenario-list,instance-scenario-delete,instance-scenario-status}
-                  ...
-    
-    User program to interact with openmano
-    
-    positional arguments:
-      {config,vnf-create,vnf-list,vnf-delete,scenario-create,scenario-list,scenario-delete,scenario-deploy,scenario-verify,instance-scenario-list,instance-scenario-delete,instance-scenario-status}
-                            commands
-        config              prints configuration values
-        vnf-create          adds a vnf into the catalogue
-        vnf-list            lists information about a vnf
-        vnf-delete          deletes a vnf from the catalogue
-        scenario-create     adds a scenario into the NFVO DB
-        scenario-list       lists information about a scenario
-        scenario-delete     deletes a scenario from the NFVO DB
-        scenario-deploy     deploys a scenario
-        scenario-verify     verifies if a scenario can be deployed (deploys it and
-                            deletes it)
-        instance-scenario-list
-                            lists information about a scenario instance
-        instance-scenario-delete
-                            deletes a scenario instance (and deletes all VM and
-                            net instances in VIM)
-        instance-scenario-status
-                            show the status of a scenario instance
-    
-    optional arguments:
-      -h, --help            show this help message and exit
-      --version             show program's version number and exit
+    $ openmano -h
+    $ usage: openmano [-h] [--version]
+                {config,vnf-create,vnf-list,vnf-delete,scenario-create,scenario-list,scenario-delete,scenario-deploy,scenario-verify,instance-scenario-list,instance-scenario-delete,tenant-create,tenant-delete,tenant-list,datacenter-create,datacenter-delete,datacenter-list,datacenter-net-list,datacenter-edit,tenant-edit,datacenter-net-edit,datacenter-net-update,datacenter-net-delete,datacenter-netnet-delete,datacenter-attach,datacenter-detach}
+                ...
 
 You can get additional help for each command by running:
 
