@@ -12,8 +12,8 @@ Welcome to the openmano wiki!
 - [[Getting started]]
 - [[openmano usage manual|openmano usage]]
 - [[openvim usage manual|openvim usage]]
-- [openmano API](http://github.com/nfvlabs/openmano/blob/master/docs/openmano-api-0.1.pdf "openmano API")
-- [openvim API](http://github.com/nfvlabs/openmano/blob/master/docs/openvim-api-0.5.pdf "openvim API")
+- [openmano API](http://github.com/nfvlabs/openmano/raw/master/docs/openmano-api-0.1.pdf "openmano API")
+- [openvim API](http://github.com/nfvlabs/openmano/raw/master/docs/openvim-api-0.5.pdf "openvim API")
 
 #License
 Check the [License](http://github.com/nfvlabs/openmano/blob/master/LICENSE.txt) file.
