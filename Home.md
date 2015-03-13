@@ -9,9 +9,9 @@ Welcome to the openmano wiki!
 Check how easy is to use openmano in the following [video](http://github.com/nfvlabs/openmano/blob/master/docs/openmano-tutorial).
 
 #Full documentation
-- [Getting started]( "getting started")
-- [openmano usage manual]( "openmano usage manual")
-- [openvim usage manual]( "openvim usage manual")
+- [[Getting started]]
+- [[openmano usage manual]]
+- [[openvim usage manual]]
 - [openmano API](http://github.com/nfvlabs/openmano/blob/master/docs/openmano-api-0.1.pdf "openmano API")
 - [openvim API](http://github.com/nfvlabs/openmano/blob/master/docs/openvim-api-0.5.pdf "openvim API")
 
