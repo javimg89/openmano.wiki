@@ -1,4 +1,3 @@
-
 #Requirements#
 
 For a simple setup to test openmano, two physical servers, both in the same LAN, are required to create a minimal setup for NFV:
