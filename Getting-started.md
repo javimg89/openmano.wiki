@@ -1,3 +1,4 @@
+
 #Requirements#
 
 For a simple setup to test openmano, two physical servers, both in the same LAN, are required to create a minimal setup for NFV:
@@ -20,7 +21,7 @@ We are preparing pre-packaged images to ease the installation process. Meanwhile
 
 For simplicity, both openmano and openvim will be installed in the same server, although they could be installed in different ones. Both programs require an RDBMS such as MySQL or MariaDB. We assume that the database will be hosted also on the same host. Besides, openvim relies on an Openflow controller 
 
-- Install the following packages in the controller node: *mysql, python-yaml, python-libvirt, python-bottle, python-mysqldb, python-jsonchema, python-paramiko*. Other useful packets are *git, screen.*
+- Install the following packages in the controller node: *mysql, python-yaml, python-libvirt, python-bottle, python-mysqldb, python-jsonchema, python-paramiko, git*. Another useful packeage is *screen.*
 
     - In RedHat/Fedora/CentOS:
 
