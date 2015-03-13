@@ -1,4 +1,8 @@
-#openvim client#
+#Table of Contents#
+* [openvim client](#openvim-client)
+* [openvim server](#openvim-server)
+
+#<a name="openvim-client"></a>openvim client#
 
 ##Getting help##
 
@@ -101,7 +105,7 @@ TO COMPLETE
 ##Instances management##
 
 
-#openvim server#
+#<a name="openmano-server"></a>openvim server#
 
 ##<a name="openvimd.cfg"></a>openvimd.cfg##
 
