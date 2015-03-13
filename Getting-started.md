@@ -32,7 +32,7 @@ For simplicity, both openmano and openvim will be installed in the same server, 
 - Clone the git repository:
 
         git clone ...
-        git checkout stable/v0.1
+        git checkout stable/v0.2
 
 - Download **floodlight-0.90** Openflow controller from its [oficial page](http://www.projectfloodlight.org/download/ "floodlight download") and install it following these [[instructions|Floodlight installation]]. Note: not needed in 'test mode'
 
@@ -138,6 +138,8 @@ Every interface attached to this network will use the compute node bridges mybri
 Note: the switch port naming is read from floodlight and printed by tidvimd.py at starting. (not in 'test mode') 
 
 All interfaces attached to this net will be connected  among them and with switch port Te0/1 using openflow rules
+
+There are more commands [[openvim usage manual|openvim usage]], but the rest of things can be managed with openmano server
 
 ##openmano##
 
