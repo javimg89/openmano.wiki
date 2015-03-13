@@ -199,10 +199,8 @@ There are more commands in [[openvim usage manual|openvim usage]], but the rest 
 - Let's deploy the scenarios
 
         ./openmano scenario-deploy simple simple-instance
-        ./openmano scenario-create complex complex-instance
+        ./openmano scenario-deploy complex complex-instance
         ./openmano instance-scenario-list                 #-v,-vv,-vvv for verbosity levels
-
-        ...
 
 You can create your own VNFs, ready for NFV, using these templates and following these guidelines.
 
