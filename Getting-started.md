@@ -5,7 +5,7 @@ For a simple setup to test openmano, two physical servers, both in the same LAN,
 - One server would be the **controller node**, where the openmano components will run. In this node, an Openflow controller will run. No special requirements are needed to run it. It can run in a VM, even though inside the compute node. 
 - The other server would be a **compute node** where the VMs will be deployed. This server must be a Linux system (e.g. RedHat 7.0, CentOS 7.0, Ubuntu Server 14.04) with KVM, qemu and libvirt. In order to get the maximum performance, compute nodes must be configured following these [[guidelines|Compute node configuration]].
 
-**Note**: You can test the entire API and CLI without a compute node and an Openflow controller, running openvim in '**test mode**'. But take into account that, in this mode, no VMs will be actually deployed.
+**Note**: You can test the entire API and CLI without a compute node nor an Openflow controller, running openvim in '**test mode**'. But take into account that, in this mode, no VMs will be actually deployed.
 
 For a full NFV setup, ready for data plane VNFs, extra requirements are needed:
 
@@ -104,13 +104,13 @@ Actions related to the infrastructure must be conveyed through the openvim clien
 
 In 'test mode' we need to provide fake computers with all the necessary information
 
-        ./openvimd host-create ./test/hosts/host-example0.json 
+        ./openvim host-create ./test/hosts/host-example0.json 
         #repeat for host-example1, 2 and 3
-        ./openvimd host-list                             #-v,-vv,-vvv for verbosity levels
+        ./openvim host-list                              #-v,-vv,-vvv for verbosity levels
 
-In real mode is a bit more complex. Follow this [guideline](http://github.com/nfvlabs/openmano/blob/master/docs/compute-node-configuration.md) to configure the host. Then:
+In 'real mode' is a bit more complex. Follow this [guideline](http://github.com/nfvlabs/openmano/blob/master/docs/compute-node-configuration.md) to configure the host. Then:
 
-         ./openvimd host-create                          #answer the questions
+         ./openvim host-create                           #answer the questions
          #difficult to work the first time, be patient :-)
 
 - Let's create a control plane external network, to be connected e.g. to the mybridge bridge (Note: if this bridge does not exist at compute nodes, the VM deployment will fail):
@@ -135,7 +135,7 @@ Every interface attached to this network will use the compute node bridges mybri
          #the attach switch port
          #the mac of the devide at the other side, or empty if not known
 
-Note: the switch port naming is read from floodlight and printed by tidvimd.py at starting. 
+Note: the switch port naming is read from floodlight and printed by tidvimd.py at starting. (not in 'test mode') 
 
 All interfaces attached to this net will be connected  among them and with switch port Te0/1 using openflow rules
 
