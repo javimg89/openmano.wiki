@@ -6,28 +6,21 @@ Follow these steps to install a Floodlight Openflow Controller:
 
         $ sudo apt-get install build-essential default-jdk ant python-dev
 
-2. Configure Java environment variables
-
-        $ vim .bashrc
-
-3. Include following lines at the end of the file
-
-        export JAVA_HOME=/usr/lib/jvm/default-java
-        export PATH=$PATH:$JAVA_HOME
-
-4. Check the path
-
-        $ echo $JAVA_HOME
-
-5. Untar and compile floodlight
+2. Untar and compile floodlight
 
         $ tar xzf floodlight-source-0.90.tar.gz
         $ cd floodlight-0.90
         $ ant
 
-6. Install configuration files and starting scripts
+3. Edit configuration files downloaded from openmano git repository
 
-        $ cd
-        $ tar xzf vpop_scrips.tar.gz
-        $ cp vpop_scrips/floodlight_vpop_* floodlight-90
-        $ cp vpop_scrips/*.sh floodlight-90
+        $ vi ./scripts/flow.properties ./scripts/flow-logback.xml
+
+4.- Run with the command (**./openmano/scripts/start-openflow.sh**)
+
+        #Assuming floodlight and openmano directories are upon current folder
+        $ java  -Dlogback.configurationFile=openmano/scripts/flow-logback.xml \
+          -jar floodlight-0.90/target/floodlight.jar -cf openmano/scripts/flow.properties
+        #Optionally Run the script ./openmano/scripts/start-openflow.sh for launching inside a screen
+        #you can provide floodlight folder as the first parameter
+
