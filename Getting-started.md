@@ -24,10 +24,10 @@ For simplicity, both openmano and openvim will be installed in the same server, 
 
     - In RedHat/Fedora/CentOS:
 
-            sudo yum install mysql python-yaml, python-libvirt, python-bottle, python-mysqldb, python-jsonchema, python-paramiko git screen
+            sudo yum install python-yaml python-libvirt python-bottle python-mysqldb python-jsonschema python-paramiko git screen
     - In Ubuntu/Debian:
 
-            sudo apt-get install mysql python-yaml, python-libvirt, python-bottle, python-mysqldb, python-jsonchema, python-paramiko git screen
+            sudo apt-get install python-yaml python-libvirt python-bottle python-mysqldb python-jsonschema python-paramiko git screen
 
 - Clone the git repository:
 
