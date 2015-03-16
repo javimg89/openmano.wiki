@@ -5,7 +5,7 @@ For a simple setup to test openmano, two physical servers, both in the same LAN,
 - One server would be the **controller node**, where the openmano components will run. In this node, an Openflow controller will run. No special requirements are needed to run it. It can run in a VM, even though inside the compute node. 
 - The other server would be a **compute node** where the VMs will be deployed. This server must be a Linux system (e.g. RedHat 7.0, CentOS 7.0, Ubuntu Server 14.04) with KVM, qemu and libvirt. In order to get the maximum performance, compute nodes must be configured following these [[guidelines|Compute node configuration]].
 
-**Note**: You can test the entire API and CLI without a compute node nor an Openflow controller, running openvim in '**test mode**'. But take into account that, in this mode, no VMs will be actually deployed.
+**Note**: You can test the entire API and CLI without a compute node nor an Openflow controller, running openvim in '**test mode**'. But take into account that in this mode, no VMs will be actually deployed.
 
 For a full NFV setup, ready for data plane VNFs, extra requirements are needed:
 
@@ -16,50 +16,59 @@ A complete guide for setting an NFV Infrastructure can be found [[here|NFV datac
 
 #Installation#
 
-We are preparing pre-packaged images to ease the installation process. Meanwhile, you need to follow these steps.
-
 For simplicity, both openmano and openvim will be installed in the same server, although they could be installed in different ones. Both programs require an RDBMS such as MySQL or MariaDB. We assume that the database will be hosted also on the same host. Besides, openvim relies on an Openflow controller 
+
+##Automatic instalation##
+
+You can download and run an Ubuntu Server LAMP and run the installation script providing the database user and password. For example:
+
+- Download a VDI Ubuntu Server 14.10 LAMP from [[here|https://virtualboximages.com/Ubuntu+14.10+amd64+LAMP+Server+VirtualBox+VDI+Virtual+Computer]]. Run the VM and from inside execute the command:
+
+        wget -q -O - https://github.com/nfvlabs/openmano/raw/master/scripts/install-openmano.sh | sudo bash root adminuser
+        #NOTE: **root adminuser** are the mysql user and password of this VM image
+
+##Manual instalation##
 
 - Install the following packages in the controller node: *mysql, python-yaml, python-libvirt, python-bottle, python-mysqldb, python-jsonchema, python-paramiko, git*. Another useful packeage is *screen.*
 
     - In RedHat/Fedora/CentOS:
 
-            sudo yum install python-yaml python-libvirt python-bottle python-mysqldb python-jsonschema python-paramiko git screen
+            sudo yum install python-yaml python-libvirt python-bottle python-mysqldb \
+            python-jsonschema python-paramiko git screen
     - In Ubuntu/Debian:
 
-            sudo apt-get install python-yaml python-libvirt python-bottle python-mysqldb python-jsonschema python-paramiko git screen
+            sudo apt-get install python-yaml python-libvirt python-bottle python-mysqldb \
+            python-jsonschema python-paramiko git screen
 
 - Clone the git repository:
 
-        git clone ...
-        git checkout stable/v0.2
+        git clone https://github.com/nfvlabs/openmano.git openmano
 
-- Download **floodlight-0.90** Openflow controller from its [oficial page](http://www.projectfloodlight.org/download/ "floodlight download") and install it following these [[instructions|Floodlight installation]]. Note: not needed in 'test mode'
+- Database creation and initialization
+	- Create the two databases
+
+			mysqladmin -u root -p create vim_db
+			mysqladmin -u root -p create mano_db
+
+	- Grant access privileges from localhost. Go to mysql console and use the following commands to create user vim and nfvo, and grant privileges to the databases:
+		
+			mysql> CREATE USER 'vim'@'localhost' identified by 'vimpw';
+			mysql> GRANT ALL PRIVILEGES ON vim_db.* TO 'vim'@'localhost';
+			mysql> CREATE USER 'mano'@'localhost' identified by 'manopw';
+			mysql> GRANT ALL PRIVILEGES ON mano_db.* TO 'mano'@'localhost';       
+
+	- Edit SQL database VIM files [[host_ranking.sql|openvim usage#host_ranking.sql]] and [[of_ports_correspondence.sql|openvim usage#of_ports_correspondence.sql]]
+
+	- Initialize both databases
+
+			openvim/database_utils/init_vim_db.sh vim vimpw vim_db
+			openmano/database_utils/init_mano_db.sh mano manopw mano_db
+- Download **floodlight-0.90** Openflow controller from its [oficial page](http://www.projectfloodlight.org/download/ "floodlight download") and install it following these [[instructions|Floodlight installation]]. **Note**: not needed in 'test mode'. Take in account that an openflow switch is also needed to run the 'normal mode' 
 
 #Configuration#
-##Floodlight Openflow controller configuration
+##Floodlight Openflow controller configuration##
 
-To be added
-
-##DB configuration##
-- Create the two databases
-
-        mysqladmin -u root -p create vim_db
-        mysqladmin -u root -p create mano_db
-
-- Grant access privileges from localhost. Go to mysql console and use the following commands to create user vim and nfvo, and grant privileges to the databases:
-    
-        mysql> CREATE USER 'vim'@'localhost' identified by 'vimpw';
-        mysql> GRANT ALL PRIVILEGES ON vim_db.* TO 'vim'@'localhost';
-        mysql> CREATE USER 'mano'@'localhost' identified by 'manopw';
-        mysql> GRANT ALL PRIVILEGES ON mano_db.* TO 'mano'@'localhost';       
-
-- Edit SQL database VIM files [[host_ranking.sql|openvim usage#host_ranking.sql]] and [[of_ports_correspondence.sql|openvim usage#of_ports_correspondence.sql]]
-
-- Initialize both databases
-
-        openvim/database_utils/init_vim_db.sh vim vimpw vim_db
-        openmano/database_utils/init_mano_db.sh mano manopw mano_db
+- Go to scripts folder and edit the file **./scripts/flow.properties** setting the appropiate port values
 
 ##openvim configuration##
 
@@ -69,7 +78,7 @@ Note: you can activate '*test mode*' uncommenting the line ''test_mode: true''
 
         ./openvimd.py
 
-    Optionally, you can use screen to run openvimd, so that you can close the terminal and access the openvimd screen whenever you want.
+    Optionally, you can use screen to run openvimd, so that you can close the terminal and access the openvimd screen whenever you want. (**./scripts/start-openvim.sh**)
       
         screen -dmS vim                                  # creates a screen with name "vim"
         screen -S vim -p 0 -X stuff "./openvimd.py\n"    # sends a command to the screen
@@ -82,7 +91,7 @@ Note: you can activate '*test mode*' uncommenting the line ''test_mode: true''
 - Start openmano server (optionally, you can use a screen to execute it)
 
         ./openmanod.py
-    Or optionally, you can use screen to run openmanod, so that you can close the terminal and access the openmanod screen whenever you want.
+    Or optionally, you can use screen to run openmanod, so that you can close the terminal and access the openmanod screen whenever you want. (**./scripts/start-openmano.sh**)
 
         screen -dmS mano                                 # creates a screen with name "mano"
         screen -S mano -p 0 -X stuff "./openmanod.py\n"  # sends a command to the screen
@@ -116,7 +125,7 @@ In 'real mode' is a bit more complex. Follow this [guideline](http://github.com/
          ./openvim host-create                           #answer the questions
          #difficult to work the first time, be patient :-)
 
-- Let's create a control plane external network, to be connected e.g. to the mybridge bridge (Note: if this bridge does not exist at compute nodes, the VM deployment will fail):
+- Let's create a control plane external network, to be connected e.g. to the mybridge bridge (**Note**: if this bridge does not exist at compute nodes, the VM deployment will fail):
 
          ./openvim net-create
          # provide a name, 
