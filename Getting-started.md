@@ -18,7 +18,7 @@ A complete guide for setting an NFV Infrastructure can be found [[here|NFV datac
 
 For simplicity, both openmano and openvim will be installed in the same server, although they could be installed in different ones. Both programs require an RDBMS such as MySQL or MariaDB. We assume that the database will be hosted also on the same host. Besides, openvim relies on an Openflow controller 
 
-##Automatic instalation##
+##Automatic installation##
 
 You can download and run an Ubuntu Server LAMP and run the installation script providing the database user and password. For example:
 
@@ -27,7 +27,7 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
         wget -q -O - https://github.com/nfvlabs/openmano/raw/master/scripts/install-openmano.sh | sudo bash root adminuser
         #NOTE: **root adminuser** are the mysql user and password of this VM image
 
-##Manual instalation##
+##<a name="manual-installation"></a>Manual installation##
 
 - Install the following packages in the controller node: *mysql, python-yaml, python-libvirt, python-bottle, python-mysqldb, python-jsonchema, python-paramiko, git*. Another useful packeage is *screen.*
 
