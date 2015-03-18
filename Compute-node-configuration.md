@@ -60,7 +60,7 @@ We assume that you are using Intel X520 NICs. In case you are using other NICs, 
         modprobe.blacklist=ixgbevf
 
 #Pre-provision of Linux bridges#
-Openmano relies on Linux bridges to interconnect VMs when there no high performance requirements for I/O. This is the case of control plane interfaces.
+Openmano relies on Linux bridges to interconnect VMs when there are no high performance requirements for I/O. This is the case of control plane VNF interfaces that are expected to carry a small amount of traffic.
 
 A set of Linux bridges must be created on every host. Every Linux bridge must be attached to a physical host interface with a specific VLAN. In addition, a external switch must be used to interconnect those physical host interfaces. Bear in mind that the host interfaces used for data plane VM interfaces will be different from the host interfaces used for control plane VM interfaces.
 
