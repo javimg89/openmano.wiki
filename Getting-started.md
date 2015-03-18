@@ -79,7 +79,7 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
 
 			openvim/database_utils/init_vim_db.sh vim vimpw vim_db
 			openmano/database_utils/init_mano_db.sh mano manopw mano_db
-- Download **floodlight-0.90** Openflow controller from its [oficial page](http://www.projectfloodlight.org/download/ "floodlight download") and install it following these [[instructions|Floodlight installation]]. **Note**: not needed in 'test mode'. Take in account that an openflow switch is also needed to run the 'normal mode' 
+- Download **floodlight-0.90** Openflow controller from its [oficial page](http://www.projectfloodlight.org/download/ "floodlight download") and install it following these [[instructions|Floodlight installation]]. **Note**: not needed in 'test mode'. Take in account that an openflow switch is also needed to run the 'real mode' 
 
 #<a name="configuration"></a>Configuration#
 ##Floodlight OpenFlow controller configuration##
@@ -89,7 +89,7 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
 ##openvim configuration##
 
 - Go to openvim folder and edit [[openvimd.cfg|openvim usage#openvimd.cfg]].
-Note: you can activate '*test mode*' uncommenting the line ''test_mode: true''
+Note: by default it run in '**test mode**'. You can change to '**real mode**' commenting the line ''test_mode: true''
 - Start openvim server
 
         ./openvimd.py
@@ -130,13 +130,13 @@ Actions related to the infrastructure must be conveyed through the openvim clien
 
 - Let's attach compute nodes
 
-In 'test mode' we need to provide fake computers with all the necessary information
+In '**test mode**' we need to provide fake computers with all the necessary information
 
         ./openvim host-create ./test/hosts/host-example0.json 
         #repeat for host-example1, 2 and 3
         ./openvim host-list                              #-v,-vv,-vvv for verbosity levels
 
-In 'real mode' is a bit more complex. Follow this [guideline](http://github.com/nfvlabs/openmano/blob/master/docs/compute-node-configuration.md) to configure the host. Then:
+In '**real mode**' is a bit more complex. Follow this [guideline](http://github.com/nfvlabs/openmano/blob/master/docs/compute-node-configuration.md) to configure the host. Then:
 
          ./openvim host-create                           #answer the questions
          #difficult to work the first time, be patient :-)
@@ -149,6 +149,7 @@ In 'real mode' is a bit more complex. Follow this [guideline](http://github.com/
          # default 'true' to be external
          # connected to 'bridge:mybridge'
          #an uuid is obtained
+         #**NOTE**: you can edit the ./template/network.yaml and run './openvim net-create ./template/network.yaml'
 Every interface attached to this network will use the compute node bridges mybridge
 
 - Let's create a data plane external network for dataplane, to be connected to the openflow switch port 'Te0/1' that is cable outside the datacenter, e.g. internet:
@@ -160,7 +161,7 @@ Every interface attached to this network will use the compute node bridges mybri
          ./openvim port-create
          #provide name, the obtained network uuid, 
          #vlan if packet at port must be vlan tagged, empty otherwise
-         #the attach switch port
+         #the attach switch port, e.g. 'Te0/1'
          #the mac of the devide at the other side, or empty if not known
 
 Note: the switch port naming is read from floodlight and printed by tidvimd.py at starting. (not in 'test mode') 
