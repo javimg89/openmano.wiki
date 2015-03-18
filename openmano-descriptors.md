@@ -29,6 +29,7 @@ Next figures show the internal structure of those VNFs. Specific performance req
 <div style="text-align: center">
 <img src="https://github.com/nfvlabs/openmano/raw/master/images/descriptors/vnf-template.png" alt="vnf template for single VM VNF" height=300/>
 <img src="https://github.com/nfvlabs/openmano/raw/master/images/descriptors/vnf-template-2vm.png" alt="vnf template for multi VM VNF" height=300/>
+</div>
 
 In addition, we are also providing [here](https://github.com/nfvlabs/openmano/tree/master/openmano/vnfs/examples) some examples of VNFD.
 
