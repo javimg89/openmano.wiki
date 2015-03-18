@@ -10,8 +10,8 @@
 
 Next figure shows the architecture of openMANO. It consists of three main modules (openvimd, openmanod and openmano-gui) and two command line clients (openvim and openmano).
 
-<img src="https://github.com/nfvlabs/openmano/raw/master/images/openmano-architecture.png" alt="openmano architecture" height="500"/>
-
+<div style="text-align: center">
+<img src="https://github.com/nfvlabs/openmano/raw/master/images/openmano-architecture.png" alt="openmano architecture" height="500"/></div>
 External components are managed by openvimd. Compute nodes and image storage are directly managed by openvimd, while switches are indirectly managed by openvimd: the Floodlight Openflow Controller controls the switches, and openvimd interacts with the Floodlight OFC.
 
 #<a name="requirements"></a>Requirements#
