@@ -58,3 +58,10 @@ We assume that you are using Intel X520 NICs. In case you are using other NICs, 
 - Blacklist the ixgbevf module, by adding the following to the grub command line. This must be done after adding this host to the openvim, but not before. The reason for blacklisting this driver is because it causes that the vlan tag of broadcast packets are not properly removed when received by an SRIOV port  
 
         modprobe.blacklist=ixgbevf
+
+#Pre-provision of Linux bridges#
+Openmano relies on Linux bridges to interconnect VMs when there no high performance requirements for I/O. This is the case of control plane interfaces.
+
+A set of Linux bridges must be created on every host. Every Linux bridge must be attached to a physical host interface with a specific VLAN. In addition, a external switch must be used to interconnect those physical host interfaces. Bear in mind that the host interfaces used for data plane VM interfaces will be different from the host interfaces used for control plane VM interfaces.
+
+The whole process for pre-provisioning the Linux Bridges is not documented yet.
