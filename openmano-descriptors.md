@@ -34,13 +34,13 @@ In addition, we are also providing [here](https://github.com/nfvlabs/openmano/tr
 An NSD contains the following main properties:
 - name: unique name of the network scenario
 - topology: it defines the nodes (VNFs and networks) and its connections:
-    - nodes. Each node has the following properties:
+    - **nodes**. Each node has the following properties:
         - type: VNF (for a VNF), network (for a internal/private scenario network), external_network (for a datacenter network, previously created as external/public).
         - VNF model (only for VNF): this must match a VNF previosly created with a VNF Descriptor
         - model (only for networks). In case of an external/public datacenter network, the name of the network must be included here. In case of an internal/private network, the model must be bridge_net (for control plane networks) or dataplane_net (for data plane networks).
-    - connections. Each connection has a name and the set of nodes (VNFs and networks) that must be interconnected together. Openmano intelligently distinguishes if the L2 network that will be created needs to be point-to-point or point-to-multipoint.
+    - **connections**. Each connection has a name and the set of nodes (VNFs and networks) that must be interconnected together. Openmano intelligently distinguishes if the L2 network that will be created needs to be point-to-point or point-to-multipoint.
 
 We are providing together with the code an [NSD template](https://github.com/nfvlabs/openmano/raw/master/openmano/scenarios/scenario-template.yaml) to help in the creation of network scenarios. Next figure shows the internal structure of that scenario template.
-<img src="https://github.com/nfvlabs/openmano/raw/master/images/descriptors/scenario-template.png" alt="network scenario template" height=350/>
+<img src="https://github.com/nfvlabs/openmano/raw/master/images/descriptors/scenario-template.png" alt="network scenario template" height=350 align=middle/>
 
 In addition, we are also providing [here](https://github.com/nfvlabs/openmano/tree/master/openmano/scenarios/examples) some examples of NSD.
