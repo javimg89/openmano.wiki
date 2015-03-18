@@ -25,8 +25,8 @@ We are providing together with the code 2 templates of VNFD to help in the creat
 - [Multi-VM VNF](https://github.com/nfvlabs/openmano/raw/master/openmano/vnfs/vnf-template-2vm.yaml)
 
 Next figures show the internal structure of those VNFs. Specific performance requirements are not shown in the figures.
-<img src="https://github.com/nfvlabs/openmano/raw/master/images/descriptors/vnf-template.png" alt="vnf template for single VM VNF" height=350/>
-<img src="https://github.com/nfvlabs/openmano/raw/master/images/descriptors/vnf-template-2vm.png" alt="vnf template for multi VM VNF" height=350/>
+<img src="https://github.com/nfvlabs/openmano/raw/master/images/descriptors/vnf-template.png" alt="vnf template for single VM VNF" height=300 align=middle/>
+<img src="https://github.com/nfvlabs/openmano/raw/master/images/descriptors/vnf-template-2vm.png" alt="vnf template for multi VM VNF" height=300 align=middle/>
 
 In addition, we are also providing [here](https://github.com/nfvlabs/openmano/tree/master/openmano/vnfs/examples) some examples of VNFD.
 
