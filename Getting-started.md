@@ -220,6 +220,7 @@ There are more commands in [[openvim usage manual|openvim usage]], but the rest 
 You can create your own VNFs, ready for NFV, using these templates and following these guidelines.
 
 #Full documentation
+- [[Compute node configuration]]
 - [[openmano usage manual|openmano usage]]
 - [[openvim usage manual|openvim usage]]
 - [openmano API](https://github.com/nfvlabs/openmano/raw/master/docs/openmano-api-0.1.pdf "openmano API")
