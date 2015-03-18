@@ -23,6 +23,24 @@ You can get additional help for each command by running:
 
 ##Setting environment variables##
 
+Run 'openmano config' to check the current environment variables:
+
+        ./openmano config                                #show openmano related variables
+
+In order to change env variables, run:
+
+        export OPENMANO_TENANT=<obtained uuid> 
+        export OPENMANO_HOST=<http_host of openmanod.cfg>
+        export OPENMANO_PORT=<http_port of openmanod.cfg>
+        #Optionally you can configure OPENMANO_DATACENTER CLI variable,
+        #but not needed if only one datacenter is present
+        export OPENMANO_DATACENTER=<datacenter uuid>
+
+You can also insert them at .bashrc for automatic loading at login:
+
+        echo "export OPENMANO_TENANT=<...>" >> /home/${USER}/.bashrc
+        echo "export OPENMANO_HOST=<...>" >> /home/${USER}/.bashrc
+        echo "export OPENMANO_PORT=<...>" >> /home/${USER}/.bashrc
 
 ##VNFs##
 
