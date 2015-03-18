@@ -231,6 +231,7 @@ You can create your own VNFs, ready for NFV, using these templates and following
 
 #<a name="additional-documentation"></a>Additional documentation
 - [[Compute node configuration]]
+- [[openmano descriptors]]
 - [[openmano usage manual|openmano usage]]
 - [[openvim usage manual|openvim usage]]
 - [openmano API](https://github.com/nfvlabs/openmano/raw/master/docs/openmano-api-0.1.pdf "openmano API")
