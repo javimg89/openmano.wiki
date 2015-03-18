@@ -172,20 +172,32 @@ There are more commands in [[openvim usage manual|openvim usage]], but the rest 
 
 ##openmano##
 
-- Let's configure the mano CLI client. Needed if you have changed the openmanod.cfg file
+- Let's configure the openmano CLI client. This is only necessary if you have changed the file 'openmanod.cfg'
+    - List the environment variables
 
-        ./openmano config                                #show openmano related variables
-        
+            ./openmano config                                #show openmano env variables
+
+    - Update the environment variables accordingly:
+
+            export OPENMANO_HOST=<http_host of openmanod.cfg>
+            export OPENMANO_PORT=<http_port of openmanod.cfg>
+            ./openmano config                                #show openmano env variables
+
 - Let's create a new tenant, and configure CLI for use this tenant
 
         ./openmano tenant-create mytenant --description=tenant-description
         ./openmano tenant-list                           #show list of tenants uuid and name
 
+- Take the uuid and update the environment variable associated to the openmano tenant:
+
+        export OPENMANO_TENANT=<obtained uuid> 
+        ./openmano config                                #show openmano env variables
+
 - Let's create a new datacenter, associate to our tenant, and obtain the external nets
 
         ./openmano datacenter-create myvim http://localhost:9080/openvim
         ./openmano datatacenter-list --all               #show all datacenters
-        ./openmano datacenter-attach myvim
+        ./openmano datacenter-attach myvim               #attach your tenant mytenant to datacenter myvim
         ./openmano datatacenter-list                     #show datacenters associated to our tenant
         ./openmano datacenter-net-update myvim
         
