@@ -1,10 +1,20 @@
-#Introduction#
+#Table of Contents#
+* [Introduction](#introduction)
+* [Requirements](#requirements)
+* [Installation](#installation)
+* [Configuration](#configuration)
+* [How to use it](#how-to-use-it)
+* [Additional documentation](#additional-documentation)
+
+#<a name="introduction"></a>Introduction#
 
 Next figure shows the architecture of openMANO. It consists of three main modules (openvimd, openmanod and openmano-gui) and two command line clients (openvim and openmano).
 
-External components are managed by openvimd. Compute nodes and image storage are directly managed by openvimd, while switches are indirectly managed by openvimd: the Floodlight Openflow Controller controls the switches and openvimd controls the Floodligh OFC.
+<img src="https://github.com/nfvlabs/openmano/raw/master/images/openmano-architecture.png" alt="openmano" height="500"/>
 
-#Requirements#
+External components are managed by openvimd. Compute nodes and image storage are directly managed by openvimd, while switches are indirectly managed by openvimd: the Floodlight Openflow Controller controls the switches, and openvimd interacts with the Floodlight OFC.
+
+#<a name="requirements"></a>Requirements#
 
 For a simple setup to test openmano, two physical servers, both in the same LAN, are required to create a minimal setup for NFV:
 
@@ -20,11 +30,11 @@ For a full NFV setup, ready for data plane VNFs, extra requirements are needed:
 
 A complete guide for setting an NFV Infrastructure can be found [[here|NFV datacenter]].
 
-#Installation#
+#<a name="installation"></a>Installation#
 
 For simplicity, both openmano and openvim will be installed in the same server, although they could be installed in different ones. Both programs require an RDBMS such as MySQL or MariaDB. We assume that the database will be hosted also on the same host. Besides, openvim relies on an Openflow controller 
 
-##Automatic installation##
+##<a name="automatic-installation"></a>Automatic installation##
 
 You can download and run an Ubuntu Server LAMP and run the installation script providing the database user and password. For example:
 
@@ -71,8 +81,8 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
 			openmano/database_utils/init_mano_db.sh mano manopw mano_db
 - Download **floodlight-0.90** Openflow controller from its [oficial page](http://www.projectfloodlight.org/download/ "floodlight download") and install it following these [[instructions|Floodlight installation]]. **Note**: not needed in 'test mode'. Take in account that an openflow switch is also needed to run the 'normal mode' 
 
-#Configuration#
-##Floodlight Openflow controller configuration##
+#<a name="configuration"></a>Configuration#
+##Floodlight OpenFlow controller configuration##
 
 - Go to scripts folder and edit the file **./scripts/flow.properties** setting the appropiate port values
 
@@ -103,7 +113,7 @@ Note: you can activate '*test mode*' uncommenting the line ''test_mode: true''
         screen -S mano -p 0 -X stuff "./openmanod.py\n"  # sends a command to the screen
 
 
-#How to use it#
+#<a name="how-to-use-it"></a>How to use it#
 ##openvim##
 Actions related to the infrastructure must be conveyed through the openvim client. 
 
@@ -219,9 +229,10 @@ There are more commands in [[openvim usage manual|openvim usage]], but the rest 
 
 You can create your own VNFs, ready for NFV, using these templates and following these guidelines.
 
-#Full documentation
+#<a name="additional-documentation"></a>Additional documentation
 - [[Compute node configuration]]
 - [[openmano usage manual|openmano usage]]
 - [[openvim usage manual|openvim usage]]
 - [openmano API](https://github.com/nfvlabs/openmano/raw/master/docs/openmano-api-0.1.pdf "openmano API")
 - [openvim API](https://github.com/nfvlabs/openmano/raw/master/docs/openvim-api-0.5.pdf "openvim API")
+- [[Wiki home|home]]
