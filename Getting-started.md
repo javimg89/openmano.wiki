@@ -175,60 +175,49 @@ There are more commands in [[openvim usage manual|openvim usage]], but the rest 
 - Let's configure the mano CLI client. Needed if you have changed the openmanod.cfg file
 
         ./openmano config                                #show openmano related variables
-        #To change variables run
-        export OPENMANO_HOST=<http_host of openmanod.cfg>
-        export OPENMANO_PORT=<http_port of openmanod.cfg>
-        #You can insert at .bashrc for authomatic loading at login:
-        echo "export OPENMANO_HOST=<...>" >> /home/${USER}/.bashrc
-        echo "export OPENMANO_PORT=<...>" >> /home/${USER}/.bashrc
         
 - Let's create a new tenant, and configure CLI for use this tenant
 
         ./openmano tenant-create mytenant --description=tenant-description
         ./openmano tenant-list                           #show list of tenants uuid and name
-        export OPENMANO_TENANT=<obtained uuid> 
-        echo "export OPENMANO_TENANT=<...>" >> /home/${USER}/.bashrc
 
 - Let's create a new datacenter, associate to our tenant, and obtain the external nets
 
         ./openmano datacenter-create myvim http://localhost:9080/openvim
         ./openmano datatacenter-list --all               #show all datacenters
-        #associate this datacenter to the running tenant, 
-        #if not specify, this will create a tenant at openvim
         ./openmano datacenter-attach myvim
         ./openmano datatacenter-list                     #show datacenters associated to our tenant
-
-        #Optionally you can configure OPENMANO_DATACENTER CLI variable,
-        #but not needed if only one datacenter is present
-
-        #upload the external nets of datacenter to the mano database
         ./openmano datacenter-net-update myvim
         
-- Let's create a VNF based on a generic Ubuntu image using the generic [VNF descriptor]((http://github.com/nfvlabs/openmano/blob/master/descriptors/generic-vnfd.yaml "generic-vnfd.yaml")  ./VNF/template.yaml
+- Let's create some VNFs using the examples of VNF descriptors provided with the code
 
-    - Note: for 'test mode' it is not needed to have a real image.
-    - Copy one testing image file to the compute nodes repository (not needed for '**test mode**')
-    - set the right path at 'VNFC image' field of descriptors (not needed for '**test mode**')
-    - create the VNFs
+        ./openmano vnf-create vnfs/examples/linux.yaml
+        ./openmano vnf-create vnfs/examples/dataplaneVNF1.yaml
+        ./openmano vnf-create vnfs/examples/dataplaneVNF2.yaml
+        ./openmano vnf-list                               #-v,-vv,-vvv for verbosity levels
 
-            ./openmano vnf-create ./vnfs/examples/linux.yaml
-            ./openmano vnf-create ./vnfs/examples/vnf1.yaml
-            ./openmano vnf-create ./vnfs/examples/vnf2.yaml
-            ./openmano vnf-list                               #-v,-vv,-vvv for verbosity levels
+    You can see the internal structure of the previous VNFs in the following figures:
+    - [linux](https://github.com/nfvlabs/openmano/raw/master/images/descriptors/example-linux.png)
+    - [dataplaneVNF1](https://github.com/nfvlabs/openmano/raw/master/images/descriptors/example-dataplanevnf1.png)
+    - [dataplaneVNF2](https://github.com/nfvlabs/openmano/raw/master/images/descriptors/example-dataplanevnf3.png)
 
-- Let's create new scenarios
+- Let's create some scenarios using the examples provided with the code
 
         ./openmano scenario-create ./scenarios/examples/simple.yaml
         ./openmano scenario-create ./scenarios/examples/complex.yaml
         ./openmano scenario-list                          #-v,-vv,-vvv for verbosity levels
 
-- Let's deploy the scenarios
+    You can see the internal structure of the previous Network Scenarios in the following figures:
+    - [simple](https://github.com/nfvlabs/openmano/raw/master/images/descriptors/example-simple.png)
+    - [complex](https://github.com/nfvlabs/openmano/raw/master/images/descriptors/example-complex.png)
+
+- Let's deploy the scenarios. Scenario instances will be created.
 
         ./openmano scenario-deploy simple simple-instance
         ./openmano scenario-deploy complex complex-instance
         ./openmano instance-scenario-list                 #-v,-vv,-vvv for verbosity levels
 
-You can create your own VNFs, ready for NFV, using these templates and following these guidelines.
+You can create your own VNFs and Network Scenarios using these templates ([VNFD templates](https://github.com/nfvlabs/openmano/tree/master/openmano/vnfs), [NSD templates](https://github.com/nfvlabs/openmano/tree/master/openmano/scenarios)), and following these [[guidelines|openmano-descriptors]].
 
 #<a name="additional-documentation"></a>Additional documentation
 - [[Compute node configuration]]
