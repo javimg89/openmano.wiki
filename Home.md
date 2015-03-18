@@ -23,6 +23,7 @@ Manual installation can be done following these [instructions](https://github.co
 #Full documentation
 - [Getting started](https://github.com/nfvlabs/openmano/wiki/Getting-started "getting started")
 - [Compute node configuration](https://github.com/nfvlabs/openmano/wiki/Compute-node-configuration "compute node configuration")
+- [openmano descriptors](https://github.com/nfvlabs/openmano/wiki/openmano-descriptors "openmano descriptors")
 - [openmano usage manual](https://github.com/nfvlabs/openmano/wiki/openmano-usage "openmano usage manual")
 - [openvim usage manual](https://github.com/nfvlabs/openmano/wiki/openvim-usage  "openvim usage manual")
 - [openmano API](https://github.com/nfvlabs/openmano/raw/master/docs/openmano-api-0.1.pdf "openmano API")
