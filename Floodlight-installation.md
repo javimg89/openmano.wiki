@@ -12,9 +12,7 @@ Follow these steps to install a Floodlight Openflow Controller:
         $ cd floodlight-0.90
         $ ant
 
-3. Edit configuration files downloaded from openmano git repository
-
-        $ vi ./scripts/flow.properties ./scripts/flow-logback.xml
+3. Edit the following configuration files **scripts/flow.properties** and **scripts/flow-logback.xml** in case you want to change the listening ports.
 
 4.- Run with the command (**./openmano/scripts/start-openflow.sh**)
 
