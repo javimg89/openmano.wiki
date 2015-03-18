@@ -1,3 +1,9 @@
+#Introduction#
+
+Next figure shows the architecture of openMANO. It consists of three main modules (openvimd, openmanod and openmano-gui) and two command line clients (openvim and openmano).
+
+External components are managed by openvimd. Compute nodes and image storage are directly managed by openvimd, while switches are indirectly managed by openvimd: the Floodlight Openflow Controller controls the switches and openvimd controls the Floodligh OFC.
+
 #Requirements#
 
 For a simple setup to test openmano, two physical servers, both in the same LAN, are required to create a minimal setup for NFV:
