@@ -47,9 +47,4 @@ You can get additional help for each command by running:
     
     #other MANO parameters
     vnf_repository: /home/user/workspace/openmano/openmano/vnfrepo   # Folder where the VNF descriptors will be stored 
-    
-#NFV Descriptors#
-
-##VNF Descriptor (VNFD)##
-
-##Network Scenario Descriptor (NSD)##
+   
