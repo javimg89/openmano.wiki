@@ -40,7 +40,9 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
 
 - Download a VDI Ubuntu Server 14.10 LAMP from [[here|https://virtualboximages.com/Ubuntu+14.10+amd64+LAMP+Server+VirtualBox+VDI+Virtual+Computer]]. Run the VM and from inside execute the command:
 
-        wget -q -O - https://github.com/nfvlabs/openmano/raw/master/scripts/install-openmano.sh | sudo bash root adminuser
+        wget -q -O - https://github.com/nfvlabs/openmano/raw/master/scripts/install-openmano.sh
+        chmod +x install-openmano.sh 
+        sudo ./install-openmano.sh root adminuser
         #NOTE: **root adminuser** are the mysql user and password of this VM image
 
 ##<a name="manual-installation"></a>Manual installation##
