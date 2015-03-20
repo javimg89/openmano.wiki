@@ -47,16 +47,16 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
 
 ##<a name="manual-installation"></a>Manual installation##
 
-- Install the following packages in the controller node: *mysql, python-yaml, python-libvirt, python-bottle, python-mysqldb, python-jsonchema, python-paramiko, git*. Another useful packeage is *screen.*
+- Install the following packages in the controller node: *mysql, python-yaml, python-libvirt, python-bottle, python-mysqldb, python-jsonchema, python-paramiko, python-bs4, git*. Another useful packeage is *screen.*
 
     - In RedHat/Fedora/CentOS:
 
             sudo yum install python-yaml python-libvirt python-bottle python-mysqldb \
-            python-jsonschema python-paramiko git screen
+            python-jsonschema python-paramiko python-bs4 git screen
     - In Ubuntu/Debian:
 
             sudo apt-get install python-yaml python-libvirt python-bottle python-mysqldb \
-            python-jsonschema python-paramiko git screen
+            python-jsonschema python-paramiko python-bs4 git screen
 
 - Clone the git repository:
 
