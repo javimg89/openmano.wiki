@@ -239,6 +239,6 @@ You can create your own VNFs and Network Scenarios using these templates ([VNFD 
 - [[openmano descriptors]]
 - [[openmano usage manual|openmano usage]]
 - [[openvim usage manual|openvim usage]]
-- openmano API comming soon
+- (openmano API comming soon)
 - [openvim API](https://github.com/nfvlabs/openmano/raw/master/docs/openvim-api-0.5.pdf "openvim API")
 - [[Wiki home|home]]
