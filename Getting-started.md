@@ -44,6 +44,7 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
         chmod +x install-openmano.sh 
         sudo ./install-openmano.sh root adminuser
         #NOTE: **root adminuser** are the mysql user and password of this VM image
+- Other tested distributions are [[Ubuntu Server 14.04 LTS|http://virtualboxes.org/images/ubuntu-server/]] (ubuntu/reverse), [[Ubuntu Desktop 64bits 14.04.2 LTS|http://sourceforge.net/projects/osboxes/files/vms/vbox/Ubuntu/14.04/14.04.2/Ubuntu_14.04.2-64bit.7z/download]](osboxes/osboxes.org)
 
 ##<a name="manual-installation"></a>Manual installation##
 
@@ -238,6 +239,6 @@ You can create your own VNFs and Network Scenarios using these templates ([VNFD 
 - [[openmano descriptors]]
 - [[openmano usage manual|openmano usage]]
 - [[openvim usage manual|openvim usage]]
-- [openmano API](https://github.com/nfvlabs/openmano/raw/master/docs/openmano-api-0.1.pdf "openmano API")
+- openmano API comming soon
 - [openvim API](https://github.com/nfvlabs/openmano/raw/master/docs/openvim-api-0.5.pdf "openvim API")
 - [[Wiki home|home]]
