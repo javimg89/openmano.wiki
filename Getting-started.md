@@ -139,7 +139,7 @@ In '**test mode**' we need to provide fake computers with all the necessary info
         #repeat for host-example1, 2 and 3
         ./openvim host-list                              #-v,-vv,-vvv for verbosity levels
 
-In '**real mode**' is a bit more complex. Follow this [guideline](http://github.com/nfvlabs/openmano/blob/master/docs/compute-node-configuration.md) to configure the host. Then:
+In '**real mode**' is a bit more complex. Follow this [[guideline|Compute node configuration]] to configure the host. Then:
 
          ./openvim host-create                           #answer the questions
          #difficult to work the first time, be patient :-)
