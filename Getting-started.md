@@ -84,12 +84,14 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
 			openmano/database_utils/init_mano_db.sh mano manopw mano_db
 - Download **floodlight-0.90** Openflow controller from its [oficial page](http://www.projectfloodlight.org/download/ "floodlight download") and install it following these [[instructions|Floodlight installation]]. **Note**: not needed in 'test mode'. Take in account that an openflow switch is also needed to run the 'real mode' 
 
-- openmano-gui web instalation at ULL (http://localhost/mano)
+- openmano-gui web instalation at ULL (http://localhost/**openmano**)
 
         #allow apache user (www-data) grant access to the files, changing user owner
+        #ensure path is accesible for this user
         sudo chown -R www-data ./openmano-gui
         #create a link 
-        sudo ln -s ./openmano-gui /var/www/html/mano
+        sudo ln -s /<path...>/openmano-gui /var/www/html/openmano  
+        #if web can not be loaded, run 'tail /var/log/apache2/error.log' to show clues on the problem
 
 #<a name="configuration"></a>Configuration#
 ##Floodlight OpenFlow controller configuration##
@@ -121,7 +123,6 @@ Note: by default it run in '**test mode**'. You can change to '**real mode**' co
 
         screen -dmS mano                                 # creates a screen with name "mano"
         screen -S mano -p 0 -X stuff "./openmanod.py\n"  # sends a command to the screen
-
 
 #<a name="how-to-use-it"></a>How to use it#
 ##openvim##
@@ -240,6 +241,18 @@ There are more commands in [[openvim usage manual|openvim usage]], but the rest 
         ./openmano instance-scenario-list                 #-v,-vv,-vvv for verbosity levels
 
 You can create your own VNFs and Network Scenarios using these templates ([VNFD templates](https://github.com/nfvlabs/openmano/tree/master/openmano/vnfs), [NSD templates](https://github.com/nfvlabs/openmano/tree/master/openmano/scenarios)), and following these [[guidelines|openmano-descriptors]].
+
+##openmano-gui##
+
+First, edit and configure the **./openmano-gui/config.php** file. It is needed to get the tenant added at openmano in the previos step and set the **$mano_tenant** variable properly. In case of using different configuration than explained above it is needed to modify other variables.
+
+Web server is accesible with url **http://server/openmano**. It contain three main modules:
+- **Scenarios**. Left side: scenario and instance scenario list. Right side: scenario/instance details of the left side selected element. The upper button allows:
+  - **New**: To create a new scenario dragging and drop the left VNF/nets catalogue. You can connect the VNF interfaces among them with the mouse. Do not forget to **save**.
+  - Action over the left side selected scenario, as **Save** its topology changes, **Deploy** it, **Clone** in order to create a new one using the current scenario as starting point, **Delete**, ...
+  - Action over left side selected instance-scenario, as **Update** to see the current status of running VNFs, **Delete** to undeploy the instance, **Start**, **Shutdown**, **Force off**, **Reboot**, **Rebuild** over selected VNFs or/and VMs of the instance,  ...
+- **VNFs**. Left side: list of VNF and external nets. Right side: under construction
+- **Physical**. Left side: list of openvim compute nodes and deployed virtual machines. Right side: under construction
 
 #<a name="additional-documentation"></a>Additional documentation
 - [[Compute node configuration]]
