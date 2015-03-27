@@ -84,6 +84,13 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
 			openmano/database_utils/init_mano_db.sh mano manopw mano_db
 - Download **floodlight-0.90** Openflow controller from its [oficial page](http://www.projectfloodlight.org/download/ "floodlight download") and install it following these [[instructions|Floodlight installation]]. **Note**: not needed in 'test mode'. Take in account that an openflow switch is also needed to run the 'real mode' 
 
+- openmano-gui web instalation at ULL (http://localhost/mano)
+
+        #allow apache user (www-data) grant access to the files, changing user owner
+        sudo chown -R www-data ./openmano-gui
+        #create a link 
+        sudo ln -s ./openmano-gui /var/www/html/mano
+
 #<a name="configuration"></a>Configuration#
 ##Floodlight OpenFlow controller configuration##
 
