@@ -1,4 +1,4 @@
-Openmano descriptors are the descriptors used in openmano for describing Virtualised Network Functions (VNF) and Network Scenarios (NS):
+Openmano descriptors are used in openmano module for defining Virtualised Network Functions (VNF) and Network Scenarios (NS):
 - **Virtualised Network Functions (VNF)** are SW-based network functions that can be deployed on an NFV datacenter
 - **Network Scenarios (NS)** are topologies of VNFs and their interconnections. Interconnections are typically point-to-point L2 networks, but could also be point-to-multipoint L2 networks. This term is very similar to the term "Network Service", used in ETSI NFV ISG.
 
