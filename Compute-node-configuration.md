@@ -14,8 +14,9 @@ The main configuration that must be applied to the compute node are the followin
 Next, a full description of the configuration is described:
 
 #IOMMU TLB cache support#
-- Use kernel 3.14 or higher in order to support huge page TLB cache in IOMMU. For that, you can apply the following kernel patch:
+- Use kernel 3.14 or higher in order to support huge page TLB cache in IOMMU. In case you are using an older kernel, you should update your kernel. For instance, you can apply the following kernel patch for CentOS 7.0:
 
+        $ wget ftp://fr2.rpmfind.net/linux/centos/7.0.1406/os/x86_64/Packages/kernel-3.10.0-123.el7.x86_64.rpm
         $ rpm -Uvh kernel-3.10.0-123.el7gig2.x86_64.rpm --oldpackage
 
 #Enabling IOMMU#
