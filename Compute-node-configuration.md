@@ -14,9 +14,9 @@ The main configuration that must be applied to the compute node are the followin
 Next, a full description of the configuration is described:
 
 #IOMMU TLB cache support#
-- Use kernel 3.14 or higher in order to support huge page TLB cache in IOMMU. In case you are using an older kernel, you should update your kernel. For instance, you can apply the following kernel patch for CentOS 7.0:
+- Use kernel 3.14 or higher in order to support huge page TLB cache in IOMMU. In case you are using an older kernel, you should update your kernel. For instance, you can use the following kernel for RHEL 7.0:
 
-        $ wget ftp://fr2.rpmfind.net/linux/centos/7.0.1406/os/x86_64/Packages/kernel-3.10.0-123.el7.x86_64.rpm
+        $ wget http://people.redhat.com/~mtosatti/qemu-kvm-take5/kernel-3.10.0-123.el7gig2.x86_64.rpm
         $ rpm -Uvh kernel-3.10.0-123.el7gig2.x86_64.rpm --oldpackage
 
 #Enabling IOMMU#
@@ -28,7 +28,8 @@ Next, a full description of the configuration is described:
 - Enable 1G hugepages, by adding the following to the grub command line
 
         default_hugepagesz=1G hugepagesz=1G
-- Reserve 1G hugepages in all NUMA nodes, leaving some memory for the host OS. For instance, in a system with 2 NUMA nodes, in case we want to reserve 4GB for the host OS (2GB on each NUMA node):  
+
+- Reserve 1G hugepages in all NUMA nodes, leaving some memory for the host OS. For instance, in a system with 2 NUMA nodes, in case we want to reserve 4GB for the host OS (2GB on each NUMA node), and all remaining memory for hugepages:  
 
         totalmem=`dmidecode --type 17|grep Size |grep MB |gawk '{suma+=$2} END {print suma/1024}'`
         hugepages=$(($totalmem-4))
