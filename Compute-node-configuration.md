@@ -9,6 +9,7 @@ The main configuration that must be applied to the compute node are the followin
 - Enable 1G hugepages, and reserve enough hugepages for running the VNFs
 - Isolate CPUs so that the host OS is restricted to run on the first core of each NUMA node.
 - Enable SR-IOV
+- Enable all processor virtualization features in the BIOS; 
 - Enable hyperthreding in the BIOS (optional)
 
 Next, a full description of the configuration is described:
