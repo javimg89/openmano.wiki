@@ -12,10 +12,23 @@ The main configuration that must be applied to the compute node are the followin
 - Enable all processor virtualization features in the BIOS; 
 - Enable hyperthreding in the BIOS (optional)
 
-Next, a full description of the configuration is described:
+You can run the script for automatic configuration, tested upon RHEL7.1; but it is recomended to read carefully this page before running the script
+
+        wget https://raw.githubusercontent.com/nfvlabs/openmano/master/scripts/configure-compute-node-RHEL7.1-v0.3.sh
+        chmod +x ./configure-compute-node-RHEL7.1-v0.3.sh
+        sudo ./configure-compute-node-RHEL7.1-v0.3.sh <user> <iface>
+
+Next, a full description for the manual configuration is described:
+
+#BIOS setup#
+Ensure that virtualization options are active. You can check if currently active running
+
+        egrep "(vmx|svm)" /proc/cpuinfo
+
+It is recomended to active hyperthreading.
 
 #IOMMU TLB cache support#
-- Use kernel 3.14 or higher in order to support huge page TLB cache in IOMMU. In case you are using an older kernel, you should update your kernel. For instance, you can use the following kernel for RHEL 7.0:
+- Use kernel 3.14 or higher in order to support huge page TLB cache in IOMMU. In case you are using an older kernel, you should update your kernel. For instance, you can use the following kernel for RHEL7.0 (not needed for RHEL7.1):
 
         $ wget http://people.redhat.com/~mtosatti/qemu-kvm-take5/kernel-3.10.0-123.el7gig2.x86_64.rpm
         $ rpm -Uvh kernel-3.10.0-123.el7gig2.x86_64.rpm --oldpackage
@@ -29,13 +42,31 @@ Next, a full description of the configuration is described:
 - Enable 1G hugepages, by adding the following to the grub command line
 
         default_hugepagesz=1G hugepagesz=1G
+- Threre are several options to indicate the memory to reserve
+  - At boot option, adding **hugepages=24** at grub, (reserves 24GB)
+  - With a **hugetlb-gigantic-pages.service** for moderm kernels. You need to create a configuration file **/usr/lib/systemd/system/hugetlb-gigantic-pages.service** with this content
 
-- Reserve 1G hugepages in all NUMA nodes, leaving some memory for the host OS. For instance, in a system with 2 NUMA nodes, in case we want to reserve 4GB for the host OS (2GB on each NUMA node), and all remaining memory for hugepages:  
+          [Unit]
+          Description=HugeTLB Gigantic Pages Reservation
+          DefaultDependencies=no
+          Before=dev-hugepages.mount
+          ConditionPathExists=/sys/devices/system/node
+          ConditionKernelCommandLine=hugepagesz=1G
+          
+          [Service]
+          Type=oneshot
+          RemainAfterExit=yes
+          ExecStart=/usr/lib/systemd/hugetlb-reserve-pages
+          
+          [Install]
+          WantedBy=sysinit.target
 
-        totalmem=`dmidecode --type 17|grep Size |grep MB |gawk '{suma+=$2} END {print suma/1024}'`
-        hugepages=$(($totalmem-4))
-        echo $((hugepages/2)) > /sys/devices/system/node/node0/hugepages/hugepages-1048576kB/nr_hugepages
-        echo $((hugepages/2)) > /sys/devices/system/node/node1/hugepages/hugepages-1048576kB/nr_hugepages
+    and set the huge pages at each numa node. For instance, in a system with 2 NUMA nodes, in case we want to reserve 4GB for the host OS (2GB on each NUMA node), and all remaining memory for hugepages:  
+
+          totalmem=`dmidecode --type 17|grep Size |grep MB |gawk '{suma+=$2} END {print suma/1024}'`
+          hugepages=$(($totalmem-4))
+          echo $((hugepages/2)) > /sys/devices/system/node/node0/hugepages/hugepages-1048576kB/nr_hugepages
+          echo $((hugepages/2)) > /sys/devices/system/node/node1/hugepages/hugepages-1048576kB/nr_hugepages
 
 #CPU isolation#
 - Isolate CPUs so that the host OS is restricted to run on the first core of each NUMA node, by adding the isolcpus field to the grub command line.
