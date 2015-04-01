@@ -12,7 +12,7 @@ The main configuration that must be applied to the compute node are the followin
 - Enable all processor virtualization features in the BIOS; 
 - Enable hyperthreding in the BIOS (optional)
 
-You can run the script for automatic configuration, tested upon RHEL7.1; but it is recomended to read carefully this page before running the script
+You can run the script for automatic configuration that perform all actions apart from BIOS configuration and user key sharing. This script is for RHEL7.1. It is recomended to read carefully this page before running the script
 
         wget https://raw.githubusercontent.com/nfvlabs/openmano/master/scripts/configure-compute-node-RHEL7.1-v0.3.sh
         chmod +x ./configure-compute-node-RHEL7.1-v0.3.sh
@@ -21,7 +21,7 @@ You can run the script for automatic configuration, tested upon RHEL7.1; but it 
 Next, a full description for the manual configuration is described:
 
 #BIOS setup#
-Ensure that virtualization options are active. You can check if currently active running
+Ensure that virtualization options are active. You can check if currently with:
 
         egrep "(vmx|svm)" /proc/cpuinfo
 
@@ -67,29 +67,35 @@ It is recomended to active hyperthreading.
           hugepages=$(($totalmem-4))
           echo $((hugepages/2)) > /sys/devices/system/node/node0/hugepages/hugepages-1048576kB/nr_hugepages
           echo $((hugepages/2)) > /sys/devices/system/node/node1/hugepages/hugepages-1048576kB/nr_hugepages
+    Copy the last two lines into **/usr/lib/systemd/hugetlb-reserve-pages** file for automaic execution after boot
 
 #CPU isolation#
 - Isolate CPUs so that the host OS is restricted to run on the first core of each NUMA node, by adding the isolcpus field to the grub command line.
 
         isolcpus=1-9,11-19,21-29,31-39
 
-    The exact CPU numbers might defer depending on the CPU numbers presented by the host OS. In the previous example, CPUs 0, 10, 20 and 30 are excluded because CPU 0 and its sibling 20 correspond to the first core of NUMA node 0, and CPU 10 and its sibling 30 correspond to the first core of NUMA node 1.    
+    The exact CPU numbers might defer depending on the CPU numbers presented by the host OS. In the previous example, CPUs 0, 10, 20 and 30 are excluded because CPU 0 and its sibling 20 correspond to the first core of NUMA node 0, and CPU 10 and its sibling 30 correspond to the first core of NUMA node 1.
+
+    Running this awk script suggest the value to use in your compute node:
+
+         gawk 'BEGIN{pre=-2;} ($1=="processor"){pro=$3;} ($1=="core" && $4!=0){ if (pre+1==pro){endrange="-" pro} else{cpus=cpus endrange sep pro; sep=","; endrange="";}; pre=pro;} END{printf("isolcpus=%s\n",cpus endrange);}' /proc/cpuinfo
 
 #Enabling SR-IOV#
 We assume that you are using Intel X520 NICs. In case you are using other NICs, the configuration might be different.
 
-- Configure 8 virtual functions on each 10G network interface. A larger number can be configured if desired.
+- Configure 8 virtual functions on each 10G network interface. A larger number can be configured if desired. (This paragraph is provissional, because not allways works for all nic cards!!!)
 
-        for iface in `ifconfig -a | grep ":\ " | cut -f 1 -d":"| grep -v "_" | grep -v "\." | grep -v "lo"`
+        for iface in `ifconfig -a | grep ": " | cut -f 1 -d":" | grep -v -e "_" -e "\." -e "lo" -e "virbr" -e "tap"`
         do
-            if [ `ethtool -i $iface| awk '($0~"driver"){print $2}'` == "ixgbe" ]; then
+            driver=`ethtool -i $iface| awk '($0~"driver"){print $2}'`
+            if [ "$driver" == "i40e" -o "$driver" == "ixgbe" ]
                 #Create 8 SR-IOV per PF
                 echo 0 >  /sys/bus/pci/devices/`ethtool -i $iface | awk '($0~"bus-info"){print $2}'`/sriov_numvfs
                 echo 8 >  /sys/bus/pci/devices/`ethtool -i $iface | awk '($0~"bus-info"){print $2}'`/sriov_numvfs
             fi
         done
 
-- Blacklist the ixgbevf module, by adding the following to the grub command line. This must be done after adding this host to the openvim, but not before. The reason for blacklisting this driver is because it causes that the vlan tag of broadcast packets are not properly removed when received by an SRIOV port  
+- Blacklist the ixgbevf module, by adding the following to the grub command line. This **must be done after adding this host to the openvim**, but not before. The reason for blacklisting this driver is because it causes that the vlan tag of broadcast packets are not properly removed when received by an SRIOV port  
 
         modprobe.blacklist=ixgbevf
 
@@ -98,4 +104,80 @@ Openmano relies on Linux bridges to interconnect VMs when there are no high perf
 
 A set of Linux bridges must be created on every host. Every Linux bridge must be attached to a physical host interface with a specific VLAN. In addition, a external switch must be used to interconnect those physical host interfaces. Bear in mind that the host interfaces used for data plane VM interfaces will be different from the host interfaces used for control plane VM interfaces.
 
-The whole process for pre-provisioning the Linux Bridges is not documented yet.
+For example to create these iterfaces associated to the physical "em1" interface, it is needed to add two files per bridge interfaces at **/etc/sysconfig/network-scripts** folder:
+
+ - File with name ifcfg-virbrManX with the content:
+
+          DEVICE=virbrManX
+          TYPE=Bridge
+          ONBOOT=yes
+          DELAY=0
+          NM_CONTROLLED=no
+          USERCTL=no
+ - File with name em1.200X  #uses vlan tag 200X
+
+          DEVICE=em1.200X
+          ONBOOT=yes
+          NM_CONTROLLED=no
+          USERCTL=no
+          VLAN=yes
+          BOOTPROTO=none
+          BRIDGE=virbrManX
+        
+#Configure libvirtd external connection#
+Uncoment the following lines of **/etc/libvirt/libvirtd.conf**
+
+       unix_sock_group = "libvirt"
+       unix_sock_rw_perms = "0770"
+       unix_sock_dir = "/var/run/libvirt"
+       auth_unix_rw = "none"
+
+#Creates and configures a user for openvim access#
+user must belong to group libvirt
+
+       #creates a new user 
+       useradd -m -G libvirt <user>
+       #or modified an existing user
+       usermod -a -G libvirt <user>
+
+allow <user> to get root privileges without password, for example all members of group libvirt
+
+       sudo visudo # add the line:   %libvirt ALL=(ALL) NOPASSWD: ALL
+        
+IMPORTANT: Copy the ssh key of openvim into compute node. FROM OPENVIM host (not inside the compute node) run:
+
+       #ssh-keygen  #needed for generate ssh keys if not done before
+       ssh-copy-id <user>@<compute host>
+
+after that, ensure that you can access directly without password prompt from openvim to compute host:
+
+        ssh <user>@<compute host>
+
+
+#Creates a remote and local folder to image storage#
+- Shared remote path
+
+  Original images are stored in a remote shared location accesible by all compute nodes. The VNFs description will contain a path to images stored in this folder. This can be a NAS file system for example. Openvim assumes that images are stored here and copies to a local filesystem path at virtual machine creation.
+
+- Local path
+
+  The local path must be created (in default configuration we assume /opt/VNF/images), and libvirt group must get grant access in a SElinux system. In the script we assume that "/home" contain more space than "/" so a link to a local home folder is created:
+
+        mkdir -p /home/<user>/VNF_images
+        rm -f /opt/VNF/images
+        mkdir -p /opt/VNF/
+        ln -s /home/<user>/VNF_images /opt/VNF/images
+        chown -R <user> /opt/VNF
+
+        # SElinux management
+        semanage fcontext -a -t virt_image_t "/home/<user>/VNF_images(/.*)?"
+        cat /etc/selinux/targeted/contexts/files/file_contexts.local |grep virt_image
+        restorecon -R -v /home/<user>/VNF_images
+
+  In case the compute node contain a different interface naming, it can be indicated to openvim in a **hostinfo.yaml** file inside this local path folder. It contains entries with:
+
+        openvim-expected-name: local-iface-name
+
+  For example if openvim contain a network using macvtap to the physical interface em1 (macvtap:em1) but in this compute node the interface is called eth1, creates a **local-image-folder/hostinfo.yaml** file with this content:
+
+        em1: eth1
