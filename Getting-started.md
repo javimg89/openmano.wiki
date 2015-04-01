@@ -21,7 +21,7 @@ For a simple setup to test openmano, two physical servers, both in the same LAN,
 - One server would be the **controller node**, where the openmano components will run. In this node, an Openflow controller will run. No special requirements are needed to run it. It can run in a VM, even though inside the compute node. 
 - The other server would be a **compute node** where the VMs will be deployed. This server must be a Linux system (e.g. RedHat 7.0, CentOS 7.0, Ubuntu Server 14.04) with KVM, qemu and libvirt. In order to get the maximum performance, compute nodes must be configured following these [[guidelines|Compute node configuration]].
 
-**Note**: You can test the entire API and CLI without a compute node nor an Openflow controller, running openvim in '**test mode**'. But take into account that in this mode, no VMs will be actually deployed.
+**Note**: You can test the entire API and CLI without a compute node nor an Openflow controller, running openvim in 'mode: **test**'. But take into account that in this mode, no VMs will be actually deployed.
 
 For a full NFV setup, ready for data plane VNFs, extra requirements are needed:
 
@@ -82,7 +82,7 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
 
 			openvim/database_utils/init_vim_db.sh vim vimpw vim_db
 			openmano/database_utils/init_mano_db.sh mano manopw mano_db
-- Download **floodlight-0.90** Openflow controller from its [oficial page](http://www.projectfloodlight.org/download/ "floodlight download") and install it following these [[instructions|Floodlight installation]]. **Note**: not needed in 'test mode'. Take in account that an openflow switch is also needed to run the 'real mode' 
+- Download **floodlight-0.90** Openflow controller from its [oficial page](http://www.projectfloodlight.org/download/ "floodlight download") and install it following these [[instructions|Floodlight installation]]. **Note**: not needed in '**test**' or '**host only**' mode. Take in account that an openflow switch is also needed to run the '**normal**' mode. 
 
 - openmano-gui web instalation at ULL (http://localhost/**openmano**)
 
@@ -101,7 +101,7 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
 ##openvim configuration##
 
 - Go to openvim folder and edit [[openvimd.cfg|openvim usage#openvimd.cfg]].
-Note: by default it run in '**test mode**'. You can change to '**real mode**' commenting the line ''test_mode: true''
+Note: by default it run in 'mode: **test**'. You can change to 'mode: **normal**' changing this line at openvimd.cfg
 - Start openvim server
 
         ./openvimd.py
@@ -141,13 +141,13 @@ Actions related to the infrastructure must be conveyed through the openvim clien
 
 - Let's attach compute nodes
 
-In '**test mode**' we need to provide fake computers with all the necessary information
+In '**test**' mode we need to provide fake computers with all the necessary information
 
         ./openvim host-create ./test/hosts/host-example0.json 
         #repeat for host-example1, 2 and 3
         ./openvim host-list                              #-v,-vv,-vvv for verbosity levels
 
-In '**real mode**' is a bit more complex. Follow this [[guideline|Compute node configuration]] to configure the host. Then:
+In '**normal**' or '**host only**' mode is a bit more complex. Follow this [[guideline|Compute node configuration]] to configure the host. Then:
 
          ./openvim host-create                           #answer the questions
          #difficult to work the first time, be patient :-)
@@ -175,7 +175,7 @@ Every interface attached to this network will use the compute node bridges mybri
          #the attach switch port, e.g. 'Te0/1'
          #the mac of the devide at the other side, or empty if not known
 
-Note: the switch port naming is read from floodlight and printed by tidvimd.py at starting. (not in 'test mode') 
+Note: the switch port naming is read from floodlight and printed by tidvimd.py at starting. (not in 'test' or 'host only' mode) 
 
 All interfaces attached to this net will be connected  among them and with switch port Te0/1 using openflow rules
 
