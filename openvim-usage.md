@@ -63,7 +63,7 @@ TO COMPLETE
 ##<a name="openvimd.cfg"></a>openvimd.cfg##
 
     #Miscellaneous
-    #test_mode: true                                 # Used for testing http API and database without connecting to host or to OFC (by default, false) 
+    #mode: test                                     # Used for testing http API and database without connecting to host or to OFC (by default, false) 
     
     #Openflow controller information
     of_controller_ip: 127.0.0.1                      # IP address where the Openflow controller (floodlight) is listening
