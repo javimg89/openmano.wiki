@@ -49,8 +49,8 @@ openvim acts over the following items:
  - images: disk images to be use for a virtual machine
  - flavors: description of virtual machines requirement regarding number of cpus, memory, nics,... Flavors depends on tenant
  - host: every one of the compute node to host virtual machines
- - net: public or tenant-associated layer 2 networks. Openvim does not use subnetworks concept. Openvim does not configure the IP address of networks. It must be done manually at each VM. Openvim distinguishes between control networks (bridge ones) and dataplane networks (managed by openflow controller)
- - ports: a port is VM interface. Also "external" ports are used for connecting networks to external openflow switch ports
+ - net: public or tenant-associated layer 2 networks. Openvim does not use subnetworks concept. See [networks and ports mananement](#networks-mananement)
+ - ports: a port is VM interface. Also "external" ports are used for connecting networks to external openflow switch ports. See [networks and ports mananement](#networks-mananement)
  
 for every item openvim can make the following actions
 
@@ -82,9 +82,6 @@ To see the description of a host
 
     openvim host-list <host> -vvv
 
- 
-
-    
 You can avoid a compute node use putting administratively down/up with 
 
     openvim host-down <host>
@@ -92,15 +89,22 @@ You can avoid a compute node use putting administratively down/up with
 You can also put a concrete numa from a host administratively down/up editing with
 
     openvim host-edit <host> '{"numas": [{"numa_socket": 0, "admin_state_up": false}]}'
-  
 
 ##Images management##
 
 ##Flavors management##
 
-##Networks management##
+##<a name="networks-mananement"></a>Networks and Ports management##
+Openvim considers the networks as a layer 2 network. In this version no ip management is done, so this must be resolved manually for every virtual machine. Openvim distinguishes between control networks (bridge_data or bridge_man) and openflow or dataplane networks (ptp or data). 
 
-##Ports management##
+The control networks uses the pre-created compute host bridge networks (virbrMan). The difference between bridge_data and bridge_man are that openvim tries to allocate those bridge interfaces with more bandwidth to bridge_data. But there is not any bandwidth guarantee.
+
+The dataplane networks uses the openflow switch and controller to create point to point (ptp) or point to multipoint (data) networks. These networks can be connected to an external port of the switch adding an "external" port connected to this network and with the field "binding:switch_port" set to the physical switch port this network is connected
+
+Networks can be put administratively down/up with commands
+
+    openvim net-up <network>
+    openvim net-down <network>
 
 ##Instances management##
 
