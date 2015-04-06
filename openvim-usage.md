@@ -65,8 +65,8 @@ for every item openvim can make the following actions
  - create: creates a new item (for host use **add** instead). It can be followed by a yaml/json file, or a yaml/json text. If empty user is interactively interrogated for the needed parameters to complete the action
  - edit: edit a parameter of the item. It must be followed by the name/uuid and a yaml/json file, or a yaml/json text with the parameters to edit. 
 
-##Hosts management##
-Adding a compute node can be done only with providing the name, ip address (or DNS name). But previously the compute node must be configured using this [[guidelines|Compute node configuration]]. In **test** mode fake hosts can be added providing all the needed information in the yaml/json file. You can see examples at **test/hosts/host-example?.json** files.
+##<a name="hosts-mananement"></a>Hosts management##
+Adding a compute node can be done with only providing aname and the IP address (or DNS name). But previously the compute node must be configured using this [[guidelines|Compute node configuration]]. In **test** mode fake hosts can be added providing all the needed information in the yaml/json file. You can see examples at **test/hosts/host-example?.json** files.
 
 Previously to add a host, you must indicate where the dataplane NIC interfaces are connected to the openflow switch. For that, fill the 'database_utils/of_ports_pci_correspondence.sql' file with the compute pci interfaces and switch port before addig the host.
 
@@ -105,6 +105,8 @@ Networks can be put administratively down/up with commands
 
     openvim net-up <network>
     openvim net-down <network>
+
+Regarding ports, they represents the virtual machines interfaces and "external" switch connections. The first one can not be created neither deleted because they are created and deleted with the virtual machine live cycle. However they can be edited, for example dataplane interfaces can be reconnect to a different network if desired. The "external" ports can be created/deleted using administrative port API (used automatically by openvim client)
 
 ##Instances management##
 
