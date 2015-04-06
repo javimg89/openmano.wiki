@@ -44,31 +44,32 @@ You will need to set the OPENVIM_TENANT variable with one of the tenants showed 
 ##Basic actions##
 openvim acts over the following items:
 
- - tenants: a tenant is like a project. All Flavors, VMs, images depend from a concrete tenant
- - VMs: virtual machines or servers
- - images: disk images to be use for a virtual machine
- - flavors: description of virtual machines requirement regarding number of cpus, memory, nics,... Flavors depends on tenant
- - host: every one of the compute node to host virtual machines
- - net: public or tenant-associated layer 2 networks. Openvim does not use subnetworks concept. See [networks and ports mananement](#networks-mananement)
- - ports: a port is VM interface. Also "external" ports are used for connecting networks to external openflow switch ports. See [networks and ports mananement](#networks-mananement)
+ - **tenant**s: a tenant is like a project. All Flavors, VMs, images depend from a concrete tenant
+ - **vm**s: virtual machines or servers
+ - **image**s: disk images to be use for a virtual machine
+ - **flavor**s: description of virtual machines requirement regarding number of cpus, memory, nics,... Flavors depends on tenant
+ - **host**s: every one of the compute node to host virtual machines. See [hosts](#hosts-mananement)
+ - **net**works: public or tenant-associated layer 2 networks. Openvim does not use subnetworks concept. See [networks and ports mananement](#networks-mananement)
+ - **port**s: a port is VM interface. Also "external" ports are used for connecting networks to external openflow switch ports. See [networks and ports mananement](#networks-mananement)
  
 for every item openvim can make the following actions
 
- - list: list of items with the uuid and name.
+ - **list**: list of items with the uuid and name.
    - ... name/uuid shows the items with this name or uuid
    - level of verbosity can be increased with -v,-vv, or -vvv. 
    - -F 'A=B[&C=D]' allows filter those than parameter A equals to B and C equals to D
- - delete: remove this item (for host use **remove** instead)
+ - **delete**: remove this item (for host use **remove** instead)
    - ... name/uuid delete those with this name or uuid
    - -f force so that it is not ask for confirmation 
    - -F 'A=B[&C=D]' allows filter those than parameter A equals to B and C equals to D
- - create: creates a new item (for host use **add** instead). It can be followed by a yaml/json file, or a yaml/json text. If empty user is interactively interrogated for the needed parameters to complete the action
- - edit: edit a parameter of the item. It must be followed by the name/uuid and a yaml/json file, or a yaml/json text with the parameters to edit. 
+ - **create**: creates a new item (for host use **add** instead). It can be followed by a yaml/json file, or a yaml/json text. If empty user is interactively interrogated for the needed parameters to complete the action
+ - **edit**: edit a parameter of the item. It must be followed by the name/uuid and a yaml/json file, or a yaml/json text with the parameters to edit. 
 
 ##<a name="hosts-mananement"></a>Hosts management##
 Adding a compute node can be done with only providing aname and the IP address (or DNS name). But previously the compute node must be configured using this [[guidelines|Compute node configuration]]. In **test** mode fake hosts can be added providing all the needed information in the yaml/json file. You can see examples at **test/hosts/host-example?.json** files.
 
-Previously to add a host, you must indicate where the dataplane NIC interfaces are connected to the openflow switch. For that, fill the 'database_utils/of_ports_pci_correspondence.sql' file with the compute pci interfaces and switch port before addig the host.
+Previously to add a host, you must indicate where the dataplane NIC interfaces are connected to the openflow switch. For that, fill the 'database_utils/of_ports_pci_correspondence.sql' file with the compute pci interfaces and switch port before addig the host; and load to the database with
+    mysql -uvim -p vim_db << database_utils/of_ports_pci_correspondence.sql
 
 To add compute node use:
 
@@ -106,28 +107,45 @@ Networks can be put administratively down/up with commands
     openvim net-up <network>
     openvim net-down <network>
 
-Regarding ports, they represents the virtual machines interfaces and "external" switch connections. The first one can not be created neither deleted because they are created and deleted with the virtual machine live cycle. However they can be edited, for example dataplane interfaces can be reconnect to a different network if desired. The "external" ports can be created/deleted using administrative port API (used automatically by openvim client)
+Regarding ports, they represents the virtual machines interfaces and "external" switch connections. The first one can not be created neither deleted because they are created and deleted with the virtual machine live cycle. However they can be edited, for example dataplane interfaces can be reconnect to a different network if desired. The "external" ports can be created/deleted using administrative port API (used automatically by openvim client). To connect/disconnect port to/from a network you can use the commnads:
+
+    openvim port-attach <port> <net>
+    openvim port-detach <port>
 
 ##Instances management##
 
+For creating a Virtual machines, an image, flavor must be present. Appart from creation and deletion, the following ations can be done:
+ - vm-shutdown: to send an acpi shutdown command
+ - vm-start: to run a paused or not running machine
+ - vm-rebuild: to create again a virtual machine. Needed if machine is in error status
+ - vm-reboot: reboot
+ - vm-creteImage: creates a new image. You need to suply extra parameters, name is mandatary, the others are optional:
+  - openvim vm-createImage <vm> ' {"createImage": {"name": "imageName", "description":"image description", "path":"/mnt/powervault/virtualization/vnfs/backup/fileName.qcow2"} } '
 
 #<a name="openmano-server"></a>openvim server#
 
 ##<a name="openvimd.cfg"></a>openvimd.cfg##
 
     #Miscellaneous
-    #mode: test                                     # Used for testing http API and database without connecting to host or to OFC (by default, false) 
+    #Option to test openvim without the needed infrastructure, possible values are
+    #    "normal"      by default, OFC and real host are needed
+    #    "test"        Used for testing http API and database without connecting to host or to OFC
+    #    "host only"   Used when no OFC or OF switch is provided.
+    #    "development" TODO
+    mode: normal
     
     #Openflow controller information
-    of_controller_ip: 127.0.0.1                      # IP address where the Openflow controller (floodlight) is listening
+    of_controller_ip:   127.0.0.1                    # IP address where the Openflow controller (floodlight) is listening
     of_controller_port: 7070                         # TCP port where the Openflow controller is listening (REST API server)
     of_controller_dpid: '00:01:02:03:04:05:06:07'    # Openflow Switch identifier (put here the right number)
-    of_controller_nets_with_same_vlan: true          # (by default, true)
-    
+    #This option is used for those openflow switch that can not deliver one packet to several output with different vlan tags
+    #When set to true, codes uses (if possible) the vlan tags of ports attached to the net
+    of_controller_nets_with_same_vlan: false         # (by default, true)    
+
     #Server parameters
     http_host: localhost                 # IP address where openvim is listening (by default, localhost)
-    http_port: 8080                      # General port where openvim is listening (by default, 8080)
-    http_admin_port: 8085                # Admin port where openvim is listening (when missing, no administration server is launched)
+    http_port: 9080                      # General port where openvim is listening (by default, 9080)
+    http_admin_port: 9085                # Admin port where openvim is listening (when missing, no administration server is launched)
     
     #database parameters
     db_host: localhost                   # by default localhost
@@ -154,7 +172,7 @@ Regarding ports, they represents the virtual machines interfaces and "external" 
     #    - 1 bridge using vlan 3001, associated to a 10Gbps physical port
     bridge_ifaces:
        #name:      [vlan, speed in Gbps]
-       virbrMan:   [2001, 1]
+       virbrMan1:  [2001, 1]
        virbrMan2:  [2002, 1]
        virbrMan3:  [2003, 1]
        virbrMan4:  [2004, 1]
