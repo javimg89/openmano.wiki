@@ -44,7 +44,7 @@ You will need to set the OPENVIM_TENANT variable with one of the tenants showed 
 ##Basic actions##
 openvim acts over the following items:
 
- - tenants: a tenant is like a project. All Flavor, VM, images depend from a concrete tenant
+ - tenants: a tenant is like a project. All Flavors, VMs, images depend from a concrete tenant
  - VMs: virtual machines or servers
  - images: disk images to be use for a virtual machine
  - flavors: description of virtual machines requirement regarding number of cpus, memory, nics,... Flavors depends on tenant
@@ -58,22 +58,41 @@ for every item openvim can make the following actions
    - ... name/uuid shows the items with this name or uuid
    - level of verbosity can be increased with -v,-vv, or -vvv. 
    - -F 'A=B[&C=D]' allows filter those than parameter A equals to B and C equals to D
- - delete: remove this item (for host use **remove**)
- - create: creates a new item. It can be followed by a yaml/json file, or a yaml/json text. If empty user is interactively interrogated for the needed parameters to complete the action
- - edit: edit a parameter of the item. It must be followed by a yaml/json file, or a yaml/json text
+ - delete: remove this item (for host use **remove** instead)
+   - ... name/uuid delete those with this name or uuid
+   - -f force so that it is not ask for confirmation 
+   - -F 'A=B[&C=D]' allows filter those than parameter A equals to B and C equals to D
+ - create: creates a new item (for host use **add** instead). It can be followed by a yaml/json file, or a yaml/json text. If empty user is interactively interrogated for the needed parameters to complete the action
+ - edit: edit a parameter of the item. It must be followed by the name/uuid and a yaml/json file, or a yaml/json text with the parameters to edit. 
 
 ##Hosts management##
-Adding a Host is can be a bit tedious, but you do not have problem using this instructions:
+Adding a compute node can be done only with providing the name, ip address (or DNS name). But previously the compute node must be configured using this [[guidelines|Compute node configuration]]. In **test** mode fake hosts can be added providing all the needed information in the yaml/json file. You can see examples at **test/hosts/host-example?.json** files.
 
-TO COMPLETE
-- kvm-quemu, libvirt check
-- host ranking cat /proc/cpuinfo
-- openflow pci_ports_correspondence
-- ssh kesys authoritation
-- bridge ifaces
-- image folder
-- target folder
-- local_hostinfo.yaml   
+Previously to add a host, you must indicate where the dataplane NIC interfaces are connected to the openflow switch. For that, fill the 'database_utils/of_ports_pci_correspondence.sql' file with the compute pci interfaces and switch port before addig the host.
+
+To add compute node use:
+
+    openvim host-add [fake-file-description]
+
+To remove a compute node use:
+
+    openvim host-remove <host>    # host must not contain any virtual machine
+
+To see the description of a host
+
+    openvim host-list <host> -vvv
+
+ 
+
+    
+You can avoid a compute node use putting administratively down/up with 
+
+    openvim host-down <host>
+    openvim host-up <host>
+You can also put a concrete numa from a host administratively down/up editing with
+
+    openvim host-edit <host> '{"numas": [{"numa_socket": 0, "admin_state_up": false}]}'
+  
 
 ##Images management##
 
