@@ -143,13 +143,13 @@ Actions related to the infrastructure must be conveyed through the openvim clien
 
 In '**test**' mode we need to provide fake computers with all the necessary information
 
-        ./openvim host-create ./test/hosts/host-example0.json 
+        ./openvim host-add ./test/hosts/host-example0.json 
         #repeat for host-example1, 2 and 3
         ./openvim host-list                              #-v,-vv,-vvv for verbosity levels
 
 In '**normal**' or '**host only**' mode is a bit more complex. Follow this [[guideline|Compute node configuration]] to configure the host. Then:
 
-         ./openvim host-create                           #answer the questions
+         ./openvim host-add                              #answer the questions
          #difficult to work the first time, be patient :-)
 
 - Let's create a control plane external network, to be connected e.g. to the mybridge bridge (**Note**: if this bridge does not exist at compute nodes, the VM deployment will fail):
