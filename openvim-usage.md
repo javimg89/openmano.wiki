@@ -72,7 +72,7 @@ Host can be managed using the OPENVIM_ADMIN_PORT API. Adding a compute node can 
 Previously to add a host, you must indicate where the dataplane NIC interfaces of this hosts (to be used by virtual machines as SRIOV or passthrough) are connected to the openflow switch. For that, fill the **database_utils/of_ports_pci_correspondence.sql** file with the compute pci interfaces and switch port before addig the host; and load into the database with
 
     $ mysql -uvim -p vim_db << database_utils/of_ports_pci_correspondence.sql
-To add compute node use:
+To add a compute node use:
 
     $ ./openvim host-add [fake-file-description]
 To remove a compute node use:
@@ -81,7 +81,7 @@ To remove a compute node use:
 To see the description of a host
 
     $ ./openvim host-list <host> -vvv
-You can prevent openvim to use a compute node bu putting it administratively down/up with 
+You can prevent openvim to use a compute node by putting it administratively down/up with 
 
     $ ./openvim host-down <host>
     $ ./openvim host-up <host>
@@ -91,35 +91,35 @@ Also a concrete numa from a compute node can be put administratively down/up wit
 
 ##<a name="images-mananement"></a>Images management##
 
-Images must be preloaded into a shared compute node folder. After that edit the template file (openvim/templates/images.yaml) and load into openvim with:
+Images must be preloaded into a shared compute node folder. After that edit the template file (**openvim/templates/images.yaml**) and load into openvim with:
 
     $ ./openvim image-create <file>
-    #note that openvim does not check image path here, but on the virtual machine creation
+    #note that openvim does not check image path here, but at the virtual machine creation
 
 Formats admitted can be .qcow2 and .img
 
-Optionally you can add metadata to indicate extra information. The most importantant are
- - use_incremental : openvim creates and incremental image by default. You can avoid setting to "no"
+Optionally you can add metadata to indicate extra information. The most importantant are:
+ - use_incremental : openvim creates and incremental image by default. You can avoid setting it to "no"
  - os_type: by default linux is assumed, you can indicates windows operating system
- - bus: by default disk bus is virtio type for linux, or ide type for windows. You can set other type here
+ - bus: by default disk bus type is virtio for linux, or ide for windows. You can set other type here
 
 ##<a name="flavors-mananement"></a>Flavors management##
 
 Flavors are openstack-like, but with an "extended" field that can impose extrict numa settings. See carefully the template file at **templates/flavor.yaml** for a description
 
 ##<a name="networks-mananement"></a>Networks and Ports management##
-Openvim considers the networks as a layer 2 network. In this version no ip management is done, so this must be resolved manually for every virtual machine. Openvim distinguishes between control networks (bridge_data or bridge_man) and openflow or dataplane networks (ptp or data). 
+Openvim considers the **networks** as a layer 2 network. In this version no ip management is done, so this must be resolved manually for every virtual machine. Openvim distinguishes between control networks (bridge_data or bridge_man) and openflow or dataplane networks (ptp or data). 
 
 The control networks uses the pre-created compute host bridge networks (virbrMan). The difference between bridge_data and bridge_man are that openvim tries to allocate those bridge interfaces with more bandwidth to bridge_data. But there is not any bandwidth guarantee.
 
-The dataplane **networks **uses the openflow switch and controller to create point to point (ptp) or point to multipoint (data) networks. These networks can be connected to an external port of the switch adding an "external" port connected to this network and with the field "binding:switch_port" set to the physical switch port this network is connected
+The dataplane networks uses the openflow switch and controller to create point to point (ptp) or point to multipoint (data) networks. These networks can be connected to an external switch port by inserting an openvim "external" port (with the field "binding:switch_port" set to the physical switch port), and attaching this port to the network.
 
 Networks can be put administratively down/up with commands
 
     $ ./openvim net-up <network>
     $ ./openvim net-down <network>
 
-Regarding **ports**, they represents the virtual machines interfaces and "external" switch connections. The first one can not be created neither deleted because they are created and deleted with the virtual machine live cycle. However they can be edited, for example dataplane interfaces can be reconnect to a different network if desired. The "external" ports can be created/deleted using OPENVIM_ADMIN_PORT API (used automatically by openvim client). To connect/disconnect port to/from a network you can use the commnads:
+Regarding **ports**, they represents the virtual machines interfaces and "external" switch connections. The first one can not be created neither deleted because they are created and deleted with the virtual machine live cycle. However they can be edited, for example dataplane interfaces can be reconnect to a different network if desired. The "external" ports can be created/deleted using OPENVIM_ADMIN_PORT API (used automatically by openvim client). To connect/disconnect a port to/from a network you can use the commnads:
 
     $ ./openvim port-attach <port> <net>
     $ ./openvim port-detach <port>
@@ -136,62 +136,8 @@ For creating a Virtual machines, an image, flavor must be present. Appart from c
 
 #<a name="openmano-server"></a>openvim server#
 
-##<a name="openvimd.cfg"></a>openvimd.cfg##
+openvim server is running with the **openvimd.py** file. It is advise to run it inside a screen. You can obtain help with 
 
-    #Miscellaneous
-    #Option to test openvim without the needed infrastructure, possible values are
-    #    "normal"      by default, OFC and real host are needed
-    #    "test"        Used for testing http API and database without connecting to host or to OFC
-    #    "host only"   Used when no OFC or OF switch is provided.
-    #    "development" TODO
-    mode: normal
-    
-    #Openflow controller information
-    of_controller_ip:   127.0.0.1                    # IP address where the Openflow controller (floodlight) is listening
-    of_controller_port: 7070                         # TCP port where the Openflow controller is listening (REST API server)
-    of_controller_dpid: '00:01:02:03:04:05:06:07'    # Openflow Switch identifier (put here the right number)
-    #This option is used for those openflow switch that can not deliver one packet to several output with different vlan tags
-    #When set to true, codes uses (if possible) the vlan tags of ports attached to the net
-    of_controller_nets_with_same_vlan: false         # (by default, true)    
+    $ ./openvimd.py -h
 
-    #Server parameters
-    http_host: localhost                 # IP address where openvim is listening (by default, localhost)
-    http_port: 9080                      # General port where openvim is listening (by default, 9080)
-    http_admin_port: 9085                # Admin port where openvim is listening (when missing, no administration server is launched)
-    
-    #database parameters
-    db_host: localhost                   # by default localhost
-    db_user: vim                         # DB user
-    db_passwd: vimpw                     # DB password
-    db_name: vim_db                      # Name of the VIM DB
-    
-    #host parameters
-    image_path: "/opt/VNF/images"        # Folder where the VNF images are located
-    
-    #testing parameters
-    tenant_id: fc7b43b6-6bfa-11e4-84d2-5254006d6777     # Default tenant identifier for testing
-    
-    #host bridge interfaces for networks
-    # Openvim cannot create bridge networks automatically, in the same way as other CMS do.
-    # Bridge networks need to be pre-provisioned on each host and Openvim uses those pre-provisioned bridge networks.
-    # Openvim assumes that the following bridge interfaces have been created on each host, appropriately associated to a physical port.
-    # The following information needs to be provided:
-    #    - Name of the bridge (identical in all hosts)
-    #    - VLAN tag associated to each bridge interface
-    #    - The speed of the physical port in Gbps, where that bridge interface was created
-    # For instance, next example assumes that 11 bridges have been created on each host:
-    #    - 10 bridges using vlans 2001 to 2010, associated to a 1Gbps physical port
-    #    - 1 bridge using vlan 3001, associated to a 10Gbps physical port
-    bridge_ifaces:
-       #name:      [vlan, speed in Gbps]
-       virbrMan1:  [2001, 1]
-       virbrMan2:  [2002, 1]
-       virbrMan3:  [2003, 1]
-       virbrMan4:  [2004, 1]
-       virbrMan5:  [2005, 1]
-       virbrMan6:  [2006, 1]
-       virbrMan7:  [2007, 1]
-       virbrMan8:  [2008, 1]
-       virbrMan9:  [2009, 1]
-       virbrMan10: [2010, 1]
-       virbrData1: [3001, 10]
+By default it loads the ./openvimd.cfg configuration file. See this file **openvimd.cfg** for a complete description of the running configuration
