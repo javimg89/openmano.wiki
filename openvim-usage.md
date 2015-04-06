@@ -21,16 +21,17 @@
 
 You can get additional help for each command by running:
 
-     openvim <command> --help
+    $ ./openvim <command> --help
 ##General commands##
-    openvim -h|--help            # show help message and exit
-    openvim --version            # show program's version number and exit
-    openvim config               # prints configuration values
+
+    $ ./openvim -h|--help            # show help message and exit
+    $ ./openvim --version            # show program's version number and exit
+    $ ./openvim config               # prints configuration values
 ##Setting environment variables##
 
 The easiest way to extract this information is from the configuration file openvim server is using (openvim.cfg)
 
-    openvim config openvimd.cfg  # extract and prints de configuration variables
+    $ ./openvim config openvimd.cfg  # extract and prints de configuration variables
       export OPENVIM_HOST=localhost
       export OPENVIM_PORT=9080
       export OPENVIM_ADMIN_PORT=9085
@@ -38,19 +39,19 @@ The easiest way to extract this information is from the configuration file openv
 
 Then you can copy and execute the export commands directly in the shell. Also you can add this lines directly to your .bashrc for automatic configuration:
 
-    openvim config file.cfg >> /home/${USER}/.bashrc
-You will need to set the OPENVIM_TENANT variable with one of the tenants showed with 'openvim tenant-list'; or the tenant create with 'openvim tenant-create' 
+    $ ./openvim config file.cfg >> /home/${USER}/.bashrc
+You will need to set manually the OPENVIM_TENANT variable with one of the tenants showed with 'openvim tenant-list'; or the tenant create with 'openvim tenant-create' 
 
 ##Basic actions##
 openvim acts over the following items:
 
  - **tenant**s: a tenant is like a project. All Flavors, VMs, images depend from a concrete tenant
- - **vm**s: virtual machines or servers
- - **image**s: disk images to be use for a virtual machine
- - **flavor**s: description of virtual machines requirement regarding number of cpus, memory, nics,... Flavors depends on tenant
- - **host**s: every one of the compute node to host virtual machines. See [hosts](#hosts-mananement)
- - **net**works: public or tenant-associated layer 2 networks. Openvim does not use subnetworks concept. See [networks and ports mananement](#networks-mananement)
- - **port**s: a port is VM interface. Also "external" ports are used for connecting networks to external openflow switch ports. See [networks and ports mananement](#networks-mananement)
+ - **vm**s: virtual machines or servers. See [Instances management](#vms-mananement)
+ - **image**s: disk images to be use for a virtual machine. See [Images management](#images-mananement)
+ - **flavor**s: description of virtual machines requirement regarding number of cpus, memory, nics,... See [Flavors management](#flavors-mananement)
+ - **host**s: every one of the compute node to host virtual machines. See [Hosts management](#hosts-mananement)
+ - **net**works: public or tenant-associated layer 2 networks. Openvim does not use subnetworks concept. See [Networks and ports mananement](#networks-mananement)
+ - **port**s: a port is VM interface. Also "external" ports are used for connecting networks to external openflow switch ports. See [Networks and ports mananement](#networks-mananement)
  
 for every item openvim can make the following actions
 
@@ -69,31 +70,39 @@ for every item openvim can make the following actions
 Adding a compute node can be done with only providing aname and the IP address (or DNS name). But previously the compute node must be configured using this [[guidelines|Compute node configuration]]. In **test** mode fake hosts can be added providing all the needed information in the yaml/json file. You can see examples at **test/hosts/host-example?.json** files.
 
 Previously to add a host, you must indicate where the dataplane NIC interfaces are connected to the openflow switch. For that, fill the 'database_utils/of_ports_pci_correspondence.sql' file with the compute pci interfaces and switch port before addig the host; and load to the database with
-    mysql -uvim -p vim_db << database_utils/of_ports_pci_correspondence.sql
 
+    $ mysql -uvim -p vim_db << database_utils/of_ports_pci_correspondence.sql
 To add compute node use:
 
-    openvim host-add [fake-file-description]
-
+    $ ./openvim host-add [fake-file-description]
 To remove a compute node use:
 
-    openvim host-remove <host>    # host must not contain any virtual machine
-
+    $ ./openvim host-remove <host>    # host must not contain any virtual machine
 To see the description of a host
 
-    openvim host-list <host> -vvv
-
+    $ ./openvim host-list <host> -vvv
 You can avoid a compute node use putting administratively down/up with 
 
-    openvim host-down <host>
-    openvim host-up <host>
+    $ ./openvim host-down <host>
+    $ ./openvim host-up <host>
 You can also put a concrete numa from a host administratively down/up editing with
 
-    openvim host-edit <host> '{"numas": [{"numa_socket": 0, "admin_state_up": false}]}'
+    $ ./openvim host-edit <host> '{"numas": [{"numa_socket": 0, "admin_state_up": false}]}'
+##<a name="imagess-mananement"></a>Images management##
 
-##Images management##
+Images must be preloaded at a shared compute node folder. After that edit the template file (openvim/templates/images.yaml) and load into openvim with:
 
-##Flavors management##
+    $ ./openvim image-create <file>
+
+Formats admitted can be .qcow2 and .img
+
+Optionally you can add metadata to indicate extra information. The most importantant are
+ - use_incremental : openvim creates and incremental image by default. You can avoid setting to "no"
+ - os_type: by default linux is assumed, you can indicates windows operating system
+ - bus: by default disk bus is virtio type for linux, or ide type for windows. You can set other type here
+##<a name="flavors-mananement"></a>Flavors management##
+
+Flavors are openstack-like, but with an "extended" field that can impose extrict numa settings. See carefully the template file at templates/flavor.yaml for a description
 
 ##<a name="networks-mananement"></a>Networks and Ports management##
 Openvim considers the networks as a layer 2 network. In this version no ip management is done, so this must be resolved manually for every virtual machine. Openvim distinguishes between control networks (bridge_data or bridge_man) and openflow or dataplane networks (ptp or data). 
@@ -104,23 +113,23 @@ The dataplane networks uses the openflow switch and controller to create point t
 
 Networks can be put administratively down/up with commands
 
-    openvim net-up <network>
-    openvim net-down <network>
+    $ ./openvim net-up <network>
+    $ ./openvim net-down <network>
 
 Regarding ports, they represents the virtual machines interfaces and "external" switch connections. The first one can not be created neither deleted because they are created and deleted with the virtual machine live cycle. However they can be edited, for example dataplane interfaces can be reconnect to a different network if desired. The "external" ports can be created/deleted using administrative port API (used automatically by openvim client). To connect/disconnect port to/from a network you can use the commnads:
 
-    openvim port-attach <port> <net>
-    openvim port-detach <port>
+    $ ./openvim port-attach <port> <net>
+    $ ./openvim port-detach <port>
 
-##Instances management##
+##<a name="vms-mananement"></a>Instances management##
 
 For creating a Virtual machines, an image, flavor must be present. Appart from creation and deletion, the following ations can be done:
  - vm-shutdown: to send an acpi shutdown command
  - vm-start: to run a paused or not running machine
  - vm-rebuild: to create again a virtual machine. Needed if machine is in error status
  - vm-reboot: reboot
- - vm-creteImage: creates a new image. You need to suply extra parameters, name is mandatary, the others are optional:
-  - openvim vm-createImage <vm> ' {"createImage": {"name": "imageName", "description":"image description", "path":"/mnt/powervault/virtualization/vnfs/backup/fileName.qcow2"} } '
+ - vm-creteImage: creates a new image. You need to suply extra parameters, name is mandatary, the others are optional
+    openvim vm-createImage <vm> ' {"createImage": {"name": "imageName", "description":"image description", "path":"/mnt/powervault/virtualization/vnfs/backup/fileName.qcow2"} } '
 
 #<a name="openmano-server"></a>openvim server#
 
