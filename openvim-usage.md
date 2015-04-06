@@ -23,10 +23,10 @@ You can get additional help for each command by running:
 The easiest way to extract this information is from the configuration file openvim server is using (openvim.cfg)
 
     openvim config file.cfg      # extract and prints de configuration variables
-      export OPENVIM_PORT=8081
-      export OPENVIM_ADMIN_PORT=8085
+      export OPENVIM_HOST=localhost
+      export OPENVIM_PORT=9080
+      export OPENVIM_ADMIN_PORT=9085
       export OPENVIM_TENANT=fc7b43b6-6bfa-11e4-84d2-5254006d6777
-      export OPENVIM_HOST=10.95.164.245
 
 Then you can copy and execute the export commands directly in the shell. Also you can add this lines directly to your .bashrc for automatic configuration:
 
