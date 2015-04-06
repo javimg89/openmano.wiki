@@ -8,8 +8,16 @@
 
     $ ./openvim -h
     usage: openvim [-h] [--version]
-               {config,image-list,image-delete,image-edit,image-create,vm-list,vm-delete,vm-edit,vm-create,port-list,port-delete,port-edit,port-create,host-list,host-delete,host-edit,host-create,net-list,net-delete,net-edit,net-create,flavor-list,flavor-delete,flavor-edit,flavor-create,tenant-list,tenant-delete,tenant-edit,tenant-create,vm-shutdown,vm-start,vm-rebuild,vm-reboot,vm-createImage,port-attach,port-detach,net-up,net-down,host-up,host-down}
-               ...
+    {
+        config,
+        image-list,image-create,image-delete,image-edit,
+        vm-list,vm-create,vm-delete,vm-edit,vm-shutdown,vm-start,vm-rebuild,vm-reboot,vm-createImage,
+        port-list,port-create,port-delete,port-edit,port-attach,port-detach,
+        host-list,host-add,host-remove,host-edit,host-up,host-down,
+        net-list,net-create,net-delete,net-edit,net-up,net-down,
+        flavor-list,flavor-create,flavor-delete,flavor-edit,
+        tenant-list,tenant-create,tenant-delete,tenant-edit
+    }
 
 You can get additional help for each command by running:
 
@@ -22,7 +30,7 @@ You can get additional help for each command by running:
 
 The easiest way to extract this information is from the configuration file openvim server is using (openvim.cfg)
 
-    openvim config file.cfg      # extract and prints de configuration variables
+    openvim config openvimd.cfg  # extract and prints de configuration variables
       export OPENVIM_HOST=localhost
       export OPENVIM_PORT=9080
       export OPENVIM_ADMIN_PORT=9085
@@ -31,8 +39,28 @@ The easiest way to extract this information is from the configuration file openv
 Then you can copy and execute the export commands directly in the shell. Also you can add this lines directly to your .bashrc for automatic configuration:
 
     openvim config file.cfg >> /home/${USER}/.bashrc
+You will need to set the OPENVIM_TENANT variable with one of the tenants showed with 'openvim tenant-list'; or the tenant create with 'openvim tenant-create' 
 
-##Tenants management##
+##Basic actions##
+openvim acts over the following items:
+
+ - tenants: a tenant is like a project. All Flavor, VM, images depend from a concrete tenant
+ - VMs: virtual machines or servers
+ - images: disk images to be use for a virtual machine
+ - flavors: description of virtual machines requirement regarding number of cpus, memory, nics,... Flavors depends on tenant
+ - host: every one of the compute node to host virtual machines
+ - net: public or tenant-associated layer 2 networks. Openvim does not use subnetworks concept. Openvim does not configure the IP address of networks. It must be done manually at each VM. Openvim distinguishes between control networks (bridge ones) and dataplane networks (managed by openflow controller)
+ - ports: a port is VM interface. Also "external" ports are used for connecting networks to external openflow switch ports
+ 
+for every item openvim can make the following actions
+
+ - list: list of items with the uuid and name.
+   - ... name/uuid shows the items with this name or uuid
+   - level of verbosity can be increased with -v,-vv, or -vvv. 
+   - -F 'A=B[&C=D]' allows filter those than parameter A equals to B and C equals to D
+ - delete: remove this item (for host use **remove**)
+ - create: creates a new item. It can be followed by a yaml/json file, or a yaml/json text. If empty user is interactively interrogated for the needed parameters to complete the action
+ - edit: edit a parameter of the item. It must be followed by a yaml/json file, or a yaml/json text
 
 ##Hosts management##
 Adding a Host is can be a bit tedious, but you do not have problem using this instructions:
