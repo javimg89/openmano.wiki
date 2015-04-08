@@ -48,16 +48,16 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
 
 ##<a name="manual-installation"></a>Manual installation##
 
-- Install the following packages in the controller node: *mysql, python-yaml, python-libvirt, python-bottle, python-mysqldb, python-jsonchema, python-paramiko, python-bs4, git*. Another useful packeage is *screen.*
+- Install the following packages in the controller node: *mysql, python-yaml, python-libvirt, python-bottle, python-mysqldb, python-jsonchema, python-paramiko, python-bs4,  python-argcomplete, git*. Another useful packeage is *screen.*
 
     - In RedHat/Fedora/CentOS:
 
             sudo yum install python-yaml python-libvirt python-bottle python-mysqldb \
-            python-jsonschema python-paramiko python-bs4 git screen
+            python-jsonschema python-paramiko python-bs4  python-argcomplete git screen
     - In Ubuntu/Debian:
 
             sudo apt-get install python-yaml python-libvirt python-bottle python-mysqldb \
-            python-jsonschema python-paramiko python-bs4 git screen
+            python-jsonschema python-paramiko python-bs4  python-argcomplete git screen
 
 - Clone the git repository:
 
@@ -92,6 +92,18 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
         #create a link 
         sudo ln -s /<path...>/openmano-gui /var/www/html/openmano  
         #if web can not be loaded, run 'tail /var/log/apache2/error.log' to show clues on the problem
+
+- It is usufull to configure arg-complete and put in the path the openvim and openmano clients
+
+        #creates a bin folder and links to openmano and openvim files inside /home/user/bin folder
+        mkdir -p ~/bin
+        ln -s ${PWD}/openmano/openvim/openvim   ~/bin/openvim
+        ln -s ${PWD}/openmano/openmano/openmano ~/bin/openmano
+        #configure argautocomplete for this user
+        mkdir -p ~/.bash_completion.d
+        activate-global-python-argcomplete --dest=/home/${USER}/.bash_completion.d
+        #execute . .bash_completion.d/python-argcomplete.sh at login. Add to .bashrc
+        echo ". .bash_completion.d/python-argcomplete.sh" >> ~/.bashrc
 
 #<a name="configuration"></a>Configuration#
 ##Floodlight OpenFlow controller configuration##
