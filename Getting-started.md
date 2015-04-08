@@ -19,7 +19,7 @@ External components are managed by openvimd. Compute nodes and image storage are
 For a simple setup to test openmano, two physical servers, both in the same LAN, are required to create a minimal setup for NFV:
 
 - One server would be the **controller node**, where the openmano components will run. In this node, an Openflow controller will run. No special requirements are needed to run it. It can run in a VM, even though inside the compute node. 
-- The other server would be a **compute node** where the VMs will be deployed. This server must be a Linux system (e.g. RedHat 7.0, CentOS 7.0, Ubuntu Server 14.04) with KVM, qemu and libvirt. In order to get the maximum performance, compute nodes must be configured following these [[guidelines|Compute node configuration]].
+- The other server would be a **compute node** where the VMs will be deployed. This server must be a Linux system (e.g. RedHat 7.0, CentOS 7.0, Ubuntu Server 14.04) 64bits, with KVM, qemu and libvirt. In order to get the maximum performance, compute nodes must be configured following these [[guidelines|Compute node configuration]].
 
 **Note**: You can test the entire API and CLI without a compute node nor an Openflow controller, running openvim in 'mode: **test**'. But take into account that in this mode, no VMs will be actually deployed.
 
@@ -93,10 +93,10 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
         sudo ln -s /<path...>/openmano-gui /var/www/html/openmano  
         #if web can not be loaded, run 'tail /var/log/apache2/error.log' to show clues on the problem
 
-- It is usufull to configure arg-complete and put in the path the openvim and openmano clients
+- It is useful to configure arg-complete and put in the path the openvim and openmano clients
 
         #creates a bin folder and links to openmano and openvim files inside /home/user/bin folder
-        mkdir -p ~/bin
+        mkdir -p ~/bin           #this folder is in the PATH for most Linux distributions
         ln -s ${PWD}/openmano/openvim/openvim   ~/bin/openvim
         ln -s ${PWD}/openmano/openmano/openmano ~/bin/openmano
         #configure argautocomplete for this user
