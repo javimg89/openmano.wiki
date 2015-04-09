@@ -272,5 +272,5 @@ Web server is accesible with url **http://server/openmano**. It contain three ma
 - [[openmano usage manual|openmano usage]]
 - [[openvim usage manual|openvim usage]]
 - (openmano API comming soon)
-- [openvim API](https://github.com/nfvlabs/openmano/raw/master/docs/openvim-api-0.5.pdf "openvim API")
+- [openvim API](https://github.com/nfvlabs/openmano/raw/master/docs/openvim-api-0.6.pdf "openvim API")
 - [[Wiki home|home]]
