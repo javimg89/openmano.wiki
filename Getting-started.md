@@ -48,7 +48,7 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
 
 ##<a name="manual-installation"></a>Manual installation##
 
-- Install the following packages in the controller node: *mysql, python-yaml, python-libvirt, python-bottle, python-mysqldb, python-jsonchema, python-paramiko, python-bs4,  python-argcomplete, git*. Another useful packeage is *screen.*
+- Install the following packages in the controller node: *mysql, python-yaml, python-libvirt, python-bottle, python-mysqldb, python-jsonchema, python-paramiko, python-bs4,  python-argcomplete, git*. Another useful package is *screen*.
 
     - In RedHat/Fedora/CentOS:
 
@@ -82,7 +82,7 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
 
 			openvim/database_utils/init_vim_db.sh vim vimpw vim_db
 			openmano/database_utils/init_mano_db.sh mano manopw mano_db
-- Download **floodlight-0.90** Openflow controller from its [oficial page](http://www.projectfloodlight.org/download/ "floodlight download") and install it following these [[instructions|Floodlight installation]]. **Note**: not needed in '**test**' or '**host only**' mode. Take in account that an openflow switch is also needed to run the '**normal**' mode. 
+- Download **floodlight-0.90** Openflow controller from its [oficial page](http://www.projectfloodlight.org/download/ "floodlight download") and install it following these [[instructions|Floodlight installation]]. **Note**: not needed in '**test**' or '**host only**' mode. Take into account that an Openflow switch is also needed to run the '**normal**' mode. 
 
 - openmano-gui web instalation at ULL (http://localhost/**openmano**)
 
@@ -108,12 +108,12 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
 #<a name="configuration"></a>Configuration#
 ##Floodlight OpenFlow controller configuration##
 
-- Go to scripts folder and edit the file **./scripts/flow.properties** setting the appropiate port values
+- Go to scripts folder and edit the file **./scripts/flow.properties** setting the appropriate port values
 
 ##openvim configuration##
 
 - Go to openvim folder and edit [[openvimd.cfg|openvim usage#openvimd.cfg]].
-Note: by default it run in 'mode: **test**'. You can change to 'mode: **normal**' changing this line at openvimd.cfg
+Note: by default it runs in 'mode: **test**'. You can change to 'mode: **normal**' at openvimd.cfg
 - Start openvim server
 
         ./openvimd.py
@@ -159,7 +159,11 @@ In '**test**' mode we need to provide fake computers with all the necessary info
         #repeat for host-example1, 2 and 3
         ./openvim host-list                              #-v,-vv,-vvv for verbosity levels
 
-In '**normal**' or '**host only**' mode is a bit more complex. Follow this [[guideline|Compute node configuration]] to configure the host. Then:
+In '**normal**' or '**host only**' mode, it is a bit more complex. Follow these [[guidelines|Compute node configuration]] to configure the host.
+
+**Note**: it must be noted that Openmano, and particularly openvimd module, has been tested with servers based on Xeon E5-based Intel processors with Ivy Bridge architecture. No tests have been carried out with Intel Core i3, i5 and i7 families, so there are no guarantees that the integration will be seamless.
+
+Then:
 
          ./openvim host-add                              #answer the questions
          #difficult to work the first time, be patient :-)
