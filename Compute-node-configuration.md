@@ -1,6 +1,6 @@
 #Introduction#
 
-This article contains the guidelines to configure a compute node for NFV, ready for data plane workloads. The server must be a Linux system (e.g. RedHat 7.0, CentOS 7.0, Ubuntu Server 14.04) with KVM, qemu and libvirt.
+This article contains the guidelines to configure a compute node for NFV, ready for data plane workloads. The server must be a Linux system (e.g. RedHat 7.0, CentOS 7.0, Ubuntu Server 14.04), 64 bits OS with KVM, qemu and libvirt.
 
 **Note**: Openmano, and particularly openvimd module, has been tested with servers based on Xeon E5-based Intel processors with Ivy Bridge architecture. No tests have been carried out with Intel Core i3, i5 and i7 families, so there are no guarantees that the integration will be seamless.
 
