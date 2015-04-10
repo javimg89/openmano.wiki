@@ -153,20 +153,18 @@ Actions related to the infrastructure must be conveyed through the openvim clien
 
 - Let's attach compute nodes
 
-In '**test**' mode we need to provide fake computers with all the necessary information
+In '**test**' mode we need to provide fake compute nodes with all the necessary information:
 
         ./openvim host-add ./test/hosts/host-example0.json 
         #repeat for host-example1, 2 and 3
         ./openvim host-list                              #-v,-vv,-vvv for verbosity levels
 
-In '**normal**' or '**host only**' mode, it is a bit more complex. Follow these [[guidelines|Compute node configuration]] to configure the host.
-
-**Note**: it must be noted that Openmano, and particularly openvimd module, has been tested with servers based on Xeon E5-based Intel processors with Ivy Bridge architecture. No tests have been carried out with Intel Core i3, i5 and i7 families, so there are no guarantees that the integration will be seamless.
-
-Then:
+In '**normal**' or '**host only**' mode, the process is a bit more complex. First, you need to configure appropriately the host following these [[guidelines|Compute node configuration]]. Then:
 
          ./openvim host-add                              #answer the questions
          #difficult to work the first time, be patient :-)
+
+**Note**: it must be noted that Openmano, and particularly openvimd module, has been tested with servers based on Xeon E5-based Intel processors with Ivy Bridge architecture. No tests have been carried out with Intel Core i3, i5 and i7 families, so there are no guarantees that the integration will be seamless.
 
 - Let's create a control plane external network, to be connected e.g. to the mybridge bridge (**Note**: if this bridge does not exist at compute nodes, the VM deployment will fail):
 
