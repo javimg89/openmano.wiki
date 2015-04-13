@@ -82,6 +82,25 @@ It is recomended to active hyperthreading.
 
          gawk 'BEGIN{pre=-2;} ($1=="processor"){pro=$3;} ($1=="core" && $4!=0){ if (pre+1==pro){endrange="-" pro} else{cpus=cpus endrange sep pro; sep=","; endrange="";}; pre=pro;} END{printf("isolcpus=%s\n",cpus endrange);}' /proc/cpuinfo
 
+#Disabling KSM#
+KSM enables the kernel to examine two or more already running programs and compare their memory. If any memory regions or pages are identical, KSM reduces multiple identical memory pages to a single page. This page is then marked copy on write. If the contents of the page is modified by a guest virtual machine, a new page is created for that guest virtual machine.
+
+KSM has a performance overhead which may be too large for certain environments or host physical machine systems.
+
+KSM can be deactivated by stopping the ksmtuned and the ksm service. Stopping the services deactivates KSM but does not persist after restarting.
+
+     # service ksmtuned stop
+     Stopping ksmtuned:                                         [  OK  ]
+     # service ksm stop
+     Stopping ksm:                                              [  OK  ]
+
+Persistently deactivate KSM with the chkconfig command. To turn off the services, run the following commands:
+
+     # chkconfig ksm off
+     # chkconfig ksmtuned off
+
+source: [RHEL 7 - THE KSM TUNING SERVICE](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Virtualization_Deployment_and_Administration_Guide/chap-KSM.html)
+
 #Enabling SR-IOV#
 We assume that you are using Intel X520 NICs. In case you are using other NICs, the configuration might be different.
 
