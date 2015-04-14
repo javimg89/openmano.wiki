@@ -236,7 +236,7 @@ There are more commands in [[openvim usage manual|openvim usage]], but the rest 
     You can see the internal structure of the previous VNFs in the following figures:
     - [linux](https://github.com/nfvlabs/openmano/raw/master/images/descriptors/example-linux.png)
     - [dataplaneVNF1](https://github.com/nfvlabs/openmano/raw/master/images/descriptors/example-dataplanevnf1.png)
-    - [dataplaneVNF2](https://github.com/nfvlabs/openmano/raw/master/images/descriptors/example-dataplanevnf3.png)
+    - [dataplaneVNF2](https://github.com/nfvlabs/openmano/raw/master/images/descriptors/example-dataplanevnf2.png)
 
 - Let's create some scenarios using the examples provided with the code
 
