@@ -155,20 +155,21 @@ Actions related to the infrastructure must be conveyed through the openvim clien
 
 - Let's attach compute nodes
 
-In '**test**' mode we need to provide fake compute nodes with all the necessary information:
+  In '**test**' mode we need to provide fake compute nodes with all the necessary information:
 
         ./openvim host-add test/hosts/host-example0.json 
         #repeat for host-example1, 2 and 3
         ./openvim host-list                              #-v,-vv,-vvv for verbosity levels
 
-In '**normal**' or '**host only**' mode, the process is a bit more complex. First, you need to configure appropriately the host following these [[guidelines|Compute node configuration]]. Then:
+  In '**normal**' or '**host only**' mode, the process is a bit more complex. First, you need to configure appropriately the host following these [[guidelines|Compute node configuration]]. Then:
 
          ./openvim host-add                      #answer the questions
          #difficult to work the first time, be patient :-)
 
-**Note**: it must be noted that Openmano, and particularly openvimd module, has been tested with servers based on Xeon E5 Intel processors with Ivy Bridge architecture. No tests have been carried out with Intel Core i3, i5 and i7 families, so there are no guarantees that the integration will be seamless.
+  **Note**: it must be noted that Openmano, and particularly openvimd module, has been tested with servers based on Xeon E5 Intel processors with Ivy Bridge architecture. No tests have been carried out with Intel Core i3, i5 and i7 families, so there are no guarantees that the integration will be seamless.
 
 - Let's list the external networks:
+
          ./openvim net-list
 
 - Let's create some external networks in openvim. These networks are public and can be used by any VNF. It must be noticed that these networks must be pre-provisioned in the compute nodes in order to be effectively used by the VNFs. The pre-provision will be skipped since we are in test mode. Four networks will be created:
@@ -192,13 +193,13 @@ In '**normal**' or '**host only**' mode, the process is a bit more complex. Firs
          79769aa2-e2b4-11e4-a3c9-52540032c4fa   macvtap:em1
          8f597eb6-e2b4-11e4-a3c9-52540032c4fa   bridge_net
 
-You can build your own networks using the template 'templates/network.yaml'. Alternatively, you can use 'openvim net-create' without a file and answer the questions:
+  You can build your own networks using the template 'templates/network.yaml'. Alternatively, you can use 'openvim net-create' without a file and answer the questions:
 
-     ./openvim net-create
+      ./openvim net-create
 
-You can delete a network, e.g. "macvtap:em1", using the command:
+  You can delete a network, e.g. "macvtap:em1", using the command:
 
-    ./openvim net-delete macvtap:em1
+      ./openvim net-delete macvtap:em1
 
 - Now let's create a new tenant "admin":
 
@@ -208,6 +209,7 @@ You can delete a network, e.g. "macvtap:em1", using the command:
         <uuid>   admin   Created
 
 - Take the uuid of the tenant and update the environment variables associated to the openvim tenant:
+
         export OPENVIM_TENANT=<obtained uuid>
         openvim config                                #show openvim env variables
 
