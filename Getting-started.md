@@ -112,7 +112,7 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
 
 ##openvim configuration##
 
-- Go to openvim folder and edit [[openvimd.cfg|openvim usage#openvimd.cfg]].
+- Go to openvim folder and edit [openvimd.cfg](https://github.com/nfvlabs/openmano/raw/master/openvim/openvimd.cfg).
 Note: by default it runs in 'mode: **test**'. You can change to 'mode: **normal**' at openvimd.cfg
 - Start openvim server
 
@@ -127,7 +127,7 @@ Note: by default it runs in 'mode: **test**'. You can change to 'mode: **normal*
 
 ##openmano configuration##
 
-- Go to openmano folder and edit [[openmanod.cfg|openmano usage#openmanod.cfg]]
+- Go to openmano folder and edit [openmanod.cfg] (https://github.com/nfvlabs/openmano/raw/master/openmano/openmanod.cfg).
 - Start openmano server (optionally, you can use a screen to execute it)
 
         ./openmanod.py
@@ -200,6 +200,17 @@ You can delete a network, e.g. "macvtap:em1", using the command:
 
     ./openvim net-delete macvtap:em1
 
+- Now let's create a new tenant "admin":
+
+        $ openvim tenant-create
+        tenant name? admin
+        tenant description (admin)?
+        <uuid>   admin   Created
+
+- Take the uuid of the tenant and update the environment variables associated to the openvim tenant:
+        export OPENVIM_TENANT=<obtained uuid>
+        openvim config                                #show openvim env variables
+
 ##openmano##
 
 - Let's configure the openmano CLI client. This is only necessary if you have changed the file 'openmanod.cfg'
@@ -223,15 +234,24 @@ You can delete a network, e.g. "macvtap:em1", using the command:
         export OPENMANO_TENANT=<obtained uuid> 
         ./openmano config                                #show openmano env variables
 
-- Let's create a new datacenter, associate to our tenant, and obtain the external nets
+- Let's create a new datacenter in openmano, attach the datacenter with the tenant "admin" to the openmano tenant "mytenant" (currently active), and obtain the external nets
 
-        ./openmano datacenter-create myvim http://localhost:9080/openvim
-        ./openmano datatacenter-list --all               #show all datacenters
-        ./openmano datacenter-attach myvim               #attach your tenant mytenant to datacenter myvim
-        ./openmano datatacenter-list                     #show datacenters associated to our tenant
-        ./openmano datacenter-net-update myvim
-        
-- Let's create some VNFs using the examples of VNF descriptors provided with the code
+        ./openmano datacenter-create mydc http://localhost:9080/openvim
+        ./openmano datacenter-list --all                                   #show all datacenters
+        ./openmano datacenter-attach mydc --vim-tenant-id  <uuid>          #attach the datacenter mydc and openvim tenant id to the openmano tenant 'mytenant'
+        ./openmano datacenter-list                                         #show datacenters associated to our tenant
+        ./openmano datacenter-net-update mydc
+         Edit datacenter mydc (y/N)? y
+        2c386a58-e2b5-11e4-a3c9-52540032c4fa   data_net
+        35671f9e-e2b4-11e4-a3c9-52540032c4fa   default
+        8f597eb6-e2b4-11e4-a3c9-52540032c4fa   bridge_net
+
+        ./openmano datacenter-net-list mydc
+        2c386a58-e2b5-11e4-a3c9-52540032c4fa   data_net             2015-04-14T17:36:32
+        35671f9e-e2b4-11e4-a3c9-52540032c4fa   default              2015-04-14T17:36:32
+        8f597eb6-e2b4-11e4-a3c9-52540032c4fa   bridge_net           2015-04-14T17:36:32
+
+- Let's create some VNFs using the examples of VNF descriptors provided with the code:
 
         ./openmano vnf-create vnfs/examples/linux.yaml
         ./openmano vnf-create vnfs/examples/dataplaneVNF1.yaml
