@@ -128,7 +128,7 @@ Openmano relies on Linux bridges to interconnect VMs when there are no high perf
 
 A set of Linux bridges must be created on every host. Every Linux bridge must be attached to a physical host interface with a specific VLAN. In addition, a external switch must be used to interconnect those physical host interfaces. Bear in mind that the host interfaces used for data plane VM interfaces will be different from the host interfaces used for control plane VM interfaces.
 
-For example, to create these iterfaces associated to the physical "em1" interface, it is needed to add two files per bridge interfaces at **/etc/sysconfig/network-scripts** folder:
+For example, to create a bridge associated to the physical "em1" interface, it is needed to add two files per bridge at **/etc/sysconfig/network-scripts** folder:
 
  - File with name ifcfg-virbrManX with the content:
 
@@ -147,7 +147,9 @@ For example, to create these iterfaces associated to the physical "em1" interfac
           VLAN=yes
           BOOTPROTO=none
           BRIDGE=virbrManX
-        
+
+    The name of the bridge and the VLAN tag can be different. In case you use a different name for the bridge, you should take it into account in 'openvimd.cfg'.
+
 #Additional configuration to allow access from openvim#
 - Uncomment the following lines of **/etc/libvirt/libvirtd.conf** to allow external connection to libvirtd:
 
@@ -194,10 +196,16 @@ For example, to create these iterfaces associated to the physical "em1" interfac
       cat /etc/selinux/targeted/contexts/files/file_contexts.local |grep virt_image
       restorecon -R -v /home/<user>/VNF_images
 
-- In case the compute node uses a different interface naming scheme, it can be indicated to openvim in a **hostinfo.yaml** file inside this local path folder. It contains entries with:
+#Compute node configuration in special cases#
 
-        openvim-expected-name: local-iface-name
+##Datacenter with different types of compute nodes##
+
+In a datacenter with different types of compute nodes, it might happen that compute nodes use different interface naming schemes. In that case, you can take the most used interface naming scheme as the default one, and make an additional configuration in the compute nodes that do not follow the default naming scheme. 
+
+In order to do that, you should create the file **hostinfo.yaml** file inside the image local folder (e.g. typically /opt/VNF/images). It contains entries with:
+
+    openvim-expected-name: local-iface-name
 
   For example, if openvim contains a network using macvtap to the physical interface em1 (macvtap:em1) but in this compute node the interface is called eth1, creates a **local-image-folder/hostinfo.yaml** file with this content:
 
-      em1: eth1
+    em1: eth1
