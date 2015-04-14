@@ -226,7 +226,7 @@ Actions related to the infrastructure must be conveyed through the openvim clien
             export OPENMANO_PORT=<http_port of openmanod.cfg>
             ./openmano config                                #show openmano env variables
 
-- Let's create a new tenant, and configure CLI for use this tenant
+- Let's create a new tenant:
 
         ./openmano tenant-create mytenant --description=tenant-description
         ./openmano tenant-list                           #show list of tenants uuid and name
