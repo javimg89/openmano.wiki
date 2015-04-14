@@ -13,6 +13,8 @@ The main configuration that must be applied to the compute node is the following
 - Enable SR-IOV
 - Enable all processor virtualization features in the BIOS; 
 - Enable hyperthreading in the BIOS (optional)
+- Deactivate KSM
+- Pre-provision Linux bridges
 
 In order to apply that configuration, you can do it automatically using a script for automatic configuration that perform all actions apart from BIOS configuration and user key sharing. This script is **only for RHEL7.1**. It is recommended to read carefully this page before running the script.
 
