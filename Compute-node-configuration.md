@@ -147,14 +147,14 @@ For example, to create these iterfaces associated to the physical "em1" interfac
           BRIDGE=virbrManX
         
 #Additional configuration to allow access from openvim#
-- Uncomment the following lines of **/etc/libvirt/libvirtd.conf** to allow external connection to libvirtd
+- Uncomment the following lines of **/etc/libvirt/libvirtd.conf** to allow external connection to libvirtd:
 
         unix_sock_group = "libvirt"
         unix_sock_rw_perms = "0770"
         unix_sock_dir = "/var/run/libvirt"
         auth_unix_rw = "none"
 
-- Create and configure a user for openvim access
+- Create and configure a user for openvim access:
   - A new user must be created to access the compute node from openvim. The user must belong to group libvirt
 
           #creates a new user 
@@ -162,7 +162,7 @@ For example, to create these iterfaces associated to the physical "em1" interfac
           #or modified an existing user
           usermod -a -G libvirt <user>
 
-  - Allow <user> to get root privileges without password, for example all members of group libvirt
+  - Allow <user> to get root privileges without password, for example all members of group libvirt:
 
           sudo visudo # add the line:   %libvirt ALL=(ALL) NOPASSWD: ALL
         
@@ -175,7 +175,7 @@ For example, to create these iterfaces associated to the physical "em1" interfac
 
       ssh <user>@<compute host>
 
-- Create a local folder for image storage
+- Create a local folder for image storage and grant access from openvim:
 
   Images will be stored in a remote shared location accessible by all compute nodes. The VNFs description will contain a path to images stored in this folder. This can be a NAS file system for example. Openvim assumes that images are stored here and copies to a local file system path at virtual machine creation.
 
@@ -192,10 +192,10 @@ For example, to create these iterfaces associated to the physical "em1" interfac
       cat /etc/selinux/targeted/contexts/files/file_contexts.local |grep virt_image
       restorecon -R -v /home/<user>/VNF_images
 
-  In case the compute node contain a different interface naming, it can be indicated to openvim in a **hostinfo.yaml** file inside this local path folder. It contains entries with:
+- In case the compute node uses a different interface naming scheme, it can be indicated to openvim in a **hostinfo.yaml** file inside this local path folder. It contains entries with:
 
         openvim-expected-name: local-iface-name
 
   For example, if openvim contains a network using macvtap to the physical interface em1 (macvtap:em1) but in this compute node the interface is called eth1, creates a **local-image-folder/hostinfo.yaml** file with this content:
 
-        em1: eth1
+      em1: eth1
