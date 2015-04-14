@@ -29,9 +29,9 @@ You can get additional help for each command by running:
     $ ./openvim config               # prints configuration values
 ##Setting environment variables##
 
-The easiest way to extract this information is from the configuration file openvim server is using (openvim.cfg)
+The easiest way to extract this information is from the configuration file openvim server is using (openvimd.cfg)
 
-    $ ./openvim config openvimd.cfg  # extract and prints de configuration variables
+    $ ./openvim config openvimd.cfg  # extract and prints configuration variables
       export OPENVIM_HOST=localhost
       export OPENVIM_PORT=9080
       export OPENVIM_ADMIN_PORT=9085
