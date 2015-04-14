@@ -157,7 +157,7 @@ Actions related to the infrastructure must be conveyed through the openvim clien
 
 In '**test**' mode we need to provide fake compute nodes with all the necessary information:
 
-        ./openvim host-add ./test/hosts/host-example0.json 
+        ./openvim host-add test/hosts/host-example0.json 
         #repeat for host-example1, 2 and 3
         ./openvim host-list                              #-v,-vv,-vvv for verbosity levels
 
@@ -172,39 +172,33 @@ In '**normal**' or '**host only**' mode, the process is a bit more complex. Firs
          ./openvim net-list
 
 - Let's create some external networks in openvim. These networks are public and can be used by any VNF. It must be noticed that these networks must be pre-provisioned in the compute nodes in order to be effectively used by the VNFs. The pre-provision will be skipped since we are in test mode. Four networks will be created:
-    - default -> default NAT network provided by libvirt. By creating this network, VMs will be able to connect to defatul network in the same host where they are deployed.
-    - direct:em1 -> macvtap network associated to interface "em1". By creating this network, we allow VMs to connect to a macvtap interface of physical interface "em1" in the same host where they are deployed.
-    - bridge1 -> bridged network intended for VM-to-VM communication. The pre-provision of this bridge in all compute nodes is described in [[NFV datacenter]]. By creating this network, VMs will be able to connect to the bridge "bridge1" in the same host where they are deployed. In that way, two VMs connected to "bridge1", no matter the host, will be able to talk each other.
-    - data1 -> external data network intended for VM-to-VM communication. The pre-provision of this network in the external switch is described in [[NFV datacenter]]. By creating this network, VMs will be able to connect to a network element connected behind a physical port in the external switch.
+    - **default** -> default NAT network provided by libvirt. By creating this network, VMs will be able to connect to defatul network in the same host where they are deployed.
+    - **macvtap:em1** -> macvtap network associated to interface "em1". By creating this network, we allow VMs to connect to a macvtap interface of physical interface "em1" in the same host where they are deployed. If the interface naming scheme is different, use the appropriate name instead of "em1".
+    - **bridge_net** -> bridged network intended for VM-to-VM communication. The pre-provision of a Linux bridge in all compute nodes is described in [[Compute node configuration#pre-provision-of-linux-bridges]]. By creating this network, VMs will be able to connect to the Linux bridge "virbrMan1" in the same host where they are deployed. In that way, two VMs connected to "virbrMan1", no matter the host, will be able to talk each other.
+    - **data_net** -> external data network intended for VM-to-VM communication. The pre-provision of this network in the external switch is described in [[NFV datacenter]]. By creating this network, VMs will be able to connect to a network element connected behind a physical port in the external switch.
 
-    In order to create external networks, you can do it 
+    In order to create external networks, use 'openvim net-create', specifying a file with the network information. Now we will create the 4 networks:
 
-         ./openvim net-create
-         # provide a name, e.g. controlnet
-         # 'bridge_data' or 'bridge_man' as type
-         # default 'true' to be external
-         # connected to 'bridge:mybridge'
-         #an uuid is obtained
-         #**NOTE**: you can edit the ./template/network.yaml and run './openvim net-create ./template/network.yaml'
-Every interface attached to this network will use the compute node bridges mybridge
+         ./openvim net-create test/networks/net-example0.yaml
+         ./openvim net-create test/networks/net-example1.yaml
+         ./openvim net-create test/networks/net-example2.yaml
+         ./openvim net-create test/networks/net-example3.yaml
 
-- Let's create a data plane external network for dataplane, to be connected to the openflow switch port 'Te0/1' that is cable outside the datacenter, e.g. internet:
+- Let's list the external networks:
 
-         ./openvim net-create
-         # provide a name, default for 'data' type, default for 'true' to be external, default or empty at connected to
-         #an uuid is provided
+         ./openvim net-list
+         2c386a58-e2b5-11e4-a3c9-52540032c4fa   data_net
+         35671f9e-e2b4-11e4-a3c9-52540032c4fa   default
+         79769aa2-e2b4-11e4-a3c9-52540032c4fa   macvtap:em1
+         8f597eb6-e2b4-11e4-a3c9-52540032c4fa   bridge_net
 
-         ./openvim port-create
-         #provide name, the obtained network uuid, 
-         #vlan if packet at port must be vlan tagged, empty otherwise
-         #the attach switch port, e.g. 'Te0/1'
-         #the mac of the devide at the other side, or empty if not known
+You can build your own networks using the template 'templates/network.yaml'. Alternatively, you can use 'openvim net-create' without a file and answer the questions:
 
-Note: the switch port naming is read from floodlight and printed by tidvimd.py at starting. (not in 'test' or 'host only' mode) 
+     ./openvim net-create
 
-All interfaces attached to this net will be connected  among them and with switch port Te0/1 using openflow rules
+You can delete a network, e.g. "macvtap:em1", using the command:
 
-There are more commands in [[openvim usage manual|openvim usage]], but the rest of things can be managed with openmano server
+    ./openvim net-delete macvtap:em1
 
 ##openmano##
 
