@@ -4,7 +4,7 @@ This article contains the guidelines to configure a compute node for NFV, ready 
 
 **Note**: Openmano, and particularly openvimd module, has been tested with servers based on Xeon E5-based Intel processors with Ivy Bridge architecture. No tests have been carried out with Intel Core i3, i5 and i7 families, so there are no guarantees that the integration will be seamless.
 
-The main configuration that must be applied to the compute node are the following:
+The main configuration that must be applied to the compute node is the following:
 
 - Use kernel 3.14 or higher in order to support huge page TLB cache in IOMMU
 - Enable IOMMU
@@ -12,28 +12,30 @@ The main configuration that must be applied to the compute node are the followin
 - Isolate CPUs so that the host OS is restricted to run on the first core of each NUMA node.
 - Enable SR-IOV
 - Enable all processor virtualization features in the BIOS; 
-- Enable hyperthreding in the BIOS (optional)
+- Enable hyperthreading in the BIOS (optional)
 
-You can run the script for automatic configuration that perform all actions apart from BIOS configuration and user key sharing. This script is for RHEL7.1. It is recomended to read carefully this page before running the script
+In order to apply that configuration, you can do it automatically using a script for automatic configuration that perform all actions apart from BIOS configuration and user key sharing. This script is **only for RHEL7.1**. It is recommended to read carefully this page before running the script.
 
-        wget https://raw.githubusercontent.com/nfvlabs/openmano/master/scripts/configure-compute-node-RHEL7.1-v0.3.sh
-        chmod +x ./configure-compute-node-RHEL7.1-v0.3.sh
-        sudo ./configure-compute-node-RHEL7.1-v0.3.sh <user> <iface>
+    wget https://raw.githubusercontent.com/nfvlabs/openmano/master/scripts/configure-compute-node-RHEL7.1-v0.3.sh
+    chmod +x ./configure-compute-node-RHEL7.1-v0.3.sh
+    sudo ./configure-compute-node-RHEL7.1-v0.3.sh <user> <iface>
 
-Next, a full description for the manual configuration is described:
+A full description of the manual configuration is detailed below.
 
 #BIOS setup#
-Ensure that virtualization options are active. You can check if currently with:
+Ensure that virtualization options are active. If they are active, the following command should give an output:
 
-        egrep "(vmx|svm)" /proc/cpuinfo
+    egrep "(vmx|svm)" /proc/cpuinfo
 
-It is recomended to active hyperthreading.
+It is also recommended to activate hyperthreading. If it is active, the following command should give an output:
+
+    egrep ht /proc/cpuinfo
 
 #IOMMU TLB cache support#
 - Use kernel 3.14 or higher in order to support huge page TLB cache in IOMMU. In case you are using an older kernel, you should update your kernel. For instance, you can use the following kernel for RHEL7.0 (not needed for RHEL7.1):
 
-        $ wget http://people.redhat.com/~mtosatti/qemu-kvm-take5/kernel-3.10.0-123.el7gig2.x86_64.rpm
-        $ rpm -Uvh kernel-3.10.0-123.el7gig2.x86_64.rpm --oldpackage
+        wget http://people.redhat.com/~mtosatti/qemu-kvm-take5/kernel-3.10.0-123.el7gig2.x86_64.rpm
+        rpm -Uvh kernel-3.10.0-123.el7gig2.x86_64.rpm --oldpackage
 
 #Enabling IOMMU#
 - Enable IOMMU, by adding the following to the grub command line
@@ -44,7 +46,7 @@ It is recomended to active hyperthreading.
 - Enable 1G hugepages, by adding the following to the grub command line
 
         default_hugepagesz=1G hugepagesz=1G
-- Threre are several options to indicate the memory to reserve
+- There are several options to indicate the memory to reserve
   - At boot option, adding **hugepages=24** at grub, (reserves 24GB)
   - With a **hugetlb-gigantic-pages.service** for moderm kernels. You need to create a configuration file **/usr/lib/systemd/system/hugetlb-gigantic-pages.service** with this content
 
@@ -69,7 +71,7 @@ It is recomended to active hyperthreading.
           hugepages=$(($totalmem-4))
           echo $((hugepages/2)) > /sys/devices/system/node/node0/hugepages/hugepages-1048576kB/nr_hugepages
           echo $((hugepages/2)) > /sys/devices/system/node/node1/hugepages/hugepages-1048576kB/nr_hugepages
-    Copy the last two lines into **/usr/lib/systemd/hugetlb-reserve-pages** file for automaic execution after boot
+    Copy the last two lines into **/usr/lib/systemd/hugetlb-reserve-pages** file for automatic execution after boot
 
 #CPU isolation#
 - Isolate CPUs so that the host OS is restricted to run on the first core of each NUMA node, by adding the isolcpus field to the grub command line.
@@ -89,17 +91,16 @@ KSM has a performance overhead which may be too large for certain environments o
 
 KSM can be deactivated by stopping the ksmtuned and the ksm service. Stopping the services deactivates KSM but does not persist after restarting.
 
-     # service ksmtuned stop
-     Stopping ksmtuned:                                         [  OK  ]
-     # service ksm stop
-     Stopping ksm:                                              [  OK  ]
-
+    # service ksmtuned stop
+    Stopping ksmtuned:                                         [  OK  ]
+    # service ksm stop
+    Stopping ksm:                                              [  OK  ]
 Persistently deactivate KSM with the chkconfig command. To turn off the services, run the following commands:
 
-     # chkconfig ksm off
-     # chkconfig ksmtuned off
+    # chkconfig ksm off
+    # chkconfig ksmtuned off
 
-source: [RHEL 7 - THE KSM TUNING SERVICE](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Virtualization_Deployment_and_Administration_Guide/chap-KSM.html)
+Check [RHEL 7 - THE KSM TUNING SERVICE](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Virtualization_Deployment_and_Administration_Guide/chap-KSM.html) for more information.
 
 #Enabling SR-IOV#
 We assume that you are using Intel X520 NICs. In case you are using other NICs, the configuration might be different.
@@ -125,7 +126,7 @@ Openmano relies on Linux bridges to interconnect VMs when there are no high perf
 
 A set of Linux bridges must be created on every host. Every Linux bridge must be attached to a physical host interface with a specific VLAN. In addition, a external switch must be used to interconnect those physical host interfaces. Bear in mind that the host interfaces used for data plane VM interfaces will be different from the host interfaces used for control plane VM interfaces.
 
-For example to create these iterfaces associated to the physical "em1" interface, it is needed to add two files per bridge interfaces at **/etc/sysconfig/network-scripts** folder:
+For example, to create these iterfaces associated to the physical "em1" interface, it is needed to add two files per bridge interfaces at **/etc/sysconfig/network-scripts** folder:
 
  - File with name ifcfg-virbrManX with the content:
 
@@ -145,60 +146,56 @@ For example to create these iterfaces associated to the physical "em1" interface
           BOOTPROTO=none
           BRIDGE=virbrManX
         
-#Configure libvirtd external connection#
-Uncoment the following lines of **/etc/libvirt/libvirtd.conf**
+#Additional configuration to allow access from openvim#
+- Uncomment the following lines of **/etc/libvirt/libvirtd.conf** to allow external connection to libvirtd
 
-       unix_sock_group = "libvirt"
-       unix_sock_rw_perms = "0770"
-       unix_sock_dir = "/var/run/libvirt"
-       auth_unix_rw = "none"
+        unix_sock_group = "libvirt"
+        unix_sock_rw_perms = "0770"
+        unix_sock_dir = "/var/run/libvirt"
+        auth_unix_rw = "none"
 
-#Creates and configures a user for openvim access#
-user must belong to group libvirt
+- Create and configure a user for openvim access
+  - A new user must be created to access the compute node from openvim. The user must belong to group libvirt
 
-       #creates a new user 
-       useradd -m -G libvirt <user>
-       #or modified an existing user
-       usermod -a -G libvirt <user>
+          #creates a new user 
+          useradd -m -G libvirt <user>
+          #or modified an existing user
+          usermod -a -G libvirt <user>
 
-allow <user> to get root privileges without password, for example all members of group libvirt
+  - Allow <user> to get root privileges without password, for example all members of group libvirt
 
-       sudo visudo # add the line:   %libvirt ALL=(ALL) NOPASSWD: ALL
+          sudo visudo # add the line:   %libvirt ALL=(ALL) NOPASSWD: ALL
         
-IMPORTANT: Copy the ssh key of openvim into compute node. FROM OPENVIM host (not inside the compute node) run:
+- Copy the ssh key of openvim into compute node. **FROM OPENVIM host (not inside the compute node)**, run:
 
-       #ssh-keygen  #needed for generate ssh keys if not done before
-       ssh-copy-id <user>@<compute host>
+        ssh-keygen  #needed for generate ssh keys if not done before
+        ssh-copy-id <user>@<compute host>
 
-after that, ensure that you can access directly without password prompt from openvim to compute host:
+  After that, ensure that you can access directly without password prompt from openvim to compute host:
 
-        ssh <user>@<compute host>
+      ssh <user>@<compute host>
 
+- Create a local folder for image storage
 
-#Creates a remote and local folder to image storage#
-- Shared remote path
+  Images will be stored in a remote shared location accessible by all compute nodes. The VNFs description will contain a path to images stored in this folder. This can be a NAS file system for example. Openvim assumes that images are stored here and copies to a local file system path at virtual machine creation.
 
-  Original images are stored in a remote shared location accesible by all compute nodes. The VNFs description will contain a path to images stored in this folder. This can be a NAS file system for example. Openvim assumes that images are stored here and copies to a local filesystem path at virtual machine creation.
+  A local folder must be created (in default configuration, we assume /opt/VNF/images), and access must be granted to libvirt group in a SElinux system. In the script we assume that "/home" contains more disk space than "/", so a link to a local home folder is created:
 
-- Local path
-
-  The local path must be created (in default configuration we assume /opt/VNF/images), and libvirt group must get grant access in a SElinux system. In the script we assume that "/home" contain more space than "/" so a link to a local home folder is created:
-
-        mkdir -p /home/<user>/VNF_images
-        rm -f /opt/VNF/images
-        mkdir -p /opt/VNF/
-        ln -s /home/<user>/VNF_images /opt/VNF/images
-        chown -R <user> /opt/VNF
-
-        # SElinux management
-        semanage fcontext -a -t virt_image_t "/home/<user>/VNF_images(/.*)?"
-        cat /etc/selinux/targeted/contexts/files/file_contexts.local |grep virt_image
-        restorecon -R -v /home/<user>/VNF_images
+      mkdir -p /home/<user>/VNF_images
+      rm -f /opt/VNF/images
+      mkdir -p /opt/VNF/
+      ln -s /home/<user>/VNF_images /opt/VNF/images
+      chown -R <user> /opt/VNF
+      
+      # SElinux management
+      semanage fcontext -a -t virt_image_t "/home/<user>/VNF_images(/.*)?"
+      cat /etc/selinux/targeted/contexts/files/file_contexts.local |grep virt_image
+      restorecon -R -v /home/<user>/VNF_images
 
   In case the compute node contain a different interface naming, it can be indicated to openvim in a **hostinfo.yaml** file inside this local path folder. It contains entries with:
 
         openvim-expected-name: local-iface-name
 
-  For example if openvim contain a network using macvtap to the physical interface em1 (macvtap:em1) but in this compute node the interface is called eth1, creates a **local-image-folder/hostinfo.yaml** file with this content:
+  For example, if openvim contains a network using macvtap to the physical interface em1 (macvtap:em1) but in this compute node the interface is called eth1, creates a **local-image-folder/hostinfo.yaml** file with this content:
 
         em1: eth1
