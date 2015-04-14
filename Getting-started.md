@@ -142,11 +142,13 @@ Actions related to the infrastructure must be conveyed through the openvim clien
 
 - Let's configure the openvim CLI client. Needed if you have changed the openvimd.cfg file
 
-        ./openvim config                                 # show openvim related variables
+        ./openvim config                           # show openvim related variables
+        
         #To change variables run
         export OPENVIM_HOST=<http_host of openvimd.cfg>
         export OPENVIM_PORT=<http_port of openvimd.cfg>
         export OPENVIM_ADMIN_PORT=<http_admin_port of openvimd.cfg>
+        
         #You can insert at .bashrc for authomatic loading at login:
         echo "export OPENVIM_HOST=<...>" >> /home/${USER}/.bashrc
         ...
@@ -161,15 +163,24 @@ In '**test**' mode we need to provide fake compute nodes with all the necessary 
 
 In '**normal**' or '**host only**' mode, the process is a bit more complex. First, you need to configure appropriately the host following these [[guidelines|Compute node configuration]]. Then:
 
-         ./openvim host-add                              #answer the questions
+         ./openvim host-add                      #answer the questions
          #difficult to work the first time, be patient :-)
 
-**Note**: it must be noted that Openmano, and particularly openvimd module, has been tested with servers based on Xeon E5-based Intel processors with Ivy Bridge architecture. No tests have been carried out with Intel Core i3, i5 and i7 families, so there are no guarantees that the integration will be seamless.
+**Note**: it must be noted that Openmano, and particularly openvimd module, has been tested with servers based on Xeon E5 Intel processors with Ivy Bridge architecture. No tests have been carried out with Intel Core i3, i5 and i7 families, so there are no guarantees that the integration will be seamless.
 
-- Let's create a control plane external network, to be connected e.g. to the mybridge bridge (**Note**: if this bridge does not exist at compute nodes, the VM deployment will fail):
+- Let's list the external networks:
+         ./openvim net-list
+
+- Let's create some external networks in openvim. These networks are public and can be used by any VNF. It must be noticed that these networks must be pre-provisioned in the compute nodes in order to be effectively used by the VNFs. The pre-provision will be skipped since we are in test mode. Four networks will be created:
+    - default -> default NAT network provided by libvirt. By creating this network, VMs will be able to connect to defatul network in the same host where they are deployed.
+    - direct:em1 -> macvtap network associated to interface "em1". By creating this network, we allow VMs to connect to a macvtap interface of physical interface "em1" in the same host where they are deployed.
+    - bridge1 -> bridged network intended for VM-to-VM communication. The pre-provision of this bridge in all compute nodes is described in [[NFV datacenter]]. By creating this network, VMs will be able to connect to the bridge "bridge1" in the same host where they are deployed. In that way, two VMs connected to "bridge1", no matter the host, will be able to talk each other.
+    - data1 -> external data network intended for VM-to-VM communication. The pre-provision of this network in the external switch is described in [[NFV datacenter]]. By creating this network, VMs will be able to connect to a network element connected behind a physical port in the external switch.
+
+    In order to create external networks, you can do it 
 
          ./openvim net-create
-         # provide a name, 
+         # provide a name, e.g. controlnet
          # 'bridge_data' or 'bridge_man' as type
          # default 'true' to be external
          # connected to 'bridge:mybridge'
