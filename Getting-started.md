@@ -238,7 +238,7 @@ Actions related to the infrastructure must be conveyed through the openvim clien
         export OPENMANO_TENANT=<obtained uuid> 
         ./openmano config                                #show openmano env variables
 
-- Let's create a new datacenter in openmano, attach the datacenter with the tenant "admin" to the openmano tenant "mytenant" (currently active), and obtain the external nets
+- Let's create a new datacenter 'mydc' in openmano, attach the datacenter 'mydc' and VIM tenant "admin" (identified by its uuid provided by openvim), and update the external nets automatically from the ones in openvim.
 
         ./openmano datacenter-create mydc http://localhost:9080/openvim
         ./openmano datacenter-list --all                                   #show all datacenters
