@@ -170,7 +170,7 @@ For example, to create a bridge associated to the physical "em1" interface, it i
 
           sudo visudo # add the line:   %libvirt ALL=(ALL) NOPASSWD: ALL
         
-- Copy the ssh key of openvim into compute node. **FROM OPENVIM host (not inside the compute node)**, run:
+- Copy the ssh key of openvim into compute node. **From the machine where OPENVIM is running (not from the compute node)**, run:
 
         ssh-keygen  #needed for generate ssh keys if not done before
         ssh-copy-id <user>@<compute host>
