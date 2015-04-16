@@ -158,7 +158,9 @@ Actions related to the infrastructure must be conveyed through the openvim clien
   In '**test**' mode we need to provide fake compute nodes with all the necessary information:
 
         ./openvim host-add test/hosts/host-example0.json 
-        #repeat for host-example1, 2 and 3
+        ./openvim host-add test/hosts/host-example1.json 
+        ./openvim host-add test/hosts/host-example2.json 
+        ./openvim host-add test/hosts/host-example3.json 
         ./openvim host-list                              #-v,-vv,-vvv for verbosity levels
 
   In '**normal**' or '**host only**' mode, the process is a bit more complex. First, you need to configure appropriately the host following these [[guidelines|Compute node configuration]]. Then:
