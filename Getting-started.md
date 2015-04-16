@@ -118,7 +118,7 @@ Note: by default it runs in 'mode: **test**'. You can change to 'mode: **normal*
 
         ./openvimd.py
 
-    Optionally, you can use screen to run openvimd, so that you can close the terminal and access the openvimd screen whenever you want. (**./scripts/start-openvim.sh**)
+    Optionally, you can use screen to run openvimd, so that you can close the terminal and access the openvimd screen whenever you want. (**./scripts/service-openmano.sh openvim start**)
       
         screen -dmS vim                                  # creates a screen with name "vim"
         screen -S vim -p 0 -X stuff "./openvimd.py\n"    # sends a command to the screen
@@ -131,7 +131,7 @@ Note: by default it runs in 'mode: **test**'. You can change to 'mode: **normal*
 - Start openmano server (optionally, you can use a screen to execute it)
 
         ./openmanod.py
-    Or optionally, you can use screen to run openmanod, so that you can close the terminal and access the openmanod screen whenever you want. (**./scripts/start-openmano.sh**)
+    Or optionally, you can use screen to run openmanod, so that you can close the terminal and access the openmanod screen whenever you want. (**./scripts/service-openmano.sh openmano start**)
 
         screen -dmS mano                                 # creates a screen with name "mano"
         screen -S mano -p 0 -X stuff "./openmanod.py\n"  # sends a command to the screen
