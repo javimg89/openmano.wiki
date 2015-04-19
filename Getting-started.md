@@ -84,14 +84,17 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
 			openmano/database_utils/init_mano_db.sh mano manopw mano_db
 - Download **floodlight-0.90** Openflow controller from its [oficial page](http://www.projectfloodlight.org/download/ "floodlight download") and install it following these [[instructions|Floodlight installation]]. **Note**: not needed in '**test**' or '**host only**' mode. Take into account that an Openflow switch is also needed to run the '**normal**' mode. 
 
-- openmano-gui web instalation at ULL (http://localhost/**openmano**)
+- openmano-gui web instalation at URL (http://localhost/**openmano**)
 
-        #allow apache user (www-data) grant access to the files, changing user owner
-        #ensure path is accesible for this user
-        sudo chown -R www-data ./openmano-gui
+        #allow apache user 'www-data'(or 'apache') grant access to the files, changing user owner
+        sudo chown -R www-data ./openmano-gui       #or 'apache' for other distributions
         #create a link 
-        sudo ln -s /<path...>/openmano-gui /var/www/html/openmano  
-        #if web can not be loaded, run 'tail /var/log/apache2/error.log' to show clues on the problem
+        sudo ln -s /<path...>/openmano-gui /var/www/html/openmano
+        #if web can not be loaded check:
+        #   web service is running: sudo service apache2(or httpd) start
+        #   access permission. Check parent directories have 'x' flag for others:
+        #       sudo chown o+x parent_folders
+        #   run 'tail /var/log/apache2(or httpd)/error.log' to show clues on the problem
 
 - It is useful to configure arg-complete and put in the path the openvim and openmano clients
 
