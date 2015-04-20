@@ -290,9 +290,11 @@ You can create your own VNFs and Network Scenarios using these templates ([VNFD 
 
 ##openmano-gui##
 
-First, edit and configure the **./openmano-gui/config.php** file. It is needed to get the tenant added at openmano in the previos step and set the **$mano_tenant** variable properly. In case of using different configuration than explained above it is needed to modify other variables.
+First, edit and configure the **./openmano-gui/config.php** file. It is needed to get the tenant added at openmano in the previos step and set the **$mano_tenant** variable properly. In case of using different configuration than explained above it is needed to modify other variables. Besides you need to set up the variable **$mano_http** to a value like this, using the right IP address or host name where openmano server is running (e.g. 10.10.10.10):
 
-Web server is accesible with url **http://server/openmano**. It contain three main modules:
+    $mano_http='http://10.10.10.10:9090/openmano'
+
+openmano-gui is accesible with url **http://server/openmano**. It contain three main modules:
 - **Scenarios**. Left side: scenario and instance scenario list. Right side: scenario/instance details of the left side selected element. The upper button allows:
   - **New**: To create a new scenario dragging and drop the left VNF/nets catalogue. You can connect the VNF interfaces among them with the mouse. Do not forget to **save**.
   - Action over the left side selected scenario, as **Save** its topology changes, **Deploy** it, **Clone** in order to create a new one using the current scenario as starting point, **Delete**, ...
