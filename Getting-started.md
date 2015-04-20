@@ -93,8 +93,8 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
         #if web can not be loaded check:
         #   web service is running: sudo service apache2(or httpd) start
         #   access permission. Check parent directories have 'x' flag for others:
-        #       sudo chown o+x parent_folders
-        #   run 'tail /var/log/apache2(or httpd)/error.log' to show clues on the problem
+        #       sudo chown o+rx parent_folders
+        #   run 'sudo tail /var/log/apache2/error.log' (or 'sudo tail /var/log/httpd/error_log') to get clues on the problem
 
 - It is useful to configure arg-complete and put in the path the openvim and openmano clients
 
