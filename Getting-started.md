@@ -91,9 +91,11 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
         #create a link 
         sudo ln -s /<path...>/openmano-gui /var/www/html/openmano
         #if web can not be loaded check:
-        #   web service is running: sudo service apache2(or httpd) start
-        #   access permission. Check parent directories have 'x' flag for others:
-        #       sudo chown o+rx parent_folders
+        #   Web service is running: 'sudo service apache2(or httpd) start'
+        #   Access permissions, e.g. parent directories have 'x' flag for others:
+        #       'sudo chmod o+x parent_folders'
+        #   check SElinux access for Redhat, Centos distributions:
+        #       sudo  chcon -R --reference=/var/www ./openmano-gui 
         #   run 'sudo tail /var/log/apache2/error.log' (or 'sudo tail /var/log/httpd/error_log') to get clues on the problem
 
 - It is useful to configure arg-complete and put in the path the openvim and openmano clients
@@ -290,9 +292,7 @@ You can create your own VNFs and Network Scenarios using these templates ([VNFD 
 
 ##openmano-gui##
 
-First, edit and configure the **./openmano-gui/config.php** file. It is needed to get the tenant added at openmano in the previos step and set the **$mano_tenant** variable properly. In case of using different configuration than explained above it is needed to modify other variables. Besides you need to set up the variable **$mano_http** to a value like this, using the right IP address or host name where openmano server is running (e.g. 10.10.10.10):
-
-    $mano_http='http://10.10.10.10:9090/openmano'
+First, edit and configure the **./openmano-gui/config.php** file. It is needed to get the tenant added at openmano in the previos step and set the **$mano_tenant** variable properly. In case of using different configuration than explained above it is needed to modify other variables. 
 
 openmano-gui is accesible with url **http://server/openmano**. It contain three main modules:
 - **Scenarios**. Left side: scenario and instance scenario list. Right side: scenario/instance details of the left side selected element. The upper button allows:
