@@ -9,7 +9,7 @@ Manual host addition should work with any processor as long as the host file is 
 
 Automatic host addition has been tested with servers based on Xeon E5 Intel processors with Ivy Bridge architecture. No tests have been carried out with Intel Core i3, i5 and i7 families or AMD processors, so there are no guarantees that the automatic host addition will be seamless.
 
-**When I try deploying a network scenario, I get the following message: "No room at data center for allocating the server" What's the meaning?
+**When I try deploying a network scenario, I get the following message: "No room at data center for allocating the server" What's the meaning?**
 
 This means that there are not enough resources in the hosts to allocate all the VMs of a network scenario.
 
