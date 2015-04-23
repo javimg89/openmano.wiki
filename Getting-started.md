@@ -52,12 +52,13 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
 
     - In RedHat/Fedora/CentOS:
 
-            sudo yum install python-yaml python-libvirt python-bottle python-mysqldb \
-            python-jsonschema python-paramiko python-bs4  python-argcomplete git screen
+            #perhaps epel repository need to be installed: 'yum install epel-release; yum repolist'
+            sudo yum install     PyYAML      libvirt-python python-bottle MySQL-python \
+            python-jsonschema python-paramiko python-argcomplete python-requests git screen wget
     - In Ubuntu/Debian:
 
             sudo apt-get install python-yaml python-libvirt python-bottle python-mysqldb \
-            python-jsonschema python-paramiko python-bs4  python-argcomplete git screen
+            python-jsonschema python-paramiko python-argcomplete python-requests git screen
 
 - Clone the git repository:
 
