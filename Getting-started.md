@@ -44,7 +44,7 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
         chmod +x install-openmano.sh 
         sudo ./install-openmano.sh root adminuser
         #NOTE: **root adminuser** are the mysql user and password of this VM image
-- Other tested distributions are [[Ubuntu Server 14.04 LTS|http://virtualboxes.org/images/ubuntu-server/]] (ubuntu/reverse), [[Ubuntu Desktop 64bits 14.04.2 LTS|http://sourceforge.net/projects/osboxes/files/vms/vbox/Ubuntu/14.04/14.04.2/Ubuntu_14.04.2-64bit.7z/download]](osboxes/osboxes.org)
+- Other tested distributions are [[Ubuntu Server 14.04 LTS|http://virtualboxes.org/images/ubuntu-server/]] (ubuntu/reverse), [[Ubuntu Desktop 64bits 14.04.2 LTS|http://sourceforge.net/projects/osboxes/files/vms/vbox/Ubuntu/14.04/14.04.2/Ubuntu_14.04.2-64bit.7z/download]](osboxes/osboxes.org), CentOS 7
 
 ##<a name="manual-installation"></a>Manual installation##
 
@@ -111,10 +111,16 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
         #execute . .bash_completion.d/python-argcomplete.sh at login. Add to .bashrc
         echo ". .bash_completion.d/python-argcomplete.sh" >> ~/.bashrc
 
-#<a name="configuration"></a>Configuration#
+#<a name="configuration"></a>Configuration and Running#
 ##Floodlight OpenFlow controller configuration##
 
 - Go to scripts folder and edit the file **./scripts/flow.properties** setting the appropriate port values
+- Start FloodLight
+
+        ./scripts/service-openmano.sh openflow start
+        #it creates a screen with name "flow" and start on it the openflow controller
+        screen -x flow                             # goes into the screen, to see floodlight logs
+        [Ctrl+a , d]                               # goes out of the screen (detaches the screen)
 
 ##openvim configuration##
 
@@ -122,25 +128,21 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
 Note: by default it runs in 'mode: **test**'. You can change to 'mode: **normal**' at openvimd.cfg
 - Start openvim server
 
-        ./openvimd.py
-
-    Optionally, you can use screen to run openvimd, so that you can close the terminal and access the openvimd screen whenever you want. (**./scripts/service-openmano.sh openvim start**)
-      
-        screen -dmS vim                                  # creates a screen with name "vim"
-        screen -S vim -p 0 -X stuff "./openvimd.py\n"    # sends a command to the screen
-        screen -x vim                                    # goes into the screen
-        [Ctrl+a , d]                                     # goes out of the screen (detaches the screen)
+        ./scripts/service-openmano.sh openvim start
+        #it creates a screen with name "vim" and starts inside the "./openvim/openvimd.py" program
+        screen -x vim                              # goes into the screen, to see openvim logs
+        [Ctrl+a , d]                               # goes out of the screen (detaches the screen)
 
 ##openmano configuration##
 
 - Go to openmano folder and edit [openmanod.cfg] (https://github.com/nfvlabs/openmano/raw/master/openmano/openmanod.cfg).
-- Start openmano server (optionally, you can use a screen to execute it)
+- Start openmano server
 
-        ./openmanod.py
-    Or optionally, you can use screen to run openmanod, so that you can close the terminal and access the openmanod screen whenever you want. (**./scripts/service-openmano.sh openmano start**)
+        ./scripts/service-openmano.sh openmano start
+        #it creates a screen with name "mano" and starts inside the "./openmano/openmanod.py" program
+        screen -x mano                             # goes into the screen, to see openmano logs
+        [Ctrl+a , d]                               # goes out of the screen (detaches the screen)
 
-        screen -dmS mano                                 # creates a screen with name "mano"
-        screen -S mano -p 0 -X stuff "./openmanod.py\n"  # sends a command to the screen
 
 #<a name="how-to-use-it"></a>How to use it#
 ##openvim##
@@ -167,7 +169,7 @@ Actions related to the infrastructure must be conveyed through the openvim clien
         ./openvim host-add test/hosts/host-example1.json 
         ./openvim host-add test/hosts/host-example2.json 
         ./openvim host-add test/hosts/host-example3.json 
-        ./openvim host-list                              #-v,-vv,-vvv for verbosity levels
+        ./openvim host-list                        #-v,-vv,-vvv for verbosity levels
 
   In '**normal**' or '**host only**' mode, the process is a bit more complex. First, you need to configure appropriately the host following these [[guidelines|Compute node configuration]]. Then:
 
@@ -219,20 +221,21 @@ Actions related to the infrastructure must be conveyed through the openvim clien
 - Take the uuid of the tenant and update the environment variables associated to the openvim tenant:
 
         export OPENVIM_TENANT=<obtained uuid>
-        openvim config                                #show openvim env variables
+        #echo "export OPENVIM_TENANT=<obtained uuid>" >> /home/${USER}/.bashrc
+        openvim config                             #show openvim env variables
 
 ##openmano##
 
 - Let's configure the openmano CLI client. This is only necessary if you have changed the file 'openmanod.cfg'
     - List the environment variables
 
-            ./openmano config                                #show openmano env variables
+            ./openmano config                      #show openmano env variables
 
     - Update the environment variables accordingly:
 
             export OPENMANO_HOST=<http_host of openmanod.cfg>
             export OPENMANO_PORT=<http_port of openmanod.cfg>
-            ./openmano config                                #show openmano env variables
+            ./openmano config                      #show openmano env variables
 
 - Let's create a new tenant:
 
@@ -247,9 +250,9 @@ Actions related to the infrastructure must be conveyed through the openvim clien
 - Let's create a new datacenter 'mydc' in openmano, attach the datacenter 'mydc' and VIM tenant "admin" (identified by its uuid provided by openvim), and update the external nets automatically from the ones in openvim.
 
         ./openmano datacenter-create mydc http://localhost:9080/openvim
-        ./openmano datacenter-list --all                                   #show all datacenters
-        ./openmano datacenter-attach mydc --vim-tenant-id  <uuid>          #attach the datacenter mydc and openvim tenant id to the openmano tenant 'mytenant'
-        ./openmano datacenter-list                                         #show datacenters associated to our tenant
+        ./openmano datacenter-list --all                           #show all datacenters
+        ./openmano datacenter-attach mydc --vim-tenant-id <uuid>   #attach the datacenter mydc and openvim tenant id to the openmano tenant 'mytenant'
+        ./openmano datacenter-list                                 #show datacenters associated to our tenant
         ./openmano datacenter-net-update mydc
          Edit datacenter mydc (y/N)? y
         2c386a58-e2b5-11e4-a3c9-52540032c4fa   data_net
@@ -266,7 +269,7 @@ Actions related to the infrastructure must be conveyed through the openvim clien
         ./openmano vnf-create vnfs/examples/linux.yaml
         ./openmano vnf-create vnfs/examples/dataplaneVNF1.yaml
         ./openmano vnf-create vnfs/examples/dataplaneVNF2.yaml
-        ./openmano vnf-list                               #-v,-vv,-vvv for verbosity levels
+        ./openmano vnf-list                        #-v,-vv,-vvv for verbosity levels
 
     You can see the internal structure of the previous VNFs in the following figures:
     - [linux](https://github.com/nfvlabs/openmano/raw/master/images/descriptors/example-linux.png)
@@ -277,7 +280,7 @@ Actions related to the infrastructure must be conveyed through the openvim clien
 
         ./openmano scenario-create ./scenarios/examples/simple.yaml
         ./openmano scenario-create ./scenarios/examples/complex.yaml
-        ./openmano scenario-list                          #-v,-vv,-vvv for verbosity levels
+        ./openmano scenario-list                   #-v,-vv,-vvv for verbosity levels
 
     You can see the internal structure of the previous Network Scenarios in the following figures:
     - [simple](https://github.com/nfvlabs/openmano/raw/master/images/descriptors/example-simple.png)
@@ -287,7 +290,7 @@ Actions related to the infrastructure must be conveyed through the openvim clien
 
         ./openmano scenario-deploy simple simple-instance
         ./openmano scenario-deploy complex complex-instance
-        ./openmano instance-scenario-list                 #-v,-vv,-vvv for verbosity levels
+        ./openmano instance-scenario-list          #-v,-vv,-vvv for verbosity levels
 
 You can create your own VNFs and Network Scenarios using these templates ([VNFD templates](https://github.com/nfvlabs/openmano/tree/master/openmano/vnfs), [NSD templates](https://github.com/nfvlabs/openmano/tree/master/openmano/scenarios)), and following these [[guidelines|openmano-descriptors]].
 
