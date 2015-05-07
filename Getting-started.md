@@ -81,7 +81,7 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
 
 	- Initialize both databases
 
-			openvim/database_utils/init_vim_db.sh vim vimpw vim_db
+			openvim/database_utils/init_vim_db.sh # -uvim -pvimpw
 			openmano/database_utils/init_mano_db.sh mano manopw mano_db
 - Download **floodlight-0.90** Openflow controller from its [oficial page](http://www.projectfloodlight.org/download/ "floodlight download") and install it following these [[instructions|Floodlight installation]]. **Note**: not needed in '**test**' or '**host only**' mode. Take into account that an Openflow switch is also needed to run the '**normal**' mode. 
 
@@ -125,7 +125,7 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
 ##openvim configuration##
 
 - Go to openvim folder and edit [openvimd.cfg](https://github.com/nfvlabs/openmano/raw/master/openvim/openvimd.cfg).
-Note: by default it runs in 'mode: **test**'. You can change to 'mode: **normal**' at openvimd.cfg
+Note: by default it runs in 'mode: **test**' where no real hosts neither openflow controller are needed. You can change to 'mode: **normal**', or 'mode: *host only*' (no openflow controller is needed)
 - Start openvim server
 
         ./scripts/service-openmano.sh openvim start
@@ -175,7 +175,23 @@ Actions related to the infrastructure must be conveyed through the openvim clien
 
          ./openvim host-add                      #answer the questions
          #difficult to work the first time, be patient :-)
+  If fails, you can try this other method:
 
+         #copy ./scripts/host-add.sh and run at compute host for gather all the information
+         ./host_add.sh <user> <ip_name> >> host.yaml
+
+         #NOTE: If the host contains ethernet ports connected to the openflow switch for dataplane,
+         # the switch port where are connected information must be provided manually, 
+         # otherwise these interfaces cannot be used. Follow one of two methods:
+         #   1) Fill ./openvim/database_utils/of_ports_pci_correspondence.sql ...
+         #   ... and load with mysql -uvim -p vim_db < ./openvim/database_utils/of_ports_pci_correspondence.sql
+         #   2) or add manually this information at generated host.yaml with a 'switch_port: <whatever>' 
+         #   ... entry at 'host-data':'numas': 'interfaces' 
+
+         #copy this generated file host.yaml to the openmano server, and add this compute
+         ./openvim host-add host.yaml
+
+         
   **Note**: it must be noted that Openmano, and particularly openvimd module, has been tested with servers based on Xeon E5 Intel processors with Ivy Bridge architecture. No tests have been carried out with Intel Core i3, i5 and i7 families, so there are no guarantees that the integration will be seamless.
 
 - Let's list the external networks:
