@@ -18,3 +18,24 @@ The error can also appear in 'test mode'. Although in test mode VMs are not depl
     ./openvim host-add test/hosts/host-example1.json
     ./openvim host-add test/hosts/host-example2.json
     ./openvim host-add test/hosts/host-example3.json
+
+**How to configure the environment in order to use dataplane interfaces (Error 00:01:02:03:04:05:06:08 not present in controller)**
+
+Once you are familiar with the test mode, if you plan to deploy VMs with dataplane interfaces (passthrogh or SR-IOV), you have 2 options:
+
+1. If you have an Openflow switch and you want to use it, you must use the normal mode. You need to have the floodlight controller running and you need to make the Openflow switch connects to the Floodlight controller. Once you have the Openflow switch connected to the floodlight controller, you can get the list of switches connected to the Floodlight controller with the following instruction:
+
+        curl http://localhost:7070/wm/core/controller/switches/json
+
+    You can get the dpid from there and configure it in openvimd.cfg. If the switch is not available, openvimd will not be able to run.
+
+2. The other option, only recommended if you don’t want to use an Openflow switch, is to use the “host only” mode. In that mode, the openflow controller is not needed, but all the dataplane connections must be done manually. This means that you will need first to deploy the VM, then obtain the physical interfaces that were assigned to that VM, and finally plug the cable to the appropriate physical interface based on the previous information. In order to know the physical interfaces assigned to a VM, use the following commands:
+
+        openmano instance-scenario-list <instance>         #read the VIM ID of the VM
+        openvim vm-list <vim_vm_id> -vvv                   #read the source under extended > numas > interfaces
+
+Prior to that, we advise you to create a diagram of the physical interfaces of your host, with its name and the PCI address associated to each port. For that purpose, use the following commands:
+
+    ethtool –p <iface>”            # makes a physical port blink
+    ethtool -i <iface>”            # you can get the PCI address of the interface.
+
