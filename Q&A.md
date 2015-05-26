@@ -19,7 +19,7 @@ The error can also appear in 'test mode'. Although in test mode VMs are not depl
     ./openvim host-add test/hosts/host-example2.json
     ./openvim host-add test/hosts/host-example3.json
 
-**How to configure the environment in order to use dataplane interfaces (Error 00:01:02:03:04:05:06:08 not present in controller)**
+**How do I configure the environment in order to use dataplane interfaces? How do I deal with the following message from openvim "Error 00:01:02:03:04:05:06:08 not present in controller"?**
 
 Once you are familiar with the test mode, if you plan to deploy VMs with dataplane interfaces (passthrogh or SR-IOV), you have 2 options:
 
