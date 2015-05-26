@@ -42,8 +42,8 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
 
         wget https://github.com/nfvlabs/openmano/raw/master/scripts/install-openmano.sh
         chmod +x install-openmano.sh 
-        sudo ./install-openmano.sh root adminuser
-        #NOTE: **root adminuser** are the mysql user and password of this VM image
+        sudo ./install-openmano.sh    #mysql-user mysql-passwd
+        #NOTE: you can pass as parameters the mysql user and password (**root adminuser** for this VM image)
 - Other tested distributions are [[Ubuntu Server 14.04 LTS|http://virtualboxes.org/images/ubuntu-server/]] (ubuntu/reverse), [[Ubuntu Desktop 64bits 14.04.2 LTS|http://sourceforge.net/projects/osboxes/files/vms/vbox/Ubuntu/14.04/14.04.2/Ubuntu_14.04.2-64bit.7z/download]](osboxes/osboxes.org), CentOS 7
 
 ##<a name="manual-installation"></a>Manual installation##
@@ -82,7 +82,7 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
 	- Initialize both databases
 
 			openvim/database_utils/init_vim_db.sh # -uvim -pvimpw
-			openmano/database_utils/init_mano_db.sh mano manopw mano_db
+			openmano/database_utils/init_mano_db.sh -umano -pmanopw
 - Download **floodlight-0.90** Openflow controller from its [oficial page](http://www.projectfloodlight.org/download/ "floodlight download") and install it following these [[instructions|Floodlight installation]]. **Note**: not needed in '**test**' or '**host only**' mode. Take into account that an Openflow switch is also needed to run the '**normal**' mode. 
 
 - openmano-gui web instalation at URL (http://localhost/**openmano**)
