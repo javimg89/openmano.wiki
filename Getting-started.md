@@ -98,6 +98,7 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
         #   check SElinux access for Redhat, Centos distributions:
         #       sudo  chcon -R --reference=/var/www ./openmano-gui 
         #   run 'sudo tail /var/log/apache2/error.log' (or 'sudo tail /var/log/httpd/error_log') to get clues on the problem
+        #   in case web server fails sending commands to openmano revise iptables (or firewalld) on running port (e.g. 9090)
 
 - It is useful to configure arg-complete and put in the path the openvim and openmano clients
 
