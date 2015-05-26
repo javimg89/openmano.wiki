@@ -36,6 +36,6 @@ Once you are familiar with the test mode, if you plan to deploy VMs with datapla
 
 Prior to that, we advise you to create a diagram of the physical interfaces of your host, with its name and the PCI address associated to each port. For that purpose, use the following commands:
 
-    ethtool –p <iface>”            # makes a physical port blink
-    ethtool -i <iface>”            # you can get the PCI address of the interface.
+    ethtool –p <iface>            # makes a physical port blink
+    ethtool -i <iface>            # to get the PCI address of the interface.
 
