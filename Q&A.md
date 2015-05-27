@@ -14,6 +14,7 @@ Automatic host addition has been tested with servers based on Xeon E5 Intel proc
 This means that there are not enough resources in the hosts to allocate all the VMs of a network scenario.
 
 The error can also appear in 'test mode'. Although in test mode VMs are not deployed in the hosts, the resource orchestration is still done, so enough room is needed in any case. In test mode, you should have 'fake' hosts, like the ones provided as examples in the Getting Started guide:
+
     ./openvim host-add test/hosts/host-example0.json
     ./openvim host-add test/hosts/host-example1.json
     ./openvim host-add test/hosts/host-example2.json
