@@ -118,7 +118,7 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
 - Go to scripts folder and edit the file **./scripts/flow.properties** setting the appropriate port values
 - Start FloodLight
 
-        ./scripts/service-openmano.sh openflow start
+        ./scripts/service-openmano.sh floodlight start
         #it creates a screen with name "flow" and start on it the openflow controller
         screen -x flow                             # goes into the screen, to see floodlight logs
         [Ctrl+a , d]                               # goes out of the screen (detaches the screen)
