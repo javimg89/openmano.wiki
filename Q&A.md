@@ -1,4 +1,10 @@
-**Can I use compute nodes with Core i3, i5 or i7 processors or AMD processors?**
+#Table of Contents#
+* [Can I use compute nodes with Core i3, i5 or i7 processors or AMD processors?](#compute_nodes)
+* [No room at data center for allocating the server](#no_room)
+* [How do I configure the environment in order to use dataplane interfaces? How do I deal with the following message from openvim "Error 00:01:02:03:04:05:06:08 not present in controller"?](#dataplane_interfaces)
+
+
+**<a name="compute_nodes"></a>Can I use compute nodes with Core i3, i5 or i7 processors or AMD processors?**
 
 Host addition is managed by openvim module using the command "openvim host-add [file]":
 
@@ -9,18 +15,22 @@ Manual host addition should work with any processor as long as the host file is 
 
 Automatic host addition has been tested with servers based on Xeon E5 Intel processors with Ivy Bridge architecture. No tests have been carried out with Intel Core i3, i5 and i7 families or AMD processors, so there are no guarantees that the automatic host addition will be seamless.
 
-**When I try deploying a network scenario, I get the following message: "No room at data center for allocating the server" What's the meaning?**
+**<a name="no_room"></a>When I try deploying a network scenario, I get the following message: "No room at data center for allocating the server" What's the meaning?**
 
-This means that there are not enough resources in the hosts to allocate all the VMs of a network scenario.
+This means that there are not enough resources in the hosts to allocate all the VMs of a network scenario. The error can also appear in 'test mode'. Although in test mode VMs are not deployed in the hosts, the resource orchestration is still done, so enough room is needed in any case. The error can be one of the following issues:
 
-The error can also appear in 'test mode'. Although in test mode VMs are not deployed in the hosts, the resource orchestration is still done, so enough room is needed in any case. In test mode, you should have 'fake' hosts, like the ones provided as examples in the Getting Started guide:
+1. There is not hosts (check **openvim host-list**). Or the hosts are occupied (check allocated VMs with **openvim vm-list**). In test mode, you should have 'fake' hosts, like the ones provided as examples in the Getting Started guide:
 
-    ./openvim host-add test/hosts/host-example0.json
-    ./openvim host-add test/hosts/host-example1.json
-    ./openvim host-add test/hosts/host-example2.json
-    ./openvim host-add test/hosts/host-example3.json
+        ./openvim host-add test/hosts/host-example0.json # repeat with host-example0, ...2, ...3
 
-**How do I configure the environment in order to use dataplane interfaces? How do I deal with the following message from openvim "Error 00:01:02:03:04:05:06:08 not present in controller"?**
+2. There is not enough memory in the hosts. Ensure that hosts contain enough HUGEPAGES of Gibabytes. (See '_openvim host-list -vvv_'. Total memory appears at '_host:numas:memory_', and hugepages memory at '_host:numas:hugepages_')
+
+3. There are not isolated cores in the host. Ensure that hosts contain enough isolated cores (See '_openvim host-list -vvv_'. Cores appear at '_host:numas:cores_', those isolated are the ones without '_status: noteligible_')
+
+4. There is not dataplane interfaces in the host WITH SWITCH PORT INFORMATION. Appart to have 10Gbit/s cards, openvim need to know where they are connected to the switch port (regardless of using “host only” or “test” mode). It is needed to provide the swith port name where this interface is connected. In “test” or “host only” mode this switch port name can be a fake name. See '_openvim host-list -vvv_', at '_host:numas:interfaces_'. If empty try to add the host following these [steps](https://github.com/nfvlabs/openmano/wiki/Getting-started#add_host)
+
+
+**<a name="dataplane_interfaces"></a>How do I configure the environment in order to use dataplane interfaces? How do I deal with the following message from openvim "Error 00:01:02:03:04:05:06:08 not present in controller"?**
 
 Once you are familiar with the test mode, if you plan to deploy VMs with dataplane interfaces (passthrogh or SR-IOV), you have 2 options:
 
