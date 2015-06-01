@@ -176,7 +176,7 @@ Actions related to the infrastructure must be conveyed through the openvim clien
 
          ./openvim host-add                      #answer the questions
          #difficult to work the first time, be patient :-)
-  If fails, you can try this other method:
+  <a name="add_host"></a>If fails, you can try this other method:
 
          #copy ./scripts/host-add.sh and run at compute host for gather all the information
          ./host_add.sh <user> <ip_name> >> host.yaml
