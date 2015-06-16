@@ -18,9 +18,9 @@ The main configuration that must be applied to the compute node is the following
 
 In order to apply that configuration, you can do it automatically using a script for automatic configuration that perform all actions apart from BIOS configuration and user key sharing. This script is **only for RHEL7.1**. It is recommended to read carefully this page before running the script.
 
-    wget https://raw.githubusercontent.com/nfvlabs/openmano/master/scripts/configure-compute-node-RHEL7.1-v0.3.sh
-    chmod +x ./configure-compute-node-RHEL7.1-v0.3.sh
-    sudo ./configure-compute-node-RHEL7.1-v0.3.sh <user> <iface>
+    wget https://raw.githubusercontent.com/nfvlabs/openmano/master/scripts/configure-compute-node-RHEL7.1.sh
+    chmod +x ./configure-compute-node-RHEL7.1.sh
+    sudo ./configure-compute-node-RHEL7.1.sh <user> <iface>
 
 A full description of the manual configuration is detailed below.
 
