@@ -1,6 +1,6 @@
 #Introduction#
 
-This article contains specific instructions to configure a compute node, ready for NFV data plane workloads, based on a RHEL7.0 Linux system.
+**This article contains specific instructions to configure a compute node, ready for NFV data plane workloads, based on a RHEL7.0 Linux system.**
 
 In case you are looking for a different distro, please check the [general guidelines](https://github.com/nfvlabs/openmano/wiki/Compute-node-configuration)
 
