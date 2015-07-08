@@ -1,11 +1,20 @@
 #Introduction#
 
-This article contains the guidelines to configure a compute node for NFV, ready for data plane workloads. The server must be a Linux system (e.g. RedHat 7.0, CentOS 7.0, Ubuntu Server 14.04), 64 bits OS with KVM, qemu and libvirt.
+This article contains the general guidelines to configure a compute node for NFV based on a Linux system (e.g. RedHat 7.0, CentOS 7.0, Ubuntu Server 14.04), 64 bits OS with KVM, qemu and libvirt.
 
-**Note**: Openmano, and particularly openvimd module, has been tested with servers based on Xeon E5-based Intel processors with Ivy Bridge architecture. No tests have been carried out with Intel Core i3, i5 and i7 families, so there are no guarantees that the integration will be seamless.
+This article is general for all Linux systems, and try to gather all the configuration steps. These steps have not been thoroughly tested in all Linux distros and there are no guarantees that the steps below will be 100% accurate.
 
-The main configuration that must be applied to the compute node is the following:
+For a detailed step-by-step installation procedure for a specific distro, follow the instructions in these links:
+* [RHEL7.0]
+* RHEL7.1 (in ellaboration)
+* CentOS7.0 (in ellaboration)
+* Ubuntu 14.04 LTS (in ellaboration)
 
+**Note**: Openmano, and particularly openvimd module which interacts with NFV Infrastructure, has been tested with servers based on Xeon E5-based Intel processors with Ivy Bridge architecture, and with 10G NICs based on Intel 82599 controller. No tests have been carried out with Intel Core i3, i5 and i7 families, so there are no guarantees that the integration will be seamless.
+
+The configuration that must be applied to the compute node is the following:
+
+- Install virtualization packages (kvm, qemu and libvirt)
 - Use kernel 3.14 or higher in order to support huge page TLB cache in IOMMU
 - Enable IOMMU
 - Enable 1G hugepages, and reserve enough hugepages for running the VNFs
@@ -16,13 +25,10 @@ The main configuration that must be applied to the compute node is the following
 - Deactivate KSM
 - Pre-provision Linux bridges
 
-In order to apply that configuration, you can do it automatically using a script for automatic configuration that perform all actions apart from BIOS configuration and user key sharing. This script is **only for RHEL7.1**. It is recommended to read carefully this page before running the script.
+A full description of this configuration is detailed below.
 
-    wget https://raw.githubusercontent.com/nfvlabs/openmano/master/scripts/configure-compute-node-RHEL7.1.sh
-    chmod +x ./configure-compute-node-RHEL7.1.sh
-    sudo ./configure-compute-node-RHEL7.1.sh <user> <iface>
-
-A full description of the manual configuration is detailed below.
+#Installation of virtualization packages#
+Install the following packages in your host OS: qemu-kvm libvirt-bin bridge-utils virt-viewer virt-manager
 
 #BIOS setup#
 Ensure that virtualization options are active. If they are active, the following command should give an output:
