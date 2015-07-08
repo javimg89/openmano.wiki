@@ -203,31 +203,3 @@ For example, to create a bridge associated to the physical "em1" interface, it i
       cat /etc/selinux/targeted/contexts/files/file_contexts.local |grep virt_image
       restorecon -R -v /home/<user>/VNF_images
 
-#Compute node configuration in special cases#
-
-##Datacenter with different types of compute nodes##
-
-In a datacenter with different types of compute nodes, it might happen that compute nodes use different interface naming schemes. In that case, you can take the most used interface naming scheme as the default one, and make an additional configuration in the compute nodes that do not follow the default naming scheme. 
-
-In order to do that, you should create the file **hostinfo.yaml** file inside the image local folder (e.g. typically /opt/VNF/images). It contains entries with:
-
-    openvim-expected-name: local-iface-name
-
-  For example, if openvim contains a network using macvtap to the physical interface em1 (macvtap:em1) but in this compute node the interface is called eth1, creates a **local-image-folder/hostinfo.yaml** file with this content:
-
-    em1: eth1
-
-##Configure compute node in 'developer' mode##
-
-In order to test a VNF, it is not really required to have a full NFV environment with 10G data plane interfaces and Openflow switches. If the VNF is able to run with virtio interfaces, you can configure a compute node in a simpler way and use the 'developer mode' in openvim. In that mode, during the instantiation phase, VMs are deployed without hugepages and with all data plane interfaces changed to virtio interfaces. It must be noticed that openmano descriptors do not change and keep identical, but openvim performs an intelligent translation during the instantiation phase.
-
-The configuration of a compute node to be used in 'developer mode' removes the configuration that is not needed for testing purposes, that is:
-- IOMMU configuration is not required since no passthrough or SR-IOV interfaces will be used 
-- Huge pages configuration is unnecessary. All memory will be assigned in 4KB pages, allowing oversubscription (as in traditional clouds).
-- No configuration of data plane interfaces (e.g. SR-IOV) is required.
-
-A VNF developer will typically use the developer mode in order to test its VNF in its own computer. Although part of the configuration is not required, the rest of the compute node configuration is still necessary. In order to prepare your own computer or a separate one as a compute node for developing purposes, you can use the script found in [here](https://github.com/nfvlabs/openmano/raw/master/openmano/scripts/configure-compute-node-develop.sh)
-
-In order to execute the script, just run this command:
-
-    sudo ./configure-compute-node-develop.sh <user> <iface>
