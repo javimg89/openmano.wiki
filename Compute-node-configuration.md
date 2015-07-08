@@ -14,7 +14,7 @@ For a detailed step-by-step installation procedure for a specific distro, follow
 
 The configuration that must be applied to the compute node is the following:
 
-- Install virtualization packages (kvm, qemu and libvirt)
+- Install virtualization packages (kvm, qemu, libvirt, etc.)
 - Use kernel 3.14 or higher in order to support huge page TLB cache in IOMMU
 - Enable IOMMU
 - Enable 1G hugepages, and reserve enough hugepages for running the VNFs
@@ -24,6 +24,7 @@ The configuration that must be applied to the compute node is the following:
 - Enable hyperthreading in the BIOS (optional)
 - Deactivate KSM
 - Pre-provision Linux bridges
+- Additional configuration to allow access from openvim, including the configuration to access the image repository and the creation of appropriate folders for image on-boarding
 
 A full description of this configuration is detailed below.
 
