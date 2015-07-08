@@ -6,9 +6,9 @@
 
 For a detailed step-by-step installation procedure for a specific distro, follow the instructions in these links:
 * [RHEL7.0](https://github.com/nfvlabs/openmano/wiki/Compute-node-configuration-for-RHEL7.0 "RHEL7.0")
-* RHEL7.1 (in ellaboration)
-* CentOS7.0 (in ellaboration)
-* Ubuntu 14.04 LTS (in ellaboration)
+* RHEL7.1 (in elaboration)
+* CentOS7.0 (in elaboration)
+* Ubuntu 14.04 LTS (in elaboration)
 
 **Note**: Openmano, and particularly openvimd module which interacts with NFV Infrastructure, has been tested with servers based on Xeon E5-based Intel processors with Ivy Bridge architecture, and with Intel X520 NICs based on Intel 82599 controller. No tests have been carried out with Intel Core i3, i5 and i7 families, so there are no guarantees that the integration will be seamless.
 
