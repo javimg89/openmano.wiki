@@ -1,6 +1,6 @@
 #Introduction#
 
-**This article contains specific instructions to configure a compute node, ready for NFV data plane workloads, based on a RHEL7.0 Linux system.**
+**This article contains specific instructions to configure a compute node, ready for NFV data plane workloads, based on a RHEL7.1 Linux system.**
 
 In case you are looking for a different distro, please check the [general guidelines](https://github.com/nfvlabs/openmano/wiki/Compute-node-configuration)
 
@@ -20,7 +20,7 @@ The configuration that must be applied to the compute node is the following:
 - Pre-provision Linux bridges
 - Additional configuration to allow access from openvim, including the configuration to access the image repository and the creation of appropriate folders for image on-boarding
 
-In order to apply that configuration, you can do it automatically using a script for automatic configuration that performs all actions apart from BIOS configuration and user key sharing. This script is **only for RHEL7.0**.
+In order to apply that configuration, you can do it automatically using a script for automatic configuration that performs all actions apart from BIOS configuration and user key sharing. This script is **only for RHEL7.1**.
 
     wget https://raw.githubusercontent.com/nfvlabs/openmano/master/scripts/configure-compute-node-RHEL7.1.sh
     chmod +x ./configure-compute-node-RHEL7.1.sh
@@ -41,10 +41,7 @@ It is also recommended to activate hyperthreading. If it is active, the followin
 Install the following packages in your host OS: qemu-kvm libvirt-bin bridge-utils virt-viewer virt-manager
 
 #IOMMU TLB cache support#
-- Use kernel 3.14 or higher in order to support huge page TLB cache in IOMMU. In case you are using an older kernel, you should update your kernel. For instance, you can use the following kernel for RHEL7.0 :
-
-        wget http://people.redhat.com/~mtosatti/qemu-kvm-take5/kernel-3.10.0-123.el7gig2.x86_64.rpm
-        rpm -Uvh kernel-3.10.0-123.el7gig2.x86_64.rpm --oldpackage
+- No action is required since RHEL7.1 includes a kernel version with support of huge page TLB cache in IOMMU.
 
 #Enabling IOMMU#
 - Enable IOMMU, by adding the following to the grub command line
