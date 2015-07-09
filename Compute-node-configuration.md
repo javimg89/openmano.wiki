@@ -5,8 +5,7 @@
 **This article is general for all Linux systems, and try to gather all the configuration steps. These steps have not been thoroughly tested in all Linux distros and there are no guarantees that the steps below will be 100% accurate.**
 
 For a detailed step-by-step installation procedure for a specific distro, follow the instructions in these links:
-* [RHEL7.0](https://github.com/nfvlabs/openmano/wiki/Compute-node-configuration-for-RHEL7.0 "RHEL7.0")
-* RHEL7.1 (in elaboration)
+* [RHEL7.1](https://github.com/nfvlabs/openmano/wiki/Compute-node-configuration-for-RHEL7.1 "RHEL7.1")
 * CentOS7.0 (in elaboration)
 * Ubuntu 14.04 LTS (in elaboration)
 
