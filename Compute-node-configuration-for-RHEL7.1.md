@@ -20,7 +20,7 @@ The configuration that must be applied to the compute node is the following:
 - Pre-provision Linux bridges
 - Additional configuration to allow access from openvim, including the configuration to access the image repository and the creation of appropriate folders for image on-boarding
 
-In order to apply that configuration, you can do it automatically using a script for automatic configuration that performs all actions apart from BIOS configuration and user key sharing. This script is **only for RHEL7.1**.
+In order to apply that configuration, you can do it automatically using a script for automatic configuration that performs all actions apart from BIOS configuration and user key sharing. This script is **only for RHEL7.1 and CentOS7.1**.
 
     wget https://raw.githubusercontent.com/nfvlabs/openmano/master/scripts/configure-compute-node-RHEL7.1.sh
     chmod +x ./configure-compute-node-RHEL7.1.sh
