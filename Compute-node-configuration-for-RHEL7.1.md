@@ -9,7 +9,7 @@ In case you are looking for a different distro, please check the [general guidel
 The configuration that must be applied to the compute node is the following:
 
 - Install virtualization packages (kvm, qemu and libvirt)
-- Use kernel 3.14 or higher in order to support huge page TLB cache in IOMMU
+- Use vanilla kernel 3.14 or higher in order to support huge page TLB cache in IOMMU. RHEL7.1 and CentOS 7.1 have a kernel 3.10.0 with the required functionality enabled already. 
 - Enable IOMMU
 - Enable 1G hugepages, and reserve enough hugepages for running the VNFs
 - Isolate CPUs so that the host OS is restricted to run on the first core of each NUMA node.
@@ -29,7 +29,9 @@ In order to apply that configuration, you can do it automatically using a script
 A full description of this automatic configuration is detailed below. Read carefully to have a higher understanding of the automatic installation.
 
 #BIOS setup#
-Ensure that virtualization options are active. If they are active, the following command should give an output:
+Ensure that all virtualization options are active. Ensure SR-IOV is activated if present in the BIOS. Ensure processors are configured for maximum performance (no power savings). 
+
+If virtualization options are active, the following command should give an output:
 
     egrep "(vmx|svm)" /proc/cpuinfo
 
@@ -41,7 +43,7 @@ It is also recommended to activate hyperthreading. If it is active, the followin
 Install the following packages in your host OS: qemu-kvm libvirt-bin bridge-utils virt-viewer virt-manager
 
 #IOMMU TLB cache support#
-- No action is required since RHEL7.1 includes a kernel version with support of huge page TLB cache in IOMMU.
+- No action is required since RHEL7.1/CentOS7.1 includes a kernel version with support of huge page TLB cache in IOMMU.
 
 #Enabling IOMMU#
 - Enable IOMMU, by adding the following to the grub command line
