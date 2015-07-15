@@ -1,6 +1,6 @@
 #Introduction#
 
-**This article contains the general guidelines to configure a compute node for NFV based on a Linux system (e.g. RHEL7.0, RHEL7.1, CentOS 7.0, Ubuntu Server 14.04), 64 bits OS with KVM, qemu and libvirt.**
+**This article contains the general guidelines to configure a compute node for NFV based on a Linux system (e.g. RHEL7.1, RHEL7.0, CentOS 7.1, Ubuntu Server 14.04), 64 bits OS with KVM, qemu and libvirt.**
 
 **This article is general for all Linux systems, and try to gather all the configuration steps. These steps have not been thoroughly tested in all Linux distros and there are no guarantees that the steps below will be 100% accurate.**
 
