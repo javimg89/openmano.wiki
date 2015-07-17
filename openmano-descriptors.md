@@ -35,6 +35,8 @@ Next figures show the internal structure of those VNFs. Specific performance req
 
 In addition, we are also providing [here](https://github.com/nfvlabs/openmano/tree/master/openmano/vnfs/examples) some examples of VNFD.
 
+The different versions of VNFD can be found [here](https://github.com/nfvlabs/openmano/wiki/vnfd-versions "VNFD versions").
+
 #Network Scenario Descriptor (NSD)#
 An NSD contains the following main properties:
 - name: unique name of the network scenario
