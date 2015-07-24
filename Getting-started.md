@@ -44,7 +44,7 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
         chmod +x install-openmano.sh 
         sudo ./install-openmano.sh    #mysql-user mysql-passwd
         #NOTE: you can pass as parameters the mysql user and password (**root adminuser** for this VM image)
-- Other tested distributions are [[Ubuntu Server 14.04 LTS|http://virtualboxes.org/images/ubuntu-server/]] (ubuntu/reverse), [[Ubuntu Desktop 64bits 14.04.2 LTS|http://sourceforge.net/projects/osboxes/files/vms/vbox/Ubuntu/14.04/14.04.2/Ubuntu_14.04.2-64bit.7z/download]](osboxes/osboxes.org), CentOS 7
+- Other tested distributions are [[Ubuntu Server 14.04 LTS|http://virtualboxes.org/images/ubuntu-server/]] (ubuntu/reverse), [[Ubuntu Desktop 64bits 14.04.2 LTS|http://sourceforge.net/projects/osboxes/files/vms/vbox/Ubuntu/14.04/14.04.2/Ubuntu_14.04.2-64bit.7z/download]] (osboxes/osboxes.org), CentOS 7
 
 ##<a name="manual-installation"></a>Manual installation##
 
