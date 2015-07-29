@@ -1,6 +1,6 @@
 #Introduction#
 
-**This article contains specific instructions to configure a compute node, ready for NFV data plane workloads, based on a RHEL7.1 Linux system.**
+**This article contains specific instructions to configure a compute node, ready for NFV data plane workloads, based on a UBUNTU 14.04 Linux system.**
 
 In case you are looking for a different distro, please check the [general guidelines](https://github.com/nfvlabs/openmano/wiki/Compute-node-configuration)
 
@@ -9,22 +9,21 @@ In case you are looking for a different distro, please check the [general guidel
 The configuration that must be applied to the compute node is the following:
 
 - Install virtualization packages (kvm, qemu and libvirt)
-- Use vanilla kernel 3.14 or higher in order to support huge page TLB cache in IOMMU. RHEL7.1 and CentOS 7.1 have a kernel 3.10.0 with the required functionality enabled already. 
+- Use vanilla kernel 3.14 or higher in order to support huge page TLB cache in IOMMU. UBUNTU14.04 and have a kernel 3.16.0 with the required functionality enabled already. 
 - Enable IOMMU
 - Enable 1G hugepages, and reserve enough hugepages for running the VNFs
 - Isolate CPUs so that the host OS is restricted to run on the first core of each NUMA node.
 - Enable SR-IOV
 - Enable all processor virtualization features in the BIOS; 
 - Enable hyperthreading in the BIOS (optional)
-- Deactivate KSM
 - Pre-provision Linux bridges
 - Additional configuration to allow access from openvim, including the configuration to access the image repository and the creation of appropriate folders for image on-boarding
 
-In order to apply that configuration, you can do it automatically using a script for automatic configuration that performs all actions apart from BIOS configuration and user key sharing. This script is **only for RHEL7.1 and CentOS7.1**.
+In order to apply that configuration, you can do it automatically using a script for automatic configuration that performs all actions apart from BIOS configuration and user key sharing.
 
-    wget https://raw.githubusercontent.com/nfvlabs/openmano/master/scripts/configure-compute-node-RHEL7.1.sh
-    chmod +x ./configure-compute-node-RHEL7.1.sh
-    sudo ./configure-compute-node-RHEL7.1.sh <user> <iface>
+    wget https://raw.githubusercontent.com/nfvlabs/openmano/master/scripts/configure-compute-node-UBUNTU14.04.sh
+    chmod +x ./configure-compute-node-UBUNTU14.04.sh
+    sudo ./configure-compute-node-UBUNTU14.04.sh <user> <iface>
 
 A full description of this automatic configuration is detailed below. Read carefully to have a higher understanding of the automatic installation.
 
