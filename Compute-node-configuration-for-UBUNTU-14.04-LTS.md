@@ -53,32 +53,9 @@ Install the following packages in your host OS: qemu-kvm libvirt-bin bridge-util
 - Enable 1G hugepages, by adding the following to the grub command line
 
         default_hugepagesz=1G hugepagesz=1G
-- There are several options to indicate the memory to reserve
-  - At boot option, adding **hugepages=24** at grub, (reserves 24GB)
-  - With a **hugetlb-gigantic-pages.service** for moderm kernels. You need to create a configuration file **/usr/lib/systemd/system/hugetlb-gigantic-pages.service** with this content
 
-          [Unit]
-          Description=HugeTLB Gigantic Pages Reservation
-          DefaultDependencies=no
-          Before=dev-hugepages.mount
-          ConditionPathExists=/sys/devices/system/node
-          ConditionKernelCommandLine=hugepagesz=1G
-          
-          [Service]
-          Type=oneshot
-          RemainAfterExit=yes
-          ExecStart=/usr/lib/systemd/hugetlb-reserve-pages
-          
-          [Install]
-          WantedBy=sysinit.target
-
-    and set the huge pages at each numa node. For instance, in a system with 2 NUMA nodes, in case we want to reserve 4GB for the host OS (2GB on each NUMA node), and all remaining memory for hugepages:  
-
-        totalmem=`dmidecode --type 17|grep Size |grep MB |gawk '{suma+=$2} END {print suma/1024}'`
-        hugepages=$(($totalmem-4))
-        echo $((hugepages/2)) > /sys/devices/system/node/node0/hugepages/hugepages-1048576kB/nr_hugepages
-        echo $((hugepages/2)) > /sys/devices/system/node/node1/hugepages/hugepages-1048576kB/nr_hugepages
-    Copy the last two lines into **/usr/lib/systemd/hugetlb-reserve-pages** file for automatic execution after boot
+#Huge pages reservation#
+  - Enable the number of desired hugepages to the grub command line, adding **hugepages=24** at grub, (reserves 24GB)
 
 #CPU isolation#
 - Isolate CPUs so that the host OS is restricted to run on the first core of each NUMA node, by adding the isolcpus field to the grub command line.
@@ -90,24 +67,6 @@ Install the following packages in your host OS: qemu-kvm libvirt-bin bridge-util
     Running this awk script suggest the value to use in your compute node:
 
         gawk 'BEGIN{pre=-2;} ($1=="processor"){pro=$3;} ($1=="core" && $4!=0){ if (pre+1==pro){endrange="-" pro} else{cpus=cpus endrange sep pro; sep=","; endrange="";}; pre=pro;} END{printf("isolcpus=%s\n",cpus endrange);}' /proc/cpuinfo
-
-#Deactivating KSM#
-KSM enables the kernel to examine two or more already running programs and compare their memory. If any memory regions or pages are identical, KSM reduces multiple identical memory pages to a single page. This page is then marked copy on write. If the contents of the page is modified by a guest virtual machine, a new page is created for that guest virtual machine.
-
-KSM has a performance overhead which may be too large for certain environments or host physical machine systems.
-
-KSM can be deactivated by stopping the ksmtuned and the ksm service. Stopping the services deactivates KSM but does not persist after restarting.
-
-    # service ksmtuned stop
-    Stopping ksmtuned:                                         [  OK  ]
-    # service ksm stop
-    Stopping ksm:                                              [  OK  ]
-Persistently deactivate KSM with the chkconfig command. To turn off the services, run the following commands:
-
-    # chkconfig ksm off
-    # chkconfig ksmtuned off
-
-Check [RHEL 7 - THE KSM TUNING SERVICE](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Virtualization_Deployment_and_Administration_Guide/chap-KSM.html) for more information.
 
 #Enabling SR-IOV#
 We assume that you are using Intel X520 NICs (based on Intel 82599 controller). In case you are using other NICs, the configuration might be different.
@@ -133,25 +92,21 @@ Openmano relies on Linux bridges to interconnect VMs when there are no high perf
 
 A set of Linux bridges must be created on every host. Every Linux bridge must be attached to a physical host interface with a specific VLAN. In addition, a external switch must be used to interconnect those physical host interfaces. Bear in mind that the host interfaces used for data plane VM interfaces will be different from the host interfaces used for control plane VM interfaces.
 
-For example, to create a bridge associated to the physical "em1" interface, it is needed to add two files per bridge at **/etc/sysconfig/network-scripts** folder:
+For example, to create a bridge associated to the physical "em1" vlan 1111 interface, it is needed to add three entries per bridge at **/etc/network/interfaces** file:
 
- - File with name ifcfg-virbrManX with the content:
+auto em1
+iface em1 inet static
+        mtu 9000
 
-          DEVICE=virbrManX
-          TYPE=Bridge
-          ONBOOT=yes
-          DELAY=0
-          NM_CONTROLLED=no
-          USERCTL=no
- - File with name em1.200X  #uses vlan tag 200X
+auto em1.1111
+iface em1.1001 inet static
+        mtu 9000
 
-          DEVICE=em1.200X
-          ONBOOT=yes
-          NM_CONTROLLED=no
-          USERCTL=no
-          VLAN=yes
-          BOOTPROTO=none
-          BRIDGE=virbrManX
+auto virbrManX
+iface virbrMan inet static
+        bridge_ports em1.1111
+        mtu 9000
+
 
     The name of the bridge and the VLAN tag can be different. In case you use a different name for the bridge, you should take it into account in 'openvimd.cfg'.
 
