@@ -103,7 +103,7 @@ For example, to create a bridge associated to the physical "em1" vlan 1111 inter
             mtu 9000
 
     auto virbrManX
-    iface virbrMan inet static
+    iface virbrManX inet static
             bridge_ports em1.1111
             mtu 9000
 
