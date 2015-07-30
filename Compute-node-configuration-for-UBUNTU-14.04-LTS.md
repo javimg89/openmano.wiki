@@ -9,7 +9,6 @@ In case you are looking for a different distro, please check the [general guidel
 The configuration that must be applied to the compute node is the following:
 
 - Install virtualization packages (kvm, qemu and libvirt)
-- Use vanilla kernel 3.14 or higher in order to support huge page TLB cache in IOMMU. UBUNTU14.04 and have a kernel 3.16.0 with the required functionality enabled already. 
 - Enable IOMMU
 - Enable 1G hugepages, and reserve enough hugepages for running the VNFs
 - Isolate CPUs so that the host OS is restricted to run on the first core of each NUMA node.
@@ -39,7 +38,7 @@ It is also recommended to activate hyperthreading. If it is active, the followin
     egrep ht /proc/cpuinfo
 
 #Installation of virtualization packages#
-Install the following packages in your host OS: qemu-kvm libvirt-bin bridge-utils virt-viewer virt-manager
+Install the following packages in your host OS: grub-common virt-manager ethtool build-essential x11-common libguestfs-tools hwloc vlan
 
 #IOMMU TLB cache support#
 - No action is required since UBUNTU14.04 includes a kernel version with support of huge page TLB cache in IOMMU.
@@ -112,22 +111,22 @@ The name of the bridge and the VLAN tag can be different. In case you use a diff
 #Additional configuration to allow access from openvim#
 - Uncomment the following lines of **/etc/libvirt/libvirtd.conf** to allow external connection to libvirtd:
 
-        unix_sock_group = "libvirt"
+        unix_sock_group = "libvirtd"
         unix_sock_rw_perms = "0770"
-        unix_sock_dir = "/var/run/libvirt"
+        unix_sock_dir = "/var/run/libvirtd"
         auth_unix_rw = "none"
 
 - Create and configure a user for openvim access:
   - A new user must be created to access the compute node from openvim. The user must belong to group libvirt
 
           #creates a new user 
-          useradd -m -G libvirt <user>
+          useradd -m -G libvirtd <user>
           #or modified an existing user
-          usermod -a -G libvirt <user>
+          usermod -a -G libvirtd <user>
 
   - Allow <user> to get root privileges without password, for example all members of group libvirt:
 
-          sudo visudo # add the line:   %libvirt ALL=(ALL) NOPASSWD: ALL
+          sudo visudo # add the line:   %libvirtd ALL=(ALL) NOPASSWD: ALL
         
 - Copy the ssh key of openvim into compute node. **From the machine where OPENVIM is running (not from the compute node)**, run:
 
