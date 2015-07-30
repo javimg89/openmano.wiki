@@ -42,7 +42,7 @@ It is also recommended to activate hyperthreading. If it is active, the followin
 Install the following packages in your host OS: qemu-kvm libvirt-bin bridge-utils virt-viewer virt-manager
 
 #IOMMU TLB cache support#
-- No action is required since RHEL7.1/CentOS7.1 includes a kernel version with support of huge page TLB cache in IOMMU.
+- No action is required since UBUNTU14.04 includes a kernel version with support of huge page TLB cache in IOMMU.
 
 #Enabling IOMMU#
 - Enable IOMMU, by adding the following to the grub command line
@@ -94,19 +94,18 @@ A set of Linux bridges must be created on every host. Every Linux bridge must be
 
 For example, to create a bridge associated to the physical "em1" vlan 1111 interface, it is needed to add three entries per bridge at **/etc/network/interfaces** file:
 
-auto em1
-iface em1 inet static
-        mtu 9000
+    auto em1
+    iface em1 inet static
+            mtu 9000
 
-auto em1.1111
-iface em1.1001 inet static
-        mtu 9000
+    auto em1.1111
+    iface em1.1001 inet static
+            mtu 9000
 
-auto virbrManX
-iface virbrMan inet static
-        bridge_ports em1.1111
-        mtu 9000
-
+    auto virbrManX
+    iface virbrMan inet static
+            bridge_ports em1.1111
+            mtu 9000
 
     The name of the bridge and the VLAN tag can be different. In case you use a different name for the bridge, you should take it into account in 'openvimd.cfg'.
 
