@@ -107,7 +107,7 @@ For example, to create a bridge associated to the physical "em1" vlan 1111 inter
             bridge_ports em1.1111
             mtu 9000
 
-    The name of the bridge and the VLAN tag can be different. In case you use a different name for the bridge, you should take it into account in 'openvimd.cfg'.
+The name of the bridge and the VLAN tag can be different. In case you use a different name for the bridge, you should take it into account in 'openvimd.cfg'.
 
 #Additional configuration to allow access from openvim#
 - Uncomment the following lines of **/etc/libvirt/libvirtd.conf** to allow external connection to libvirtd:
@@ -150,5 +150,5 @@ For example, to create a bridge associated to the physical "em1" vlan 1111 inter
       ln -s /home/<user>/VNF_images /opt/VNF/images
       chown -R <user> /opt/VNF
       
-      # Apparmor management
+- Disable Apparmor
       
