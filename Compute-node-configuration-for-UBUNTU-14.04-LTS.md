@@ -154,7 +154,7 @@ The name of the bridge and the VLAN tag can be different. In case you use a diff
 
   Ubuntu haves a secutity feature that block the access o some machine resources, one of the problem is that apparmor prevents the access to the hugepages to libvirt, to avoid this problem deactivate apparmor:
 
-   /etc/init.d/apparmor stop
-   update-rc.d -f apparmor remove
+     /etc/init.d/apparmor stop
+     update-rc.d -f apparmor remove
 
       
