@@ -113,7 +113,7 @@ The name of the bridge and the VLAN tag can be different. In case you use a diff
 
         unix_sock_group = "libvirtd"
         unix_sock_rw_perms = "0770"
-        unix_sock_dir = "/var/run/libvirtd"
+        unix_sock_dir = "/var/run/libvirt"
         auth_unix_rw = "none"
 
 - Create and configure a user for openvim access:
