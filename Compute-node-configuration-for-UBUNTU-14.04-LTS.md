@@ -150,5 +150,12 @@ The name of the bridge and the VLAN tag can be different. In case you use a diff
       ln -s /home/<user>/VNF_images /opt/VNF/images
       chown -R <user> /opt/VNF
       
-- Disable Apparmor
+- Disable Apparmor:
+
+  Ubuntu haves a secutity feature that block the access o some machine resources, one of the problem is that apparmor prevents the access to the hugepages to libvirt, to avoid this probles deactivate apparmor
+
+   #Deactivating apparmor while looking for a better solution
+   /etc/init.d/apparmor stop
+   update-rc.d -f apparmor remove
+
       
