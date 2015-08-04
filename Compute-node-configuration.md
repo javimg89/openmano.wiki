@@ -58,7 +58,7 @@ A full description of this configuration is detailed below.
 
 - There are several options to indicate the memory to reserve
   - At boot option, adding **hugepages=24** at grub, (reserves 24GB)
-  - With a **hugetlb-gigantic-pages.service** for modern kernels. You need to create a configuration file **/usr/lib/systemd/system/hugetlb-gigantic-pages.service** with this content
+  - With a **hugetlb-gigantic-pages.service** for modern kernels. For a RHEL based linux system you need to create a configuration file **/usr/lib/systemd/system/hugetlb-gigantic-pages.service** with this content
 
           [Unit]
           Description=HugeTLB Gigantic Pages Reservation
