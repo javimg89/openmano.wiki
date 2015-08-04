@@ -12,44 +12,14 @@ The [general guidelines](https://github.com/nfvlabs/openmano/wiki/Compute-node-c
 - No action is required since UBUNTU14.04 includes a kernel version with support of huge page TLB cache in IOMMU.
 
 #Huge pages reservation#
-  - Enable the number of desired hugepages in the grub command line, adding **hugepages=24** at grub, (reserves 24GB)
+  - Enable the number of desired hugepages in the grub command line, adding the number of required hugepages
 
-#CPU isolation#
-- Isolate CPUs so that the host OS is restricted to run on the first core of each NUMA node, by adding the isolcpus field to the grub command line.
-
-        isolcpus=1-9,11-19,21-29,31-39
-
-    The exact CPU numbers might defer depending on the CPU numbers presented by the host OS. In the previous example, CPUs 0, 10, 20 and 30 are excluded because CPU 0 and its sibling 20 correspond to the first core of NUMA node 0, and CPU 10 and its sibling 30 correspond to the first core of NUMA node 1.
-
-    Running this awk script suggest the value to use in your compute node:
-
-        gawk 'BEGIN{pre=-2;} ($1=="processor"){pro=$3;} ($1=="core" && $4!=0){ if (pre+1==pro){endrange="-" pro} else{cpus=cpus endrange sep pro; sep=","; endrange="";}; pre=pro;} END{printf("isolcpus=%s\n",cpus endrange);}' /proc/cpuinfo
-
-#Enabling SR-IOV#
-We assume that you are using Intel X520 NICs (based on Intel 82599 controller). In case you are using other NICs, the configuration might be different.
-
-- Configure 8 virtual functions on each 10G network interface. A larger number can be configured if desired. (This paragraph is provissional, because not allways works for all nic cards!!!)
-
-        for iface in `ifconfig -a | grep ": " | cut -f 1 -d":" | grep -v -e "_" -e "\." -e "lo" -e "virbr" -e "tap"`
-        do
-            driver=`ethtool -i $iface| awk '($0~"driver"){print $2}'`
-            if [ "$driver" == "i40e" -o "$driver" == "ixgbe" ]
-                #Create 8 SR-IOV per PF
-                echo 0 >  /sys/bus/pci/devices/`ethtool -i $iface | awk '($0~"bus-info"){print $2}'`/sriov_numvfs
-                echo 8 >  /sys/bus/pci/devices/`ethtool -i $iface | awk '($0~"bus-info"){print $2}'`/sriov_numvfs
-            fi
-        done
-
-- Blacklist the ixgbevf module, by adding the following to the grub command line. This **must be done after adding this host to openvim**, but not before. The reason for blacklisting this driver is because it causes that the vlan tag of broadcast packets are not properly removed when received by an SRIOV port  
-
-        modprobe.blacklist=ixgbevf
+        hugepagesz=24 (reserves 24GB)
 
 #<a name="pre-provision-of-linux-bridges"></a>Pre-provision of Linux bridges#
-Openmano relies on Linux bridges to interconnect VMs when there are no high performance requirements for I/O. This is the case of control plane VNF interfaces that are expected to carry a small amount of traffic.
+The network configuration files change in Ubuntu, the example of the [general guidelines](https://github.com/nfvlabs/openmano/wiki/Compute-node-configuration) must be changed to accomodate the Ubuntu way to configure the network:
 
-A set of Linux bridges must be created on every host. Every Linux bridge must be attached to a physical host interface with a specific VLAN. In addition, a external switch must be used to interconnect those physical host interfaces. Bear in mind that the host interfaces used for data plane VM interfaces will be different from the host interfaces used for control plane VM interfaces.
-
-For example, to create a bridge associated to the physical "em1" vlan 1111 interface, it is needed to add three entries per bridge at **/etc/network/interfaces** file:
+For example, to create a bridge associated to the physical "em1" vlan 1111 interface, it is required to add three entries per bridge at **/etc/network/interfaces** file:
 
     auto em1
     iface em1 inet static
@@ -66,50 +36,9 @@ For example, to create a bridge associated to the physical "em1" vlan 1111 inter
 
 The name of the bridge and the VLAN tag can be different. In case you use a different name for the bridge, you should take it into account in 'openvimd.cfg'.
 
-#Additional configuration to allow access from openvim#
-- Uncomment the following lines of **/etc/libvirt/libvirtd.conf** to allow external connection to libvirtd:
+#Disable Apparmor#
 
-        unix_sock_group = "libvirtd"
-        unix_sock_rw_perms = "0770"
-        unix_sock_dir = "/var/run/libvirt"
-        auth_unix_rw = "none"
-
-- Create and configure a user for openvim access:
-  - A new user must be created to access the compute node from openvim. The user must belong to group libvirt
-
-          #creates a new user 
-          useradd -m -G libvirtd <user>
-          #or modified an existing user
-          usermod -a -G libvirtd <user>
-
-  - Allow <user> to get root privileges without password, for example all members of group libvirt:
-
-          sudo visudo # add the line:   %libvirtd ALL=(ALL) NOPASSWD: ALL
-        
-- Copy the ssh key of openvim into compute node. **From the machine where OPENVIM is running (not from the compute node)**, run:
-
-        ssh-keygen  #needed for generate ssh keys if not done before
-        ssh-copy-id <user>@<compute host>
-
-  After that, ensure that you can access directly without password prompt from openvim to compute host:
-
-      ssh <user>@<compute host>
-
-- Create a local folder for image storage and grant access from openvim:
-
-  Images will be stored in a remote shared location accessible by all compute nodes. The VNFs description will contain a path to images stored in this folder. This can be a NAS file system for example. Openvim assumes that images are stored here and copies to a local file system path at virtual machine creation.
-
-  A local folder must be created (in default configuration, we assume /opt/VNF/images), and access must be granted to libvirt group in a SElinux system. In the script we assume that "/home" contains more disk space than "/", so a link to a local home folder is created:
-
-      mkdir -p /home/<user>/VNF_images
-      rm -f /opt/VNF/images
-      mkdir -p /opt/VNF/
-      ln -s /home/<user>/VNF_images /opt/VNF/images
-      chown -R <user> /opt/VNF
-      
-- Disable Apparmor:
-
-  Ubuntu haves a secutity feature that blocks the access to some machine resources, one of the problem is that apparmor prevents the access to the hugepages to libvirt, to avoid this problem deactivate apparmor:
+  Ubuntu haves a secutity feature that blocks the access to some machine resources. One of the problems with it is that apparmor prevents the access to the hugepages by libvirt. To avoid this problem deactivate apparmor:
 
       /etc/init.d/apparmor stop
       update-rc.d -f apparmor remove
