@@ -1,22 +1,4 @@
-#Introduction#
-
 **This article contains specific instructions to configure a compute node, ready for NFV data plane workloads, based on a UBUNTU 14.04 Linux system.**
-
-In case you are looking for a different distro, please check the [general guidelines](https://github.com/nfvlabs/openmano/wiki/Compute-node-configuration)
-
-**Note**: Openmano, and particularly openvimd module which interacts with NFV Infrastructure, has been tested with servers based on Xeon E5-based Intel processors with Ivy Bridge architecture, and with Intel X520 NICs based on Intel 82599 controller. No tests have been carried out with Intel Core i3, i5 and i7 families, so there are no guarantees that the integration will be seamless.
-
-The configuration that must be applied to the compute node is the following:
-
-- Install virtualization packages (kvm, qemu and libvirt)
-- Enable IOMMU
-- Enable 1G hugepages, and reserve enough hugepages for running the VNFs
-- Isolate CPUs so that the host OS is restricted to run on the first core of each NUMA node.
-- Enable SR-IOV
-- Enable all processor virtualization features in the BIOS; 
-- Enable hyperthreading in the BIOS (optional)
-- Pre-provision Linux bridges
-- Additional configuration to allow access from openvim, including the configuration to access the image repository and the creation of appropriate folders for image on-boarding
 
 In order to apply that configuration, you can do it automatically using a script for automatic configuration that performs all actions apart from BIOS configuration and user key sharing.
 
@@ -24,37 +6,13 @@ In order to apply that configuration, you can do it automatically using a script
     chmod +x ./configure-compute-node-UBUNTU14.04.sh
     sudo ./configure-compute-node-UBUNTU14.04.sh <user> <iface>
 
-A full description of this automatic configuration is detailed below. Read carefully to have a higher understanding of the automatic installation.
-
-#BIOS setup#
-Ensure that all virtualization options are active. Ensure SR-IOV is activated if present in the BIOS. Ensure processors are configured for maximum performance (no power savings). 
-
-If virtualization options are active, the following command should give an output:
-
-    egrep "(vmx|svm)" /proc/cpuinfo
-
-It is also recommended to activate hyperthreading. If it is active, the following command should give an output:
-
-    egrep ht /proc/cpuinfo
-
-#Installation of virtualization packages#
-Install the following packages in your host OS: grub-common virt-manager ethtool build-essential x11-common libguestfs-tools hwloc vlan
+The [general guidelines](https://github.com/nfvlabs/openmano/wiki/Compute-node-configuration) mostly apply to compute nodes based on UBUNTU 14.04. The main differences are enumerated below:
 
 #IOMMU TLB cache support#
 - No action is required since UBUNTU14.04 includes a kernel version with support of huge page TLB cache in IOMMU.
 
-#Enabling IOMMU#
-- Enable IOMMU, by adding the following to the grub command line
-
-        intel_iommu=on 
-
-#Enabling 1G hugepages#
-- Enable 1G hugepages, by adding the following to the grub command line
-
-        default_hugepagesz=1G hugepagesz=1G
-
 #Huge pages reservation#
-  - Enable the number of desired hugepages to the grub command line, adding **hugepages=24** at grub, (reserves 24GB)
+  - Enable the number of desired hugepages in the grub command line, adding **hugepages=24** at grub, (reserves 24GB)
 
 #CPU isolation#
 - Isolate CPUs so that the host OS is restricted to run on the first core of each NUMA node, by adding the isolcpus field to the grub command line.
