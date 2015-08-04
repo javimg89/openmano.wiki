@@ -132,7 +132,7 @@ We assume that you are using Intel X520 NICs (based on Intel 82599 controller). 
 
         echo "options ixgbe max_vfs=8" >> /etc/modprobe.d/ixgbe.conf
 
-- Blacklist the ixgbevf module, by adding the following to the grub command line. This **must be done after adding this host to openvim**, but not before. The reason for blacklisting this driver is because it causes that the VLAN tag of broadcast packets is not properly removed when received by an SRIOV port.
+- Blacklist the ixgbevf module, by adding the following to the grub command line. The reason for blacklisting this driver is because it causes that the VLAN tag of broadcast packets is not properly removed when received by an SRIOV port.
 
         modprobe.blacklist=ixgbevf
 
