@@ -13,6 +13,7 @@ For a detailed step-by-step installation procedure for a specific distro, follow
 
 The configuration that must be applied to the compute node is the following:
 
+- BIOS setup
 - Install virtualization packages (kvm, qemu, libvirt, etc.)
 - Use a kernel with support of huge page TLB cache in IOMMU 
 - Enable IOMMU
@@ -28,11 +29,11 @@ The configuration that must be applied to the compute node is the following:
 A full description of this configuration is detailed below.
 
 #BIOS setup#
-- Ensure that virtualization options are active. If they are active, the following command should give an output:
+- Ensure that virtualization options are active. If they are active, the following command should give a non empty output:
 
     egrep "(vmx|svm)" /proc/cpuinfo
 
-- It is also recommended to activate hyperthreading. If it is active, the following command should give an output:
+- It is also recommended to activate hyperthreading. If it is active, the following command should give a non empty output:
 
     egrep ht /proc/cpuinfo
 
