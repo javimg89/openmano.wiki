@@ -17,7 +17,7 @@ The [general guidelines](https://github.com/nfvlabs/openmano/wiki/Compute-node-c
         hugepages=24 (reserves 24GB)
 
 #<a name="pre-provision-of-linux-bridges"></a>Pre-provision of Linux bridges#
-The network configuration files are different in Ubuntu compared to RHEL7.1/CentOS7.1. The example of the [general guidelines](https://github.com/nfvlabs/openmano/wiki/Compute-node-configuration) must be changed to accomodate the Ubuntu way to configure the network:
+The network configuration files are different in Ubuntu compared to RHEL7.1/CentOS7.1. The example of the [general guidelines](https://github.com/nfvlabs/openmano/wiki/Compute-node-configuration) must be modified to accomodate the changes:
 
 For example, to create a bridge associated to the physical "em1" vlan 1111 interface, it is required to add three entries per bridge at **/etc/network/interfaces** file:
 
@@ -34,7 +34,6 @@ For example, to create a bridge associated to the physical "em1" vlan 1111 inter
             bridge_ports em1.1111
             mtu 9000
 
-The name of the bridge and the VLAN tag can be different. In case you use a different name for the bridge, you should take it into account in 'openvimd.cfg'.
 
 #Disable Apparmor#
 
