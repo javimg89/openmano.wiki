@@ -28,16 +28,16 @@ The configuration that must be applied to the compute node is the following:
 A full description of this configuration is detailed below.
 
 #BIOS setup#
-Ensure that virtualization options are active. If they are active, the following command should give an output:
+- Ensure that virtualization options are active. If they are active, the following command should give an output:
 
     egrep "(vmx|svm)" /proc/cpuinfo
 
-It is also recommended to activate hyperthreading. If it is active, the following command should give an output:
+- It is also recommended to activate hyperthreading. If it is active, the following command should give an output:
 
     egrep ht /proc/cpuinfo
 
 #Installation of virtualization packages#
-Install the following packages in your host OS: qemu-kvm libvirt-bin bridge-utils virt-viewer virt-manager
+- Install the following packages in your host OS: qemu-kvm libvirt-bin bridge-utils virt-viewer virt-manager
 
 #IOMMU TLB cache support#
 - Use a kernel with support huge page TLB cache in IOMMU. For example RHEL7.1, Ubuntu 14.04, or a vanilla kernel 3.14 or higher. In case you are using a kernel without this support, you should update your kernel. For instance, you can use the following kernel for RHEL7.0 (not needed for RHEL7.1):
