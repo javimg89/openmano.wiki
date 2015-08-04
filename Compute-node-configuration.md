@@ -207,7 +207,7 @@ For example, in RHEL7.0, to create a bridge associated to the physical "em1" int
 
       mkdir -p /opt/VNF/
       ln -s /var/lib/libvirt/images /opt/VNF/images
-      chown -R ${user_name}:nfvgroup /opt/VNF
+      chown -R <user>:nfvgroup /opt/VNF
       chown -R root:nfvgroup /var/lib/libvirt/images
       chmod g+rwx /var/lib/libvirt/images
 
