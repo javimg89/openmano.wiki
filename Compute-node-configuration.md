@@ -114,7 +114,7 @@ Persistently deactivate KSM with the chkconfig command. To turn off the services
 Check [RHEL 7 - THE KSM TUNING SERVICE](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Virtualization_Deployment_and_Administration_Guide/chap-KSM.html) for more information.
 
 #Enabling SR-IOV#
-We assume that you are using Intel X520 NICs (based on Intel 82599 controller). In case you are using other NICs, the configuration might be different.
+We assume that you are using Intel X520 NICs (based on Intel 82599 controller) or Intel Fortville NICs. In case you are using other NICs, the configuration might be different.
 
 - Configure 8 virtual functions on each 10G network interface. A larger number can be configured if desired. (This paragraph is provissional, because not allways works for all nic cards!!!)
 
