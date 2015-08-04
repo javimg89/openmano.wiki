@@ -1,1 +1,0 @@
-Please follow the same instructions as for [RHEL7.1](https://github.com/nfvlabs/openmano/wiki/Compute-node-configuration-for-RHEL7.1 "RHEL7.1")
