@@ -37,7 +37,7 @@ For example, to create a bridge associated to the physical "em1" vlan 1111 inter
 
 #Disable Apparmor#
 
-  Ubuntu haves a secutity feature that blocks the access to some machine resources. One of the problems with it is that apparmor prevents the access to the hugepages by libvirt. To avoid this problem deactivate apparmor:
+  Ubuntu uses apparmor, a secutity feature that blocks the access to some machine resources. This feature prevents the access to the hugepages by libvirt. To avoid this problem deactivate apparmor:
 
       /etc/init.d/apparmor stop
       update-rc.d -f apparmor remove
