@@ -14,7 +14,7 @@ For a detailed step-by-step installation procedure for a specific distro, follow
 The configuration that must be applied to the compute node is the following:
 
 - Install virtualization packages (kvm, qemu, libvirt, etc.)
-- Use kernel 3.14 or higher in order to support huge page TLB cache in IOMMU
+- Use a kernel with support of huge page TLB cache in IOMMU 
 - Enable IOMMU
 - Enable 1G hugepages, and reserve enough hugepages for running the VNFs
 - Isolate CPUs so that the host OS is restricted to run on the first core of each NUMA node.
@@ -27,9 +27,6 @@ The configuration that must be applied to the compute node is the following:
 
 A full description of this configuration is detailed below.
 
-#Installation of virtualization packages#
-Install the following packages in your host OS: qemu-kvm libvirt-bin bridge-utils virt-viewer virt-manager
-
 #BIOS setup#
 Ensure that virtualization options are active. If they are active, the following command should give an output:
 
@@ -39,8 +36,11 @@ It is also recommended to activate hyperthreading. If it is active, the followin
 
     egrep ht /proc/cpuinfo
 
+#Installation of virtualization packages#
+Install the following packages in your host OS: qemu-kvm libvirt-bin bridge-utils virt-viewer virt-manager
+
 #IOMMU TLB cache support#
-- Use kernel 3.14 or higher in order to support huge page TLB cache in IOMMU. In case you are using an older kernel, you should update your kernel. For instance, you can use the following kernel for RHEL7.0 (not needed for RHEL7.1):
+- Use a kernel with support huge page TLB cache in IOMMU. For example RHEL7.1, Ubuntu 14.04, or a vanilla kernel 3.14 or higher. In case you are using a kernel without this support, you should update your kernel. For instance, you can use the following kernel for RHEL7.0 (not needed for RHEL7.1):
 
         wget http://people.redhat.com/~mtosatti/qemu-kvm-take5/kernel-3.10.0-123.el7gig2.x86_64.rpm
         rpm -Uvh kernel-3.10.0-123.el7gig2.x86_64.rpm --oldpackage
@@ -52,7 +52,6 @@ It is also recommended to activate hyperthreading. If it is active, the followin
 
 #Enabling 1G hugepages#
 - Enable 1G hugepages, by adding the following to the grub command line
-
         default_hugepagesz=1G hugepagesz=1G
 - There are several options to indicate the memory to reserve
   - At boot option, adding **hugepages=24** at grub, (reserves 24GB)
@@ -82,7 +81,7 @@ It is also recommended to activate hyperthreading. If it is active, the followin
     Copy the last two lines into **/usr/lib/systemd/hugetlb-reserve-pages** file for automatic execution after boot
 
 #CPU isolation#
-- Isolate CPUs so that the host OS is restricted to run on the first core of each NUMA node, by adding the isolcpus field to the grub command line.
+- Isolate CPUs so that the host OS is restricted to run on the first core of each NUMA node, by adding the isolcpus field to the grub command line. For instance:
 
         isolcpus=1-9,11-19,21-29,31-39
 
@@ -103,6 +102,7 @@ KSM can be deactivated by stopping the ksmtuned and the ksm service. Stopping th
     Stopping ksmtuned:                                         [  OK  ]
     # service ksm stop
     Stopping ksm:                                              [  OK  ]
+
 Persistently deactivate KSM with the chkconfig command. To turn off the services, run the following commands:
 
     # chkconfig ksm off
@@ -125,6 +125,10 @@ We assume that you are using Intel X520 NICs (based on Intel 82599 controller). 
             fi
         done
 
+- For Niantic X520 NICs the parameter max_vfs must be set to workaround a bug with the ixgbe driver managing VFs by the sysfs interface:
+
+        echo "options ixgbe max_vfs=8" >> /etc/modprobe.d/ixgbe.conf
+
 - Blacklist the ixgbevf module, by adding the following to the grub command line. This **must be done after adding this host to openvim**, but not before. The reason for blacklisting this driver is because it causes that the VLAN tag of broadcast packets is not properly removed when received by an SRIOV port.
 
         modprobe.blacklist=ixgbevf
@@ -144,6 +148,7 @@ For example, in RHEL7.0, to create a bridge associated to the physical "em1" int
           DELAY=0
           NM_CONTROLLED=no
           USERCTL=no
+
  - File with name em1.200X  #uses vlan tag 200X
 
           DEVICE=em1.200X
