@@ -1,12 +1,12 @@
 **This article contains specific instructions to configure a compute node, ready for NFV data plane workloads, based on a UBUNTU 14.04 Linux system.**
 
-In order to apply that configuration, you can do it automatically using a script for automatic configuration that performs all actions apart from BIOS configuration and user key sharing.
+In order to apply the configuration, you can do it automatically by using a script that performs all actions apart from BIOS configuration and user key sharing:
 
     wget https://raw.githubusercontent.com/nfvlabs/openmano/master/scripts/configure-compute-node-UBUNTU14.04.sh
     chmod +x ./configure-compute-node-UBUNTU14.04.sh
     sudo ./configure-compute-node-UBUNTU14.04.sh <user> <iface>
 
-The [general guidelines](https://github.com/nfvlabs/openmano/wiki/Compute-node-configuration) mostly apply to compute nodes based on UBUNTU 14.04. The main differences are enumerated below:
+The [general guidelines](https://github.com/nfvlabs/openmano/wiki/Compute-node-configuration) mostly apply to compute nodes based on UBUNTU 14.04. The main differences are enumerated below.
 
 #IOMMU TLB cache support#
 - No action is required since UBUNTU14.04 includes a kernel version with support of huge page TLB cache in IOMMU.
