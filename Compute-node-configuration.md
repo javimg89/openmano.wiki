@@ -203,13 +203,22 @@ For example, in RHEL7.0, to create a bridge associated to the physical "em1" int
 
 - Create a local folder for image on-boarding and grant access from openvim:
 
-  A local folder for image on-boarding must be created on each compute note (in default configuration, we assume that the folder is /opt/VNF/images). This folder must be created in a disk with enough space to store the images of the active VMs. Let's assume that "/home" contains more disk space than "/", then the folder should be created at "/home" although a soft link can be created anywhere else. As an example, this is what our script for automatic installation in RHEL7.0 does:
+  A local folder for image on-boarding must be created on each compute note (in default configuration, we assume that the folder is /opt/VNF/images). This folder must be created in a disk with enough space to store the images of the active VMs. If there is only a root partition in the server, the recommended procedure is to link the Openmano required folder to the standard libvirt folder for holding images:
+
+      mkdir -p /opt/VNF/
+      ln -s /var/lib/libvirt/images /opt/VNF/images
+      chown -R ${user_name}:nfvgroup /opt/VNF
+      chown -R root:nfvgroup /var/lib/libvirt/images
+      chmod g+rwx /var/lib/libvirt/images
+
+  In case there is a "/home" partition that contains more disk space than the "/" partition, the folder should be created at "/home" although a soft link can be created anywhere else. As an example, this is what our script for automatic installation in RHEL7.0 does:
 
       mkdir -p /home/<user>/VNF_images
       rm -f /opt/VNF/images
       mkdir -p /opt/VNF/
       ln -s /home/<user>/VNF_images /opt/VNF/images
       chown -R <user> /opt/VNF
+
   Besides, access to that folder must be granted to libvirt group in a SElinux system.
 
       # SElinux management
