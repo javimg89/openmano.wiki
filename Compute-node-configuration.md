@@ -53,7 +53,9 @@ A full description of this configuration is detailed below.
 
 #Enabling 1G hugepages#
 - Enable 1G hugepages, by adding the following to the grub command line
+
         default_hugepagesz=1G hugepagesz=1G
+
 - There are several options to indicate the memory to reserve
   - At boot option, adding **hugepages=24** at grub, (reserves 24GB)
   - With a **hugetlb-gigantic-pages.service** for moderm kernels. You need to create a configuration file **/usr/lib/systemd/system/hugetlb-gigantic-pages.service** with this content
