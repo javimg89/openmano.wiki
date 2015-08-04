@@ -31,11 +31,11 @@ A full description of this configuration is detailed below.
 #BIOS setup#
 - Ensure that virtualization options are active. If they are active, the following command should give a non empty output:
 
-    egrep "(vmx|svm)" /proc/cpuinfo
+        egrep "(vmx|svm)" /proc/cpuinfo
 
 - It is also recommended to activate hyperthreading. If it is active, the following command should give a non empty output:
 
-    egrep ht /proc/cpuinfo
+        egrep ht /proc/cpuinfo
 
 #Installation of virtualization packages#
 - Install the following packages in your host OS: qemu-kvm libvirt-bin bridge-utils virt-viewer virt-manager
@@ -58,7 +58,7 @@ A full description of this configuration is detailed below.
 
 - There are several options to indicate the memory to reserve
   - At boot option, adding **hugepages=24** at grub, (reserves 24GB)
-  - With a **hugetlb-gigantic-pages.service** for moderm kernels. You need to create a configuration file **/usr/lib/systemd/system/hugetlb-gigantic-pages.service** with this content
+  - With a **hugetlb-gigantic-pages.service** for modern kernels. You need to create a configuration file **/usr/lib/systemd/system/hugetlb-gigantic-pages.service** with this content
 
           [Unit]
           Description=HugeTLB Gigantic Pages Reservation
