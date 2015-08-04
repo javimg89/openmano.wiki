@@ -1,5 +1,3 @@
-#Introduction#
-
 **This article contains specific instructions to configure a compute node, ready for NFV data plane workloads, based on a RHEL7.1 or CentOS7.1 Linux system.**
 
 The [general guidelines](https://github.com/nfvlabs/openmano/wiki/Compute-node-configuration) fully apply to compute nodes based on RHEL7.1 or CentOS7.1. You can follow all steps from there.
