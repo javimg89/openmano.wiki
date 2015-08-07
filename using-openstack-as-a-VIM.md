@@ -18,26 +18,26 @@ Currently upon development/test in the [openstack branch](https://github.com/nfv
 
 (DRAFT)
 
-Python openstack clients are needed:
+Python openstack clients are required in the server where openMano is running::
 
         #Ubuntu
         sudo apt-get install python-novaclient python-keystoneclient python-glanceclient python-neutronclient
-        #Redhat, Centos
-        yum install python-devel
-        easy_install python-novaclient python-keystoneclient python-glanceclient python-neutronclient
 
-Last version of openstack branch is needed
+        #Redhat, Centos
+        yum install python-devel easy_install python-novaclient python-keystoneclient python-glanceclient python-neutronclient
+
+Last version of openstack branch is needed in openMano:
 
         service-openmano stop       #stop all openmano components
         git checkout openstack      #if fails run 'git pull' first and retry
         ./openmano/openmano/database_utils/migrate_mano_db.sh
-        service-openmano openmano start #openvim. openflow are optional 
+        service-openmano openmano start #openvim is not required when using openstack as a VIM 
 
 #<a name="openstack-config"></a>Configure openstack#
 
 (DRAFT)
 
-Tested on RH OSP 6 (Red Hat Openstack Platform 6).  Juno version 
+Tested on RH OSP 6 (Red Hat Openstack Platform 6, based on Juno release).   
 
 - Create public networks for using as control by the openmano scenarios. (The example scenarios need a network called "default"). These networks must be "shared". For example if your control network is called "public", we can create a "default" network and a router to connect it with your "public"
 
