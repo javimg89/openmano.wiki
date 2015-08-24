@@ -83,7 +83,7 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
 
 			openvim/database_utils/init_vim_db.sh # -uvim -pvimpw
 			openmano/database_utils/init_mano_db.sh -umano -pmanopw
-- Download **floodlight-0.90** Openflow controller from its [oficial page](http://www.projectfloodlight.org/download/ "floodlight download") and install it following these [[instructions|Floodlight installation]]. **Note**: not needed in '**test**' or '**host only**' mode. Take into account that an Openflow switch is also needed to run the '**normal**' mode. 
+- Download **floodlight-0.90** Openflow controller and install it following these [[instructions|Floodlight installation]]. **Note**: not needed in '**test**' or '**host only**' mode. Take into account that an Openflow switch is also needed to run the '**normal**' mode. 
 
 - openmano-gui web instalation at URL (http://localhost/**openmano**)
 
