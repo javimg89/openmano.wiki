@@ -26,7 +26,7 @@ Follow these steps to install a Floodlight Openflow Controller:
 
         #using the script ...
         $ ./openmano/scripts/service-openmano.sh openflow start 
-        # it launches it inside a screen. Youy need to have floodlight and openmano from the same parent folder
+        # it launches floodlight inside a screen. Youy need to have floodlight and openmano from the same parent folder
         #
         # ... or execute manually with
         $ java  -Dlogback.configurationFile=openmano/scripts/flow-logback.xml \
