@@ -74,7 +74,7 @@ Previously to add a host, you must indicate where the dataplane NIC interfaces o
     $ mysql -uvim -p vim_db << database_utils/of_ports_pci_correspondence.sql
 To add a compute node use:
 
-    $ ./openvim host-add [fake-file-description]
+    $ ./openvim host-add [file-description]
 To remove a compute node use:
 
     $ ./openvim host-remove <host>    # host must not contain any virtual machine
