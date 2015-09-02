@@ -87,7 +87,7 @@ A full description of this configuration is detailed below.
 
         isolcpus=1-9,11-19,21-29,31-39
 
-    The exact CPU numbers might defer depending on the CPU numbers presented by the host OS. In the previous example, CPUs 0, 10, 20 and 30 are excluded because CPU 0 and its sibling 20 correspond to the first core of NUMA node 0, and CPU 10 and its sibling 30 correspond to the first core of NUMA node 1.
+    The exact CPU numbers might differ depending on the CPU numbers presented by the host OS. In the previous example, CPUs 0, 10, 20 and 30 are excluded because CPU 0 and its sibling 20 correspond to the first core of NUMA node 0, and CPU 10 and its sibling 30 correspond to the first core of NUMA node 1.
 
     Running this awk script suggest the value to use in your compute node:
 
