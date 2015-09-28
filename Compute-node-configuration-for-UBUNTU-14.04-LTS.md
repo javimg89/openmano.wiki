@@ -8,9 +8,9 @@ In Ubuntu 14.04 LTS the two 10Gbps ports in a NIC are assigned to the same iommu
     /sys/kernel/iommu_groups/40/devices/0000:81:00.0
     /sys/kernel/iommu_groups/40/devices/0000:81:00.1
  
-Due to this limitation Physical Function passthrough interfaces must be assigned by pairs (from the same iommu group), even if only one interface is needed. In case both paired interfaces are not assigned to the guest a VFIO error will be raised and the guest instance will not boot.
+Due to this limitation physical function passthrough interfaces must be assigned by pairs (from the same iommu group), even if only one interface is needed. In case both paired interfaces are not assigned to the guest a VFIO error will be raised and the guest instance will not boot.
 
-For further details see http://vfio.blogspot.com.es/2014/08/iommu-groups-inside-and-out.html. See the comments for specifics on this problem and the required kernel patches to fix it (not included in this documentation)
+For further details see http://vfio.blogspot.com.es/2014/08/iommu-groups-inside-and-out.html. See the comments for specifics on this problem and links to the required kernel patches to fix it (not included in this documentation).
 
 In order to apply the configuration, you can do it automatically by using a script that performs all actions apart from BIOS configuration and user key sharing. This script is **only for Ubuntu 14.04 LTS**.
 
