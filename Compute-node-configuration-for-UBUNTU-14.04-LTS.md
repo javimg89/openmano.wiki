@@ -1,7 +1,8 @@
 **This article contains specific instructions to configure a compute node, ready for NFV data plane workloads, based on a Ubuntu 14.04 LTS Linux system.**
 
 **Known issues:**
-In Ubuntu 14.04 LTS the two 10Gbps ports in a NIC are assigned to the same iommu group:
+
+In Ubuntu 14.04 LTS the two 10Gbps ports in a NIC are assigned to the same iommu group
 
     n2@nfv106:~$ find /sys/kernel/iommu_groups/ -type l|grep "0000:81:00"
     /sys/kernel/iommu_groups/**40**/devices/0000:81:00.0
