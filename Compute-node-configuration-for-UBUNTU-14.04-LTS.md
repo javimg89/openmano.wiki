@@ -1,5 +1,10 @@
 **This article contains specific instructions to configure a compute node, ready for NFV data plane workloads, based on a Ubuntu 14.04 LTS Linux system.**
 
+**Known issues:**
+In Ubuntu 14.04 LTS the two 10Gbps ports in a NIC are assigned to the same iommu group. Due to this, physical Function passthrough interfaces must be asigned by pairs assigned to the same iommu group, even if only one interface is needed. In case both paired interfaces are not assigned to the guest a VFIO error will be raised and the guest instance will not boot.
+
+For further details see http://vfio.blogspot.com.es/2014/08/iommu-groups-inside-and-out.html
+
 In order to apply the configuration, you can do it automatically by using a script that performs all actions apart from BIOS configuration and user key sharing. This script is **only for Ubuntu 14.04 LTS**.
 
     wget https://raw.githubusercontent.com/nfvlabs/openmano/master/scripts/configure-compute-node-UBUNTU14.04.sh
