@@ -44,7 +44,7 @@ Tested on RH OSP 6 (Red Hat Openstack Platform 6, based on Juno release).
         neutron net-create default --shared
         neutron subnet-create default 192.168.222.0/24
         neutron router-create default-public
-        neutron router-interface-add default-public <subnet-of-network-public>
+        neutron router-gateway-set default-public <network-public>
         neutron router-interface-add default-public <subnet-of-network-default>
 
 - Configure a dataplane network for connecting the SR-IOV interfaces (the example scenarios need it). TO COMPLETE.
