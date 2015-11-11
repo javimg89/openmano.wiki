@@ -12,7 +12,7 @@ Next figure shows the architecture of openMANO. It consists of three main module
 
 <div style="text-align: center">
 <img src="https://github.com/nfvlabs/openmano/raw/master/images/openmano-architecture.png" alt="openmano architecture" height="500"/></div>
-External components are managed by openvimd. Compute nodes and image storage are directly managed by openvimd, while switches are indirectly managed by openvimd: the Floodlight Openflow Controller controls the switches, and openvimd interacts with the Floodlight OFC.
+External components are managed by openvimd. Compute nodes and image storage are directly managed by openvimd, while switches are indirectly managed by openvimd: the Openflow Controller (OFC) controls the switches, and openvimd interacts with the OFC.
 
 #<a name="requirements"></a>Requirements#
 
@@ -21,7 +21,7 @@ For a simple setup to test openmano, two physical servers, both in the same LAN,
 - One server would be the **controller node**, where the openmano components will run. In this node, an Openflow controller will run. No special requirements are needed to run it. It can run in a VM, even though inside the compute node. 
 - The other server would be a **compute node** where the VMs will be deployed. This server must be a Linux system (e.g. RedHat 7.0, CentOS 7.0, Ubuntu Server 14.04), 64bits OS with KVM, qemu and libvirt. In order to get the maximum performance, compute nodes must be configured following these [[guidelines|Compute node configuration]]. Openmano, and particularly openvimd module, has been tested with servers based on Xeon E5-based Intel processors with Ivy Bridge architecture. Although it might work with Intel Core i3, i5 and i7 families, no tests have been carried out with servers based on those processors.
 
-**Note**: You can test the entire API and CLI without a compute node nor an Openflow controller, running openvim in 'mode: **test**'. But take into account that in this mode, no VMs will be actually deployed.
+**Note**: You can test the entire API and CLI without a compute node nor an Openflow controller, running openvim in 'mode: **test**'. But take into account that in this mode, no VMs will be actually deployed. Also if you use openstack as a VIM a single VM for openmano is enough. 
 
 For a full NFV setup, ready for data plane VNFs, extra requirements are needed:
 
@@ -44,21 +44,24 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
         chmod +x install-openmano.sh 
         sudo ./install-openmano.sh    #mysql-user mysql-passwd
         #NOTE: you can pass as parameters the mysql user and password (**root adminuser** for this VM image)
-- Other tested distributions are [[Ubuntu Server 14.04 LTS|http://virtualboxes.org/images/ubuntu-server/]] (ubuntu/reverse), [[Ubuntu Desktop 64bits 14.04.2 LTS|http://sourceforge.net/projects/osboxes/files/vms/vbox/Ubuntu/14.04/14.04.2/Ubuntu_14.04.2-64bit.7z/download]] (osboxes/osboxes.org), CentOS 7
+- Other tested distributions are [[Ubuntu Server 14.04 LTS|http://virtualboxes.org/images/ubuntu-server/]] (ubuntu/reverse), [[Ubuntu Desktop 64bits 14.04.2 LTS|http://sourceforge.net/projects/osboxes/files/vms/vbox/Ubuntu/14.04/14.04.2/Ubuntu_14.04.2-64bit.7z/download]] (osboxes/osboxes.org), [[CentOS 7|http://sourceforge.net/projects/osboxes/files/vms/vbox/CentOS/CentOS_7-x86_64.7z/download]] (osboxes/osboxes.org)
 
 ##<a name="manual-installation"></a>Manual installation##
 
-- Install the following packages in the controller node: *mysql, python-yaml, python-libvirt, python-bottle, python-mysqldb, python-jsonchema, python-paramiko, python-bs4,  python-argcomplete, git*. Another useful package is *screen*.
+- Install the following packages in the controller node: *mysql, python-yaml, python-libvirt, python-bottle, python-mysqldb, python-jsonchema, python-paramiko, python-bs4,  python-argcomplete, git*. Another useful package is *screen*. And for using openstack as a VIM: *python-novaclient python-keystoneclient python-glanceclient python-neutronclient*
 
     - In RedHat/Fedora/CentOS:
 
             #perhaps epel repository need to be installed: 'yum install epel-release; yum repolist'
-            sudo yum install     PyYAML      libvirt-python python-bottle MySQL-python \
-            python-jsonschema python-paramiko python-argcomplete python-requests git screen wget
+            sudo yum install git screen wget PyYAML libvirt-python MySQL-python \
+            python-jsonschema python-paramiko python-argcomplete python-requests python-devel
+            sudo easy_install bottle
+            sudo easy_install python-novaclient python-keystoneclient python-glanceclient python-neutronclient
     - In Ubuntu/Debian:
 
-            sudo apt-get install python-yaml python-libvirt python-bottle python-mysqldb \
-            python-jsonschema python-paramiko python-argcomplete python-requests git screen
+            sudo apt-get install git screen wget python-yaml python-libvirt python-bottle \
+            python-mysqldb python-jsonschema python-paramiko python-argcomplete python-requests
+            sudo apt-get install python-novaclient python-keystoneclient python-glanceclient python-neutronclient
 
 - Clone the git repository:
 
@@ -81,13 +84,13 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
 
 	- Initialize both databases
 
-			openvim/database_utils/init_vim_db.sh # -uvim -pvimpw
+			openvim/database_utils/init_vim_db.sh   -uvim -pvimpw
 			openmano/database_utils/init_mano_db.sh -umano -pmanopw
 - Download **floodlight-0.90** Openflow controller and install it following these [[instructions|Floodlight installation]]. **Note**: not needed in '**test**' or '**host only**' mode. Take into account that an Openflow switch is also needed to run the '**normal**' mode. 
 
 - openmano-gui web instalation at URL (http://localhost/**openmano**)
 
-        #allow apache user 'www-data'(or 'apache') grant access to the files, changing user owner
+        #allow apache user 'www-data'(Ubuntu)/'apache'(RedHat,CentOS) grant access to the files, changing user owner
         sudo chown -R www-data ./openmano-gui       #or 'apache' for other distributions
         #create a link 
         sudo ln -s /<path...>/openmano-gui /var/www/html/openmano
@@ -110,7 +113,7 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
         mkdir -p ~/.bash_completion.d
         activate-global-python-argcomplete --dest=/home/${USER}/.bash_completion.d
         #execute . .bash_completion.d/python-argcomplete.sh at login. Add to .bashrc
-        echo ". .bash_completion.d/python-argcomplete.sh" >> ~/.bashrc
+        echo ". /home/${USER}/bash_completion.d/python-argcomplete.sh" >> ~/.bashrc
 
 #<a name="configuration"></a>Configuration and Running#
 ##Floodlight OpenFlow controller configuration##
@@ -146,6 +149,8 @@ Note: by default it runs in 'mode: **test**' where no real hosts neither openflo
 
 
 #<a name="how-to-use-it"></a>How to use it#
+You can test your instalation with "**source ./scripts/initopenmano.sh**"
+
 ##openvim##
 Actions related to the infrastructure must be conveyed through the openvim client. 
 

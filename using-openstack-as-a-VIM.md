@@ -8,69 +8,83 @@
 
 #<a name="openstack-intro"></a>Introduction#
 
-(DRAFT)
+From version v0.4 openMano component can use openstack as a VIM instead of openvim. 
 
-openMano component can use openstack as a VIM instead of openvim. 
+The python module that implements this functionality is **vimconn_openstack.py**. It uses openstack python clients. 
 
-Currently upon development/test in the [openstack branch](https://github.com/nfvlabs/openmano/tree/openstack "openstack branch"). Once tested it will be merged on the master branch. The python module that implements this functionality is **os_connector.py**. It uses openstack python clients
+Note for developers: other VIM connectors can be easily developed by inheriting from **vimconn.py** vimconnector class. The naming of the module must be exactly vim_conn_<datacenter type>.py
 
 #<a name="openstack-openmano-config"></a>Configure openmano controller#
 
-(DRAFT)
+Nothing is needed. From version v0.4 the authomatic installer (./scripts/install-openmano.sh) install the needed openstack python client packages: **python-novaclient python-keystoneclient python-glanceclient python-neutronclient**
 
-Python openstack clients are required in the server where openMano is running::
+To run openmano component (neither openvim nor floodlight are needed) run:
 
-        #Ubuntu
-        sudo apt-get install python-novaclient python-keystoneclient python-glanceclient python-neutronclient
-
-        #Redhat, Centos
-        yum install python-devel easy_install python-novaclient python-keystoneclient python-glanceclient python-neutronclient
-
-Last version of openstack branch is needed in openMano:
-
-        service-openmano stop       #stop all openmano components
-        git checkout openstack      #if fails run 'git pull' first and retry
-        ./openmano/openmano/database_utils/migrate_mano_db.sh
-        service-openmano openmano start #openvim is not required when using openstack as a VIM 
+        service-openmano openmano start 
 
 #<a name="openstack-config"></a>Configure openstack#
 
-(DRAFT)
+Tested on RH OSP 6 (Red Hat Openstack Platform 6, based on Juno release) and  RH OSP 7 (Red Hat Openstack Platform 7, based on Kilo release).   
 
-Tested on RH OSP 6 (Red Hat Openstack Platform 6, based on Juno release).   
+- Provide a mechanism to connect the SR-IOV interfaces. As they are physical ports connected to an external switch, Neutron will not be able to connect them. You can use a physical switch programmed to interconnect the vlan tags among them (not recommened for security reasons). Another solution is to use a ML2 plugin that programs the external switch. For example you can install the custom ML2 plugin detailed (here comming soon).
+
+- Configure the Neutron controller for using SR-IOV ports:
+
+Edit /etc/neutron/plugins/ml2/ml2_conf.ini with the tag and vlan ranges used by the dataplane network
+
+	[ml2_type_vlan] 
+        network_vlan_ranges = physnet_sriov:3000:3100
+
+- Configure the copute nodes for using SR-IOV
+
+On each compute node you have to associate the VFs available to each physical network. That is performed by configuring pci_passthrough_whitelist in /etc/nova/nova.conf. So, for example:
+
+        pci_passthrough_whitelist = {"vendor_id":"8086", "product_id":"10ed","physical_network":"physnet_sriov"} 
+
 
 - Create tenant networks to be used as the control plane by the openmano scenarios (the example scenarios need a network called "default"). These networks must be "shared". If you need external connectivity, you have to connect this tenant network to a public network available in Openstack. For example if your public network is called "public", we can create a "default" tenant network and a router to connect it with the "public" network:
 
         neutron net-create default --shared
-        neutron subnet-create default 192.168.222.0/24
-        neutron router-create default-public
-        neutron router-gateway-set default-public <network-public>
-        neutron router-interface-add default-public <subnet-of-network-default>
+        #personalize with your IP ranges
+        #dns-nameserver is needed to populated at resolv.conf
+        neutron subnet-create default 192.168.10.0/24 --gateway=192.168.10.1 --enable-dhcp  --dns-nameserver=<your-DNS-servier-IP> --name=default_subnet
+        neutron router-create default2public
+        #'pulic' is the name of your existent network, user the proper name 
+        neutron router-gateway-set default2public public
+        neutron router-interface-add default2public default_subnet
 
-- Configure a dataplane network for connecting the SR-IOV interfaces (the example scenarios need it). TO COMPLETE.
-
-- Configure compute nodes to use SR-IOV. TO COMPLETE.
-		
-- Provide a mechanism to connect the SR-IOV interfaces. As they will be connected to a provider network, neutron will not connect them. You can use a physical switch programmed to interconnect the vlan tags among them. Another solution is to use a ML2 openflow plugin (currently in beta).
 
 - Create a valid tenant/user
 You need to create a tenant/user with rights to create/delete images and flavors. One option is to use the admin tenant. The other is to change the flavor management policies of your tenant/user by changing at **/etc/nova/policy.json** 
 
         "compute_extension:v3:flavor-manage": ""
 
-- Upload images. (optional). Openmano will create the needed images into openstack, but the process can take a long time. You can create manually the needed images. If so, it is very important to insert a "location"  key in the image metadata. Openmano uses this metadata instead of the name to localize the image. The "location" content of the image metadata must be the same of the "VNFC":"VNFC image" field in the openmano VNF descriptor. If you do not load the images manually, then openmano will use this location to load the image into openstack, so that this field must contain a reachable path or url. However if you will upload the image on openstack manually it is not necesary to be real path/url. 
+- Upload images. (optional). Openmano will create the needed images into openstack at deploying, but the process takes a long time. You can avoid the waiting by loading manually the needed images into openstack. If so, it is very important to insert a "location"  key in the image metadata. Openmano uses this metadata instead of the name to localize the image. The "location" content of the image metadata must be the same of the "VNFC":"VNFC image" field in the openmano VNF descriptor. If you do not load the images manually, then openmano will use this location to load the image into openstack, so that this field must contain a reachable (by openmano) path or url. However if you will upload the image on openstack manually it is not necesary to be real path/url. 
 
         #If you upload from a local file:
-        glance image-create --file=<file> --is-public=True --container-format=bare --name=<name> --disk-format=<qcow2, raw, ...>
+        glance image-create --file=<file> --is-public=True --container-format=bare --name=<name> --disk-format=<qcow2, raw, ...> --min-disk=<e.g. 2>
+        #insert the 'location' metadata:
+        nova image-meta <name-or-uuid>  set location=/mnt/repository/linuximage.qcow2  #not needed to be a reachable path
+
         #If you download from the web, e.g. cirros:
-        glance image-create --location="http://download.cirros-cloud.net/0.3.3/cirros-0.3.3-x86_64-disk.img" --is-public=True --container-format=bare --name=cirros-cloud --disk-format=qcow2
-        
-        #insert the location metadata:
-        nova image-meta <name-or-uuid>  set location=<absoluete-path or url>
+        glance image-create --location="http://download.cirros-cloud.net/0.3.3/cirros-0.3.3-x86_64-disk.img" --is-public=True --container-format=bare --name=cirros-cloud --disk-format=qcow2 --min-disk=1
+        #insert the 'location' metadata:
+        nova image-meta <name-or-uuid>  set location=http://download.cirros-cloud.net/0.3.3/cirros-0.3.3-x86_64-disk.img
 
 #<a name="openstack-getting-started"></a>Getting started#
 
-See the script **/openmano/test/test_os.sh** (section "create")
+See the script **./openmano/test/test_os.sh** (section "create"). If you want to use it you need to create the environment variables fist with your local parameters, for example:
+
+        export OS_USERNAME=admin   #we can use a user with rights to create/delete flavors/images
+        export OS_PASSWORD=admin   
+        export OS_AUTH_URL='http://<openstack ip>:35357/v2.0'
+        export OS_TENANT_NAME=admin 
+        #physical network, tag used for [ml2_type_vlan]:network_vlan_ranges at '/etc/neutron/plugins/ml2/ml2_conf.ini'
+        export OS_CONFIG="dataplane_physical_net: physnet_sriov" 
+        #images to be used. It will overwrite the "VNFC":"VNFC image" field of the VNF descriptors
+        export OS_TEST_IMAGE_PATH_CIRROS="http://download.cirros-cloud.net/0.3.3/cirros-0.3.3-x86_64-disk.img" #same as image "location" metadata
+        export OS_TEST_IMAGE_PATH_LINUX="http://download.cirros-cloud.net/0.3.3/cirros-0.3.3-x86_64-disk.img"
+        export OS_TEST_IMAGE_PATH_LINUXDATA=/mnt/repository/linuximage.qcow2 #same as image "location" metadata
 
 - Create a tenant at openmano if it was not done before:
 
@@ -81,25 +95,25 @@ See the script **/openmano/test/test_os.sh** (section "create")
 
 - Add openstack as a VIM for openmano:
 
-        ./openmano datacenter-create  myos <OS_AUTH_URL> --type=openstack --config='<OS_CONFIG>'
+        ./openmano datacenter-create  myos "$OS_AUTH_URL" --type=openstack --config="$OS_CONFIG"
         #OS_AUTH_URL is the url of openstack controller, e.g http:/openstack:35357/v2.0
-        #OS_CONFIG (optional), put the name of the physical dataplane net, e.g.: 'network_vlan_ranges: sriov_net'
+        #OS_CONFIG (optional), put the name of the physical dataplane net, e.g.: 'nplane_physical_net: sriov_net'
         	
         #Attach openstack tenant to this datacenter
-        ./openmano datacenter-attach myos --user=<OS_USERNAME> --password=<OS_PASSWORD> --vim-tenant-name=<OS_TENANT_NAME> #optionally --vim-tenant-id=<OS_TENANT_ID>
+        ./openmano datacenter-attach myos --user="$OS_USERNAME" --password="$OS_PASSWORD" --vim-tenant-name="$OS_TENANT_NAME" #optionally --vim-tenant-id=<OS_TENANT_ID>
         
-        #Take the uuid and update the environment variable, needed when several  datacenters added:
-        export OPENMANO_TENANT=<myos uuid>
+        #Take the uuid and update the environment variable, needed when several datacenters are added:
+        export OPENMANO_DATACENTER=<myos uuid>
         ./openmano datacenter-list                                 #must show 'myos' datacenter
         #incorporate shared nets
         ./openmano datacenter-net-update myos
 
 - Create VNF, scenarios, deploy in the normal way, e.g. in the test:
 
-        ./openmano vnf-create vnfs/examples/linux.yaml  --image-path=<image1>
+        ./openmano vnf-create vnfs/examples/linux.yaml  --image-path="$OS_TEST_IMAGE_PATH_LINUX"
         #--image-path is optional to use THIS image path instead of the one in the yaml file
-        ./openmano vnf-create vnfs/examples/dataplaneVNF_2VMs.yaml --image-path=<image2,image3>
-        ./openmano vnf-create vnfs/examples/dataplaneVNF3.yaml --image-path=<image4>
+        ./openmano vnf-create vnfs/examples/dataplaneVNF_2VMs.yaml --image-path="$OS_TEST_IMAGE_PATH_LINUXDATA,$OS_TEST_IMAGE_PATH_LINUXDATA"
+        ./openmano vnf-create vnfs/examples/dataplaneVNF3.yaml --image-path="$OS_TEST_IMAGE_PATH_LINUXDATA"
         	
         ./openmano scenario-create scenarios/examples/simple.yaml
         ./openmano scenario-create scenarios/examples/complex2.yaml
@@ -109,9 +123,8 @@ See the script **/openmano/test/test_os.sh** (section "create")
 	
 #<a name="openstack-pending"></a>Pending issues#
 
-(DRAFT)
-
 - Currently, openstack has not any mechanism to connect PF (passthrough) ports, therefore when using openstack they need to be connected manually
 - Currently there is not a mechanism to set the virtual PCI address at the VM in openstack
 - Some of openmano core/paired hyperthreading requirements are not yet ready at openstack
-- Openmano has not a implemented a mechanism to push user metadata at Virtual machines (and at VNF), as cloud init, configuration scripts, ...
+- Openmano has not implemented a mechanism to push user metadata at Virtual machines (and at VNF), as cloud init, configuration scripts, ssh keys, ...
+

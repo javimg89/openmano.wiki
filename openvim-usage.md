@@ -16,7 +16,8 @@
         host-list,host-add,host-remove,host-edit,host-up,host-down,
         net-list,net-create,net-delete,net-edit,net-up,net-down,
         flavor-list,flavor-create,flavor-delete,flavor-edit,
-        tenant-list,tenant-create,tenant-delete,tenant-edit
+        tenant-list,tenant-create,tenant-delete,tenant-edit,
+        openflow-port-list,openflow-clear-all,openflow-net-reinstall,openflow-net-list
     }
 
 You can get additional help for each command by running:

@@ -10,15 +10,21 @@ Welcome to the openmano wiki!
 
 <img src="https://github.com/nfvlabs/openmano/raw/master/images/openmano-nfv.png" align="middle" alt="openmano-nfv" height="400"/>
 
+#New features from version v0.4
+
+- Multi-site. The needed flavors/images are injected at VIM when needed 
+- Multi-VIM. Openmano can use both **openstack** and openvim as a VIM
+- Openvim can use **opendaylight** appart from floodlight as openflow controller
+
 #Quick installation
 
 - Download a VDI Ubuntu Server 14.10 LAMP image from [here](https://virtualboximages.com/Ubuntu+14.10+amd64+LAMP+Server+VirtualBox+VDI+Virtual+Computer "download VM image").
 - Start the VM and execute the following command in a terminal:
 
-        wget https://github.com/nfvlabs/openmano/raw/v0.3/scripts/install-openmano.sh
+        wget https://github.com/nfvlabs/openmano/raw/v0.4/scripts/install-openmano.sh
         chmod +x install-openmano.sh
-        sudo ./install-openmano.sh root adminuser
-        #NOTE: **root adminuser** are the mysql user and password of this VM image
+        sudo ./install-openmano.sh    #mysql-user mysql-passwd
+        #NOTE: you can pass as parameters the mysql user and password (**root adminuser** for this VM image)
 
 Manual installation can be done following these [instructions](https://github.com/nfvlabs/openmano/wiki/Getting-started#manual-installation). 
 
