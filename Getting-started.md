@@ -116,6 +116,9 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
         echo ". /home/${USER}/bash_completion.d/python-argcomplete.sh" >> ~/.bashrc
 
 #<a name="configuration"></a>Configuration and Running#
+
+Note to use openstack as a VIM see [[this|using openstack as a VIM]]
+
 ##Floodlight OpenFlow controller configuration##
 
 - Go to scripts folder and edit the file **./scripts/flow.properties** setting the appropriate port values
@@ -333,6 +336,8 @@ openmano-gui is accesible with url **http://server/openmano**. It contain three 
 - [[openmano descriptors]]
 - [[openmano usage manual|openmano usage]]
 - [[openvim usage manual|openvim usage]]
+- [[openflow usage manual|openflow usage]]
+- [[using openstack as a VIM|using openstack as a VIM]]
 - (openmano API comming soon)
 - [openvim API](https://github.com/nfvlabs/openmano/raw/master/docs/openvim-api-0.6.pdf "openvim API")
 - [[Wiki home|home]]

@@ -14,7 +14,8 @@ Welcome to the openmano wiki!
 
 - Multi-site. The needed flavors/images are injected at VIM when needed 
 - Multi-VIM. Openmano can use both **openstack** and openvim as a VIM
-- Openvim can use **opendaylight** appart from floodlight as openflow controller
+- Openvim can use **opendaylight** appart from floodlight openflow controller
+- Many bugs fixed
 
 #Quick installation
 

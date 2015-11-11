@@ -128,6 +128,7 @@ Regarding **ports**, they represents the virtual machines interfaces and "extern
 ##<a name="vms-mananement"></a>Instances management##
 
 For creating a Virtual machines, an image, flavor must be present. Appart from creation and deletion, the following ations can be done:
+
  - vm-shutdown: to send an acpi shutdown command
  - vm-start: to run a paused or not running machine
  - vm-rebuild: to create again a virtual machine. Needed if machine is in error status

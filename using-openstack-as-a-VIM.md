@@ -8,15 +8,15 @@
 
 #<a name="openstack-intro"></a>Introduction#
 
-From version v0.4 openMano component can use openstack as a VIM instead of openvim. 
+From version v0.4 openMano can use openstack as a VIM instead of openvim. 
 
 The python module that implements this functionality is **vimconn_openstack.py**. It uses openstack python clients. 
 
-Note for developers: other VIM connectors can be easily developed by inheriting from **vimconn.py** vimconnector class. The naming of the module must be exactly vim_conn_<datacenter type>.py
+Note for developers: other VIM connectors can be easily developed by inheriting from **vimconn.py** vimconnector class. The naming of the module must be exactly vim_conn_<datacenter type\>.py
 
 #<a name="openstack-openmano-config"></a>Configure openmano controller#
 
-Nothing is needed. From version v0.4 the authomatic installer (./scripts/install-openmano.sh) install the needed openstack python client packages: **python-novaclient python-keystoneclient python-glanceclient python-neutronclient**
+Nothing is needed. From version v0.4 the authomatic installer (./scripts/install-openmano.sh) installs the needed openstack python client packages: **python-novaclient python-keystoneclient python-glanceclient python-neutronclient**
 
 To run openmano component (neither openvim nor floodlight are needed) run:
 
@@ -26,23 +26,23 @@ To run openmano component (neither openvim nor floodlight are needed) run:
 
 Tested on RH OSP 6 (Red Hat Openstack Platform 6, based on Juno release) and  RH OSP 7 (Red Hat Openstack Platform 7, based on Kilo release).   
 
-- Provide a mechanism to connect the SR-IOV interfaces. As they are physical ports connected to an external switch, Neutron will not be able to connect them. You can use a physical switch programmed to interconnect the vlan tags among them (not recommened for security reasons). Another solution is to use a ML2 plugin that programs the external switch. For example you can install the custom ML2 plugin detailed (here comming soon).
+- Provide a mechanism to connect the SR-IOV interfaces. As they are physical ports connected to an external switch, Neutron will not be able to connect them. You can use a physical switch programmed to interconnect the vlan tags among them (not recommened for security reasons). Another solution is to use a ML2 plugin that programs the external switch. For example you can install the custom ML2 plugin detailed here (Not ready, comming soon).
 
 - Configure the Neutron controller for using SR-IOV ports:
 
-Edit /etc/neutron/plugins/ml2/ml2_conf.ini with the tag and vlan ranges used by the dataplane network
+    Edit /etc/neutron/plugins/ml2/ml2_conf.ini with the tag and vlan ranges used by the dataplane network
 
-	[ml2_type_vlan] 
+	    [ml2_type_vlan] 
         network_vlan_ranges = physnet_sriov:3000:3100
 
 - Configure the copute nodes for using SR-IOV
 
-On each compute node you have to associate the VFs available to each physical network. That is performed by configuring pci_passthrough_whitelist in /etc/nova/nova.conf. So, for example:
+    On each compute node you have to associate the VFs available to each physical network. That is performed by configuring pci_passthrough_whitelist in /etc/nova/nova.conf. So, for example:
 
         pci_passthrough_whitelist = {"vendor_id":"8086", "product_id":"10ed","physical_network":"physnet_sriov"} 
 
 
-- Create tenant networks to be used as the control plane by the openmano scenarios (the example scenarios need a network called "default"). These networks must be "shared". If you need external connectivity, you have to connect this tenant network to a public network available in Openstack. For example if your public network is called "public", we can create a "default" tenant network and a router to connect it with the "public" network:
+- Create tenant networks to be used as the control plane by the openmano scenarios (the example scenarios need a network called "default"). These networks must be "shared". If you need external connectivity, you have to connect this tenant network to a public network available in your Openstack. For example if your public network is called "public", we can create a "default" tenant network and a router to connect it with the "public" network:
 
         neutron net-create default --shared
         #personalize with your IP ranges
@@ -55,9 +55,10 @@ On each compute node you have to associate the VFs available to each physical ne
 
 
 - Create a valid tenant/user
-You need to create a tenant/user with rights to create/delete images and flavors. One option is to use the admin tenant. The other is to change the flavor management policies of your tenant/user by changing at **/etc/nova/policy.json** 
+You need to create a tenant/user with rights to create/delete images and flavors. One option is to use the admin tenant. The other is to change the flavor/images management policies of your tenant/user by changing at **/etc/nova/policy.json** 
 
         "compute_extension:v3:flavor-manage": ""
+        #To complete
 
 - Upload images. (optional). Openmano will create the needed images into openstack at deploying, but the process takes a long time. You can avoid the waiting by loading manually the needed images into openstack. If so, it is very important to insert a "location"  key in the image metadata. Openmano uses this metadata instead of the name to localize the image. The "location" content of the image metadata must be the same of the "VNFC":"VNFC image" field in the openmano VNF descriptor. If you do not load the images manually, then openmano will use this location to load the image into openstack, so that this field must contain a reachable (by openmano) path or url. However if you will upload the image on openstack manually it is not necesary to be real path/url. 
 
@@ -123,8 +124,8 @@ See the script **./openmano/test/test_os.sh** (section "create"). If you want to
 	
 #<a name="openstack-pending"></a>Pending issues#
 
-- Currently, openstack has not any mechanism to connect PF (passthrough) ports, therefore when using openstack they need to be connected manually
-- Currently there is not a mechanism to set the virtual PCI address at the VM in openstack
+- Currently, openstack has not any mechanism to connect PF (passthrough) ports, therefore when using openstack the connector returns and error
+- Currently there is not a mechanism to set the virtual PCI address at the VM in openstack. so that the connector ignores it.
 - Some of openmano core/paired hyperthreading requirements are not yet ready at openstack
 - Openmano has not implemented a mechanism to push user metadata at Virtual machines (and at VNF), as cloud init, configuration scripts, ssh keys, ...
 
