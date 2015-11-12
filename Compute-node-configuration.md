@@ -36,6 +36,8 @@ A full description of this configuration is detailed below.
 
         egrep ht /proc/cpuinfo
 
+- Ensure no power saving option is enabled.
+
 #Installation of virtualization packages#
 - Install the following packages in your host OS: qemu-kvm libvirt-bin bridge-utils virt-viewer virt-manager
 
